@@ -44,7 +44,9 @@ The device is now the largest line in the cost. If stations already have a table
 
 ## Value: errors per 1,000 pairs
 
-The camera sees identity, orientation and sequence errors. Call that **40% of all assembly errors** `[assumption]`. The measured catch rate on that visible class is **M2 = 1.0 on the hidden set** `[measured]`, on 24 clips. So the modelled share of all assembly errors prevented is **40%**, and this document holds the target at 30% until the catch rate is confirmed on more footage than 288 ticks.
+The camera sees identity, orientation and sequence errors. Call that **40% of all assembly errors** `[assumption]`. The measured catch rate on that visible class is **M2 = 1.0 on our synthetic hidden set** `[measured]`, on 24 scored frames. So the modelled share of all assembly errors prevented is **40%**, and this document holds the target at 30% until the catch rate is confirmed on more footage than 53 scored frames.
+
+That 40% assumes a camera that can see the work. On Lenskart's own ceiling CCTV clips the engine scored M1 0.083, so the value table below holds only for a bench-mounted camera at working distance (`03-evals.md`, real footage). On ceiling footage the arithmetic does not apply at all, which is the strongest financial argument for fixing the sensor first: the entire return depends on it.
 
 Cost of one reworked pair, fully loaded: **₹450** `[assumption]`, range ₹300 to ₹900. That is lens, labour, logistics and the store's time to recover, and it is the number most worth getting from Lenskart in week one.
 

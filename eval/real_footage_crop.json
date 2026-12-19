@@ -1,0 +1,104 @@
+{
+ "clips": 6,
+ "ticks": 12,
+ "M1": 0.0,
+ "M4_p50": 1748,
+ "rows": [
+  {
+   "clip": "1348790164 FR0 QC Video.AVI",
+   "expect": "check_alignment",
+   "got": "verify_job_card",
+   "completed": "verify_job_card",
+   "latency": 1510,
+   "status": "ok"
+  },
+  {
+   "clip": "1348790164 FR0 QC Video.AVI",
+   "expect": "check_alignment",
+   "got": "inspect_frame",
+   "completed": "verify_job_card",
+   "latency": 1694,
+   "status": "ok"
+  },
+  {
+   "clip": "1349856518 QC Video.mp4",
+   "expect": "verify_lens_power",
+   "got": null,
+   "completed": null,
+   "latency": 1602,
+   "status": "ask_frame"
+  },
+  {
+   "clip": "1349856518 QC Video.mp4",
+   "expect": "verify_lens_power",
+   "got": null,
+   "completed": null,
+   "latency": 1596,
+   "status": "ask_frame"
+  },
+  {
+   "clip": "1348319226 FR0 QC Video.AVI",
+   "expect": "inspect_frame",
+   "got": "verify_job_card",
+   "completed": "verify_job_card",
+   "latency": 1932,
+   "status": "ok"
+  },
+  {
+   "clip": "1348319226 FR0 QC Video.AVI",
+   "expect": "inspect_frame",
+   "got": "verify_job_card",
+   "completed": "verify_job_card",
+   "latency": 1629,
+   "status": "ok"
+  },
+  {
+   "clip": "1349397936 Fitting Video.AVI",
+   "expect": "edge_lens",
+   "got": "clean_finish",
+   "completed": "check_alignment",
+   "latency": 1756,
+   "status": "ok"
+  },
+  {
+   "clip": "1349397936 Fitting Video.AVI",
+   "expect": "edge_lens",
+   "got": "verify_job_card",
+   "completed": "verify_job_card",
+   "latency": 2095,
+   "status": "ok"
+  },
+  {
+   "clip": "1349561695 Fitting Video.AVI",
+   "expect": "fit_lens",
+   "got": "verify_job_card",
+   "completed": "verify_job_card",
+   "latency": 1932,
+   "status": "ok"
+  },
+  {
+   "clip": "1349561695 Fitting Video.AVI",
+   "expect": "fit_lens",
+   "got": "verify_job_card",
+   "completed": "verify_job_card",
+   "latency": 1869,
+   "status": "ok"
+  },
+  {
+   "clip": "SNXS1270000003361851 Fitting Video.AVI",
+   "expect": "tighten_fixings",
+   "got": "verify_job_card",
+   "completed": "verify_job_card",
+   "latency": 1739,
+   "status": "ok"
+  },
+  {
+   "clip": "SNXS1270000003361851 Fitting Video.AVI",
+   "expect": "tighten_fixings",
+   "got": "verify_job_card",
+   "completed": "verify_job_card",
+   "latency": 1848,
+   "status": "ok"
+  }
+ ]
+}

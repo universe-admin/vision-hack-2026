@@ -10,7 +10,7 @@ Track 07, Staff Assistance (Factory + Store) · Vision Hack, 19 December 2026 ·
 
 | | |
 | --- | --- |
-| Live build | https://toe-chambers-change-michel.trycloudflare.com · demo link on a temporary tunnel while the durable host is provisioned; this line is the only place the URL lives, so it swaps in one edit |
+| Live build | https://giants-volunteers-benjamin-cams.trycloudflare.com · demo link on a temporary tunnel while the durable host is provisioned; this line is the only place the URL lives, so it swaps in one edit |
 | GitLab repo | `[BUILD: repo URL]` |
 | Loom walkthrough | `[BUILD: Loom URL]` |
 
@@ -26,7 +26,7 @@ The two numbers it is built to move, in Lenskart's own words: **assembly errors 
 
 ## What this proves, in three sentences
 
-It watches a glazing station, says the next step in under two seconds, and flags a wrong step while it can still be undone. On the hidden eval set it caught every labelled wrong step, M2 1.0, where the checklist baseline catches none, 0.0, while tying the baseline at 0.958 on saying the next step. It deliberately refuses to measure optical quality or read a prescription off the card, because a phone camera cannot do either honestly, and store mode keeps the advisor saying the sentence because every moment it has been tested on is one we wrote.
+It watches a glazing station, says the next step in under two seconds, and flags a wrong step while it can still be undone. On our own synthetic sets it caught every labelled wrong step, M2 1.0, where the checklist baseline catches none, 0.0, while tying the baseline at 0.958 on saying the next step; on six of Lenskart's real ceiling CCTV clips the same engine scores 0.083, because a camera two metres up sees a technician's hands a few dozen pixels wide and the step boundary is not in the image. It deliberately refuses to measure optical quality or read a prescription off the card, because a phone camera cannot do either honestly, and store mode keeps the advisor saying the sentence because every moment it has been tested on is one we wrote.
 
 ## The documents
 
@@ -70,12 +70,13 @@ There are no Lenskart statistics in this repo that we did not have from the brie
 
 | | Status |
 | --- | --- |
-| Next-step accuracy, error recall, false alarms, latency, factory | `[measured]` 19 Dec, hidden set: M1 0.958, M2 1.0, M3 0.0 per clean frame and 0.333 alarm episodes per job, p50 1598 ms, p95 1929 ms, zero blocker misses. Clears every bar. |
+| Next-step accuracy, error recall, false alarms, latency, factory | `[measured]` 19 Dec, hidden set: M1 0.958, M2 1.0, M3 0.0 per clean frame and 0.333 alarm episodes per job, p50 1598 ms, p95 1929 ms, zero blocker misses. Clears every bar on the synthetic practice data and at the decision layer. |
 | Same, store | `[measured]` hidden set: M1 1.0, M2 1.0 (5 of 5 wrong moments), M3 0.0. Passes every bar. Practice recall was 0.833 against 1.0 on hidden, five of six wrong moments against five of five, which is why the advisor keeps the last word. |
 | Baseline without the agent, the number judges ask for first | `[measured]` M1 0.958, M2 0.0. The checklist gets the sequence right and cannot see a wrong step at all. |
 | Cost per job, from real token counts | `[measured]` $0.00133 per job, $1.33 per 1,000 pairs, 53 s for the full harness run |
 | Single-user sequential p95 | `[pending]` the 5778 ms figure is a three-concurrent-call number |
 | Messy subset: gloves, occlusion, low light, two jobs in frame | `[pending]`, the next run |
+| Lenskart's own footage, first run | `[measured]` 6 clips hand-keyed: M1 0.083 single frame, 0.167 with a three-frame window. Ceiling CCTV at two to three metres; the step boundary is not in the image. See `docs/03-evals.md`. |
 | Lenskart's baseline error rate per 1,000 pairs | `[pending]` internal data, week one |
 | Lenskart's current ramp time for a new assembler | `[pending]` internal data, week one |
 
@@ -94,6 +95,7 @@ The headline a judge should take: on the hidden set the system **ties the checkl
 | Store mode is rules-first, not model-first | the expected action is computable from the policy, so the answer key is generated rather than hand-labelled |
 | One engine, two faces | the brief asks for both; two codebases would have been two demos |
 | Report M1 next to M1_model | the model alone scores 0.792 on the hidden set and the graph takes it to 0.958; a single number would hide where the accuracy comes from |
+| A downward bench camera is the sensor, not ceiling CCTV | on Lenskart's own ceiling clips M1 fell from 0.958 to 0.083, and no model work recovers a step boundary that was never photographed |
 | Both faces pass the gate; store still ships suggest-only | store detection is keyed on rules and the advisor's words, and all 24 store moments are ones we wrote, so practice recall of 0.833 against 1.0 on hidden is a small-sample wobble a person should absorb until Lenskart's own moments run |
 | No operator scoring, no person-level metrics | a station that scores its operator is off by the second shift |
 
