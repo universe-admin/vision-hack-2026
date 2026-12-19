@@ -1,9 +1,10 @@
 import base64, json, subprocess, statistics, urllib.request
 E="http://127.0.0.1:8099/api/step"
+# clip identifiers were removed because the footage is Lenskart's; map clip-1..clip-6 to your own copies to re-run.
 KEY={
- "1348790164 FR0 QC Video.AVI":"check_alignment","1349856518 QC Video.mp4":"verify_lens_power",
- "1348319226 FR0 QC Video.AVI":"inspect_frame","1349397936 Fitting Video.AVI":"edge_lens",
- "1349561695 Fitting Video.AVI":"fit_lens","SNXS1270000003361851 Fitting Video.AVI":"tighten_fixings"}
+ "clip-1":"check_alignment","clip-2":"verify_lens_power",
+ "clip-3":"inspect_frame","clip-4":"edge_lens",
+ "clip-5":"fit_lens","clip-6":"tighten_fixings"}
 rows=[]
 for name,expect in KEY.items():
     dur=int(float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f"/downloads/{name}"],capture_output=True,text=True).stdout.strip() or 30))

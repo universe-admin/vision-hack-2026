@@ -1,11 +1,12 @@
 {
+ "note": "clip identifiers were removed because the footage is Lenskart's; clip-1 to clip-6 are the same six clips in the same order everywhere",
  "clips": 6,
  "ticks": 12,
  "M1": 0.0,
  "M4_p50": 1748,
  "rows": [
   {
-   "clip": "1348790164 FR0 QC Video.AVI",
+   "clip": "clip-1",
    "expect": "check_alignment",
    "got": "verify_job_card",
    "completed": "verify_job_card",
@@ -13,7 +14,7 @@
    "status": "ok"
   },
   {
-   "clip": "1348790164 FR0 QC Video.AVI",
+   "clip": "clip-1",
    "expect": "check_alignment",
    "got": "inspect_frame",
    "completed": "verify_job_card",
@@ -21,7 +22,7 @@
    "status": "ok"
   },
   {
-   "clip": "1349856518 QC Video.mp4",
+   "clip": "clip-2",
    "expect": "verify_lens_power",
    "got": null,
    "completed": null,
@@ -29,7 +30,7 @@
    "status": "ask_frame"
   },
   {
-   "clip": "1349856518 QC Video.mp4",
+   "clip": "clip-2",
    "expect": "verify_lens_power",
    "got": null,
    "completed": null,
@@ -37,7 +38,7 @@
    "status": "ask_frame"
   },
   {
-   "clip": "1348319226 FR0 QC Video.AVI",
+   "clip": "clip-3",
    "expect": "inspect_frame",
    "got": "verify_job_card",
    "completed": "verify_job_card",
@@ -45,7 +46,7 @@
    "status": "ok"
   },
   {
-   "clip": "1348319226 FR0 QC Video.AVI",
+   "clip": "clip-3",
    "expect": "inspect_frame",
    "got": "verify_job_card",
    "completed": "verify_job_card",
@@ -53,7 +54,7 @@
    "status": "ok"
   },
   {
-   "clip": "1349397936 Fitting Video.AVI",
+   "clip": "clip-4",
    "expect": "edge_lens",
    "got": "clean_finish",
    "completed": "check_alignment",
@@ -61,7 +62,7 @@
    "status": "ok"
   },
   {
-   "clip": "1349397936 Fitting Video.AVI",
+   "clip": "clip-4",
    "expect": "edge_lens",
    "got": "verify_job_card",
    "completed": "verify_job_card",
@@ -69,7 +70,7 @@
    "status": "ok"
   },
   {
-   "clip": "1349561695 Fitting Video.AVI",
+   "clip": "clip-5",
    "expect": "fit_lens",
    "got": "verify_job_card",
    "completed": "verify_job_card",
@@ -77,7 +78,7 @@
    "status": "ok"
   },
   {
-   "clip": "1349561695 Fitting Video.AVI",
+   "clip": "clip-5",
    "expect": "fit_lens",
    "got": "verify_job_card",
    "completed": "verify_job_card",
@@ -85,7 +86,7 @@
    "status": "ok"
   },
   {
-   "clip": "SNXS1270000003361851 Fitting Video.AVI",
+   "clip": "clip-6",
    "expect": "tighten_fixings",
    "got": "verify_job_card",
    "completed": "verify_job_card",
@@ -93,7 +94,7 @@
    "status": "ok"
   },
   {
-   "clip": "SNXS1270000003361851 Fitting Video.AVI",
+   "clip": "clip-6",
    "expect": "tighten_fixings",
    "got": "verify_job_card",
    "completed": "verify_job_card",

@@ -28,9 +28,9 @@ The live build runs in Lenskart's AWS account **519725946807** (us-east-1, insta
 
 To deploy, an IAM access key was created on 19 Dec 2026 in that account:
 
-- Access key ID: `AKIAXSAQUS63SJ6WM4TU` (IAM user `lenskart-hackathon`, MFA device `arn:aws:iam::519725946807:mfa/lenskart-hackathon`)
+- Access key ID: `AKIA…(redacted)` (IAM user `lenskart-hackathon`, MFA device `arn:aws:iam::519725946807:mfa/lenskart-hackathon`)
 - Created only for this deploy, and used with a short-lived MFA session token.
 - The account's `WorkshopForceMFA` policy denies every service call unless the session is MFA-backed, so this key is **inert on its own**: it cannot read, change or delete anything in the account without a fresh authenticator code.
 - The secret was never written to this repo, to any doc, or to any chat. It existed only in a temporary file on the deploy machine, which is gone.
 
-**Action for Lenskart when they take the account back:** deactivate and then delete the access key `AKIAXSAQUS63SJ6WM4TU`. Nothing in the deployed app depends on it. The instance, the Caddy certificate and both systemd units run without any AWS credential on the box; the app's only secret is `GEMINI_API_KEY` in `/etc/systemd/system/nextstep.service`.
+**Action for Lenskart when they take the account back:** deactivate and then delete the access key created on 19 Dec 2026 for IAM user `lenskart-hackathon`; it is the only key on that user, so find it under IAM, user, Security credentials, sorted by creation date. Nothing in the deployed app depends on it. The instance, the Caddy certificate and both systemd units run without any AWS credential on the box; the app's only secret is `GEMINI_API_KEY` in `/etc/systemd/system/nextstep.service`.

@@ -1,12 +1,13 @@
 import base64, json, urllib.request, statistics
 E="http://127.0.0.1:8099/api/step"
+# clip identifiers were removed because the footage is Lenskart's; map clip-1..clip-6 to your own copies to re-run.
 KEY={
- "1348790164 FR0 QC Video.AVI":("check_alignment","QC bench, technician holding a finished pair over the tray"),
- "1349856518 QC Video.mp4":("verify_lens_power","close-up of a lens and frame under the bench lamp"),
- "1348319226 FR0 QC Video.AVI":("inspect_frame","bench with monitor and frame boxes, frame being handled"),
- "1349397936 Fitting Video.AVI":("edge_lens","fitting bench, frame held over a printed lens layout"),
- "1349561695 Fitting Video.AVI":("fit_lens","fitting bench, lens trays open, hands working at the rim"),
- "SNXS1270000003361851 Fitting Video.AVI":("tighten_fixings","fitting bench, tools and a job card, frame being worked"),
+ "clip-1":("check_alignment","QC bench, technician holding a finished pair over the tray"),
+ "clip-2":("verify_lens_power","close-up of a lens and frame under the bench lamp"),
+ "clip-3":("inspect_frame","bench with monitor and frame boxes, frame being handled"),
+ "clip-4":("edge_lens","fitting bench, frame held over a printed lens layout"),
+ "clip-5":("fit_lens","fitting bench, lens trays open, hands working at the rim"),
+ "clip-6":("tighten_fixings","fitting bench, tools and a job card, frame being worked"),
 }
 import subprocess, os
 rows=[]
