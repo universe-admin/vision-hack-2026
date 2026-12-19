@@ -1,36 +1,38 @@
 {
+ "runs": 5,
+ "note": "each figure is the median of 5 sequential runs of eval/run_eval.py, one call in flight; spread holds the min and max across those runs; the gate is evaluated on the medians",
  "sets": {
   "factory_practice": {
    "clips": 12,
    "ticks": 29,
-   "M1": 0.931,
+   "M1": 0.8621,
    "M2": 1.0,
    "M3": 0.0952,
-   "M4_p50": 1779,
-   "M4_p95": 2018,
+   "M4_p50": 1816,
+   "M4_p95": 2138,
    "utterances_per_job": 2.42,
    "blocker_misses": 0,
    "M1_model": 0.8621,
    "guard_corrections": 6,
-   "usd_per_tick": 0.00054559,
-   "M3_per_job": 0.417,
+   "usd_per_tick": 0.0006,
+   "M3_per_job": 0.1667,
    "clean_frame_count": 21,
    "wrong_frame_count": 8
   },
   "factory_hidden": {
    "clips": 12,
    "ticks": 24,
-   "M1": 0.9583,
-   "M2": 1.0,
+   "M1": 0.9167,
+   "M2": 0.8,
    "M3": 0.0,
-   "M4_p50": 1597.5,
-   "M4_p95": 1929,
+   "M4_p50": 1818.0,
+   "M4_p95": 2075,
    "utterances_per_job": 2.0,
-   "blocker_misses": 0,
-   "M1_model": 0.75,
-   "guard_corrections": 7,
-   "usd_per_tick": 0.00054435,
-   "M3_per_job": 0.333,
+   "blocker_misses": 1,
+   "M1_model": 0.8333,
+   "guard_corrections": 6,
+   "usd_per_tick": 0.0006,
+   "M3_per_job": 0.0,
    "clean_frame_count": 19,
    "wrong_frame_count": 5
   },
@@ -41,8 +43,8 @@
    "M2": 0.8333,
    "M1_model": 0.9167,
    "guard_corrections": 1,
-   "M4_p50": 1608.0,
-   "usd_per_moment": 0.00054069,
+   "M4_p50": 1717.5,
+   "usd_per_moment": 0.0005,
    "M3_per_job": 0.0,
    "clean_moment_count": 6,
    "wrong_moment_count": 6
@@ -54,18 +56,261 @@
    "M2": 1.0,
    "M1_model": 0.8333,
    "guard_corrections": 2,
-   "M4_p50": 1627.0,
-   "usd_per_moment": 0.00053948,
+   "M4_p50": 1713.5,
+   "usd_per_moment": 0.0006,
    "M3_per_job": 0.0,
    "clean_moment_count": 7,
    "wrong_moment_count": 5
   }
  },
+ "spread": {
+  "factory_practice": {
+   "clips": {
+    "min": 12,
+    "max": 12
+   },
+   "ticks": {
+    "min": 29,
+    "max": 29
+   },
+   "M1": {
+    "min": 0.8621,
+    "max": 0.8966
+   },
+   "M2": {
+    "min": 1.0,
+    "max": 1.0
+   },
+   "M3": {
+    "min": 0.0476,
+    "max": 0.0952
+   },
+   "M4_p50": {
+    "min": 1693,
+    "max": 1864
+   },
+   "M4_p95": {
+    "min": 2019,
+    "max": 2302
+   },
+   "utterances_per_job": {
+    "min": 2.42,
+    "max": 2.42
+   },
+   "blocker_misses": {
+    "min": 0,
+    "max": 0
+   },
+   "M1_model": {
+    "min": 0.8276,
+    "max": 0.9655
+   },
+   "guard_corrections": {
+    "min": 4,
+    "max": 8
+   },
+   "usd_per_tick": {
+    "min": 0.00057297,
+    "max": 0.00058521
+   },
+   "M3_per_job": {
+    "min": 0.0833,
+    "max": 0.1667
+   },
+   "clean_frame_count": {
+    "min": 21,
+    "max": 21
+   },
+   "wrong_frame_count": {
+    "min": 8,
+    "max": 8
+   }
+  },
+  "factory_hidden": {
+   "clips": {
+    "min": 12,
+    "max": 12
+   },
+   "ticks": {
+    "min": 24,
+    "max": 24
+   },
+   "M1": {
+    "min": 0.875,
+    "max": 0.9583
+   },
+   "M2": {
+    "min": 0.8,
+    "max": 0.8
+   },
+   "M3": {
+    "min": 0.0,
+    "max": 0.0
+   },
+   "M4_p50": {
+    "min": 1661.0,
+    "max": 1877.0
+   },
+   "M4_p95": {
+    "min": 1956,
+    "max": 2697
+   },
+   "utterances_per_job": {
+    "min": 2.0,
+    "max": 2.0
+   },
+   "blocker_misses": {
+    "min": 1,
+    "max": 1
+   },
+   "M1_model": {
+    "min": 0.7917,
+    "max": 0.8333
+   },
+   "guard_corrections": {
+    "min": 5,
+    "max": 6
+   },
+   "usd_per_tick": {
+    "min": 0.00056732,
+    "max": 0.00058128
+   },
+   "M3_per_job": {
+    "min": 0.0,
+    "max": 0.0
+   },
+   "clean_frame_count": {
+    "min": 19,
+    "max": 19
+   },
+   "wrong_frame_count": {
+    "min": 5,
+    "max": 5
+   }
+  },
+  "store_practice": {
+   "moments": {
+    "min": 12,
+    "max": 12
+   },
+   "M1": {
+    "min": 1.0,
+    "max": 1.0
+   },
+   "M3": {
+    "min": 0.0,
+    "max": 0.0
+   },
+   "M2": {
+    "min": 0.8333,
+    "max": 0.8333
+   },
+   "M1_model": {
+    "min": 0.9167,
+    "max": 0.9167
+   },
+   "guard_corrections": {
+    "min": 1,
+    "max": 1
+   },
+   "M4_p50": {
+    "min": 1556.0,
+    "max": 1774.5
+   },
+   "usd_per_moment": {
+    "min": 0.00053965,
+    "max": 0.00054757
+   },
+   "M3_per_job": {
+    "min": 0.0,
+    "max": 0.0
+   },
+   "clean_moment_count": {
+    "min": 6,
+    "max": 6
+   },
+   "wrong_moment_count": {
+    "min": 6,
+    "max": 6
+   }
+  },
+  "store_hidden": {
+   "moments": {
+    "min": 12,
+    "max": 12
+   },
+   "M1": {
+    "min": 1.0,
+    "max": 1.0
+   },
+   "M3": {
+    "min": 0.0,
+    "max": 0.0
+   },
+   "M2": {
+    "min": 1.0,
+    "max": 1.0
+   },
+   "M1_model": {
+    "min": 0.8333,
+    "max": 0.8333
+   },
+   "guard_corrections": {
+    "min": 2,
+    "max": 2
+   },
+   "M4_p50": {
+    "min": 1633.5,
+    "max": 1866.0
+   },
+   "usd_per_moment": {
+    "min": 0.00054386,
+    "max": 0.0005599
+   },
+   "M3_per_job": {
+    "min": 0.0,
+    "max": 0.0
+   },
+   "clean_moment_count": {
+    "min": 7,
+    "max": 7
+   },
+   "wrong_moment_count": {
+    "min": 5,
+    "max": 5
+   }
+  },
+  "cost": {
+   "usd_per_job": {
+    "min": 0.001387,
+    "max": 0.001416
+   },
+   "wall_clock_s": {
+    "min": 151.2,
+    "max": 215.2
+   }
+  }
+ },
  "cost": {
-  "usd_per_job": 0.00132,
-  "usd_per_1000_pairs": 1.3203,
-  "wall_clock_s": 122.9,
-  "note": "M4 measured sequentially, one call in flight"
+  "usd_per_job": 0.0014,
+  "usd_per_1000_pairs": 1.4,
+  "wall_clock_s": 155.8,
+  "note": "median of 5 runs, one call in flight; wall_clock_s is one run of the harness"
+ },
+ "gate": {
+  "M1_factory_hidden": true,
+  "M2_factory_hidden": true,
+  "M3_factory_hidden": true,
+  "M4_p95_factory_hidden": true,
+  "M1_store_hidden": true,
+  "blocker_misses_zero": false,
+  "factory": false,
+  "M3_store_hidden": true,
+  "store": true,
+  "ship": false,
+  "runs": 5,
+  "runs_shipped": 0,
+  "runs_with_a_blocker_miss": 5
  },
  "baseline": {
   "factory_practice": {
@@ -91,34 +336,21 @@
    "blocker_misses": null
   },
   "store_practice": {
-   "moments": 0,
-   "M1": 0,
+   "moments": 12,
+   "M1": 0.1667,
    "M3": 0.0
   },
   "store_hidden": {
-   "moments": 0,
-   "M1": 0,
+   "moments": 12,
+   "M1": 0.0833,
    "M3": 0.0
   }
  },
- "gate": {
-  "M1_factory_hidden": true,
-  "M2_factory_hidden": true,
-  "M3_factory_hidden": true,
-  "M4_p95_factory_hidden": true,
-  "blocker_misses_zero": true,
-  "M1_store_hidden": true,
-  "M2_store_hidden": true,
-  "M3_store_hidden": true,
-  "factory": true,
-  "store": true,
-  "ship": true
- },
  "run": {
-  "at": "2026-12-19T12:01:00+0530",
-  "model": "gemini-3.5-flash",
+  "at": "2026-12-19T14:08:48+0530",
   "endpoint": "http://127.0.0.1:8099/api/step",
-  "rows": 77,
-  "rows_note": "per-case rows are written by the harness to stdout during a run; they are not persisted here so no stale row list can contradict the set metrics"
+  "model": "gemini-3.5-flash",
+  "runs": 5,
+  "seconds_total": 833.3
  }
 }
