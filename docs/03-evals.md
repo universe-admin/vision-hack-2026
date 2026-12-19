@@ -207,11 +207,14 @@ The manifest lists clips and store moments with their key paths. The harness rep
 
 ## After launch
 
-1. **Every tick is logged** with frame hash, state, proposal, guard decision and latency. No video of people is kept beyond seven days; the trace keeps the decision.
-2. **A weekly failure review** reads every blocker miss and every spoken false alarm, in that order, and each becomes a labelled regression case.
-3. **Shadow mode before autonomy.** L3 is enabled only after four consecutive weeks at or above the bar, re-run weekly on new footage.
-4. **Per-station drift alarm.** A five-point drop in M1 over a week pages the owner, because a drifting station is usually a moved camera or a new lens type, not a model regression.
-5. **Model changes are gated by the same harness** with the blocker veto applied. A cheaper model that misses one blocker is not a cheaper model, it is a worse product.
+The loop is what keeps the bar from decaying once the demo is over, and every item has an owner and a trigger rather than a good intention.
+
+1. **Every tick is logged** with frame hash, state, proposal, guard decision and latency. No video of people is kept beyond seven days; the trace keeps the decision, not the person.
+2. **A weekly failure review**, owned by the model owner, reads every blocker miss and every spoken false alarm, in that order. Each one becomes a labelled case in the regression set within seven days, and the count of open failures is reported next to the accuracy rather than as a footnote.
+3. **A monthly taxonomy review**, owned by the quality lead. H03 is the reason this exists: the key scored a planned clean that the model had no way to see, so the key itself can be the defect. Once a month the key is re-read against the SOP, and any step that cannot be settled from a camera is either removed or given a sensor that can settle it.
+4. **Shadow mode before autonomy.** L3 is enabled only after four consecutive weeks at or above the bar on new footage, and the blocker veto is re-applied every week of that run, not only at the end.
+5. **Per-station drift alarm.** A five-point drop in M1 over a week pages the station owner. The first check is the camera and the lens type, because a drifting station is usually a moved mount or a new product, not a model regression.
+6. **Model changes are gated by the same harness** with the blocker veto applied. A cheaper model that misses one blocker is not a cheaper model, it is a worse product.
 
 ## What would make me not launch
 

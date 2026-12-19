@@ -50,13 +50,15 @@ Two expansions, in this order.
 
 ## The company-level case
 
-By month twelve the product is three things Lenskart does not have today:
+The claim is narrow, because we have not been inside Lenskart and will not pretend to know what it already tracks. An error rate per 1,000 pairs almost certainly exists as a report. What does not exist, on the evidence of the brief asking for it, is a system that moves that number and can say which change moved it.
 
-1. **A measured error rate that moves.** Assembly errors per 1,000 pairs, tracked per station, with the interventions that changed it. The number exists; what does not exist is a system that moves it and can prove which change did.
-2. **A ramp time that is a curve, not an anecdote.** Every new hire produces a trace, so training investment can be judged instead of assumed.
-3. **An executable SOP.** The process lives in a file the floor runs, which is the precondition for any further automation on the line. A robot arm cannot follow a PDF. It can follow a step graph.
+By month twelve the product is three things that follow from that gap:
 
-That third one is the strategic argument. The station copilot is the cheapest way to make Lenskart's assembly process machine-readable, and every later automation on the line depends on that being done first.
+1. **A measured error rate that moves, with attribution.** Every station produces a trace, so a fall in errors can be tied to a step, a station, a shift or a change in the SOP, rather than to a training day someone remembers.
+2. **A ramp time that is a curve, not an anecdote.** Every new hire produces a trace, so training spend can be judged instead of assumed. This is the cheapest thing to buy and the easiest to defend in a budget review.
+3. **An executable SOP.** The process lives in a file the floor runs. That is the precondition for any later automation on the line, because a robot arm cannot follow a PDF and it can follow a step graph.
+
+The three buyers are different, and naming them is the point: plant operations owns the error rate, training owns the ramp, and whoever owns automation owns the SOP. The station copilot is the cheapest way to make Lenskart's assembly process machine-readable, and every later automation depends on that being done first.
 
 ## The four ways this fails
 
