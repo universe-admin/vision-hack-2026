@@ -8,6 +8,7 @@ set -euo pipefail
 REGION=${REGION:-us-east-1}
 NAME=${NAME:-nextstep}
 REPO=${REPO:-https://github.com/universe-admin/vision-hack-2026}
+export PATH=$PATH:/home/sandbox/.local/bin
 command -v aws >/dev/null || { echo "aws CLI not installed: pip3 install --user awscli (or use the AWS console path in DEPLOY.md)"; exit 1; }
 aws configure set aws_access_key_id "$AWS_ACCESS_KEY_ID"
 aws configure set aws_secret_access_key "$AWS_SECRET_ACCESS_KEY"
@@ -26,7 +27,9 @@ aws ec2 authorize-security-group-ingress --group-id "$SG" --ip-permissions \
 USER_DATA=$(cat <<'CLOUD'
 #!/bin/bash
 set -eux
-dnf -y install nodejs git caddy
+dnf -y install nodejs git curl
+curl -1sLf https://dl.cloudsmith.io/public/caddy/stable/setup.rpm.sh | bash
+dnf -y install caddy
 git clone REPO /opt/nextstep
 cat > /etc/systemd/system/nextstep.service <<'UNIT'
 [Unit]
