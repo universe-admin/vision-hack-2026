@@ -68,6 +68,15 @@ Throughout the documents, each figure is marked:
 
 There are no Lenskart statistics in this repo that we did not have from the brief. Where a number was missing, it is labelled rather than estimated and dressed up.
 
+## The track's three criteria, in its words
+
+| The brief asks | Our measure | Measured, from `eval/results.json` |
+| --- | --- | --- |
+| Right next step, checked against the answer key | M1 | factory 0.875 hidden, 0.862 practice; store 1.0 hidden, 1.0 practice |
+| Wrong steps caught | M2 | factory 0.8 hidden, 1.0 practice; store 1.0 hidden, 0.833 practice |
+| False alarms raised | M3 | factory 0.0 hidden, 0.048 practice per clean frame; store 0.0 both sets |
+| Time from the action to the instruction | M4 | factory p50 1757 ms, p95 2019 ms; store p50 1632 ms hidden, 1664 ms practice |
+
 ## What is measured today, and what is not
 
 | | Status |

@@ -84,6 +84,14 @@ That is a product finding, not a model finding. A station copilot needs a downwa
 
 ## The four measurements
 
+The track's brief asks for three things. This is where each one is measured.
+
+| The brief asks | Our measure | Measured, from `eval/results.json` |
+| --- | --- | --- |
+| Right next step, checked against the answer key | M1 | factory 0.875 hidden, 0.862 practice; store 1.0 hidden, 1.0 practice |
+| Wrong steps caught | M2 | factory 0.8 hidden, 1.0 practice; store 1.0 hidden, 0.833 practice |
+| False alarms raised | M3 | factory 0.0 hidden, 0.048 practice per clean frame; store 0.0 both sets |
+| Time from the action to the instruction | M4 | factory p50 1757 ms, p95 2019 ms; store p50 1632 ms hidden, 1664 ms practice |
 | # | Measurement | Definition | Unit |
 | --- | --- | --- | --- |
 | M1 | Next step correct | the step the engine says next equals the answer key's step for that tick, within one tick of the action | % of scorable ticks |
