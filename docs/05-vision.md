@@ -14,9 +14,9 @@ The path is not a feature list. It is a sequence of **who is accountable for a p
 
 ### Move 1 · Weeks 0 to 6: one station, one shift, measured
 
-Two stations on one line, L1 autonomy, speaking the next step and flagging blockers, with the harness run weekly on that line's own footage. The gate to continue is the one in `03-evals.md`: M1 at 90%, M2 at 85%, M3 under 0.2 per minute, zero blocker misses on the hidden set. Nothing is bought until that gate passes, and the baseline error rate is measured in the same six weeks.
+Two stations on one line, L1 autonomy, speaking the next step and flagging blockers, with the harness run weekly on that line's own footage. The gate to continue is the one in `03-evals.md`: M1 at 90%, M2 at 85%, M3 under 0.2 per clean frame, and a veto on any blocker miss. Nothing is bought until that gate passes, and the baseline error rate is measured in the same six weeks.
 
-The 19 December run cleared every factory bar on our own practice data except the messy subset, which has not been run yet: M1 0.958, M2 1.0, M3 0.0 per clean frame, p50 1598 ms, p95 1929 ms, zero blocker misses (`03-evals.md`).
+The 19 December runs did not clear the factory gate. Median across five runs: M1 0.875 against a 0.90 bar, M2 0.8 against 0.85, and one blocker missed in every run, so the gate is false and no station is piloted (`03-evals.md`). The store face passed every bar. That is why Move 1 below starts with the blocker and the camera rather than with a rollout, and why the store face is the part that can move first.
 
 It also produced the finding that shapes Move 1. On six of Lenskart's own practice clips, filmed from ceiling CCTV, M1 fell to 0.083. So the first thing Move 1 buys is not accuracy work, it is a camera: a downward-facing phone at bench distance, which is the sensor this product is designed around.
 

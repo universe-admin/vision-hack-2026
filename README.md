@@ -10,7 +10,7 @@ Track 07, Staff Assistance (Factory + Store) · Vision Hack, 19 December 2026 ·
 
 | | |
 | --- | --- |
-| Live build | https://52.206.87.147.sslip.io · running in a Lenskart AWS account, us-east-1, behind a real certificate, on a box that comes back by itself after a reboot; this line is the only place the URL lives |
+| Live build | https://52.206.87.147.sslip.io · durable host, health check at /api/health returns ok; this line is the only place the URL lives, so it swaps in one edit |
 | GitLab repo | `[BUILD: repo URL]` |
 | Loom walkthrough | `[BUILD: Loom URL]` |
 
@@ -26,7 +26,7 @@ The two numbers it is built to move, in Lenskart's own words: **assembly errors 
 
 ## What this proves, in three sentences
 
-It watches a glazing station, says the next step in under two seconds, and flags a wrong step while it can still be undone. On our own synthetic sets it caught every labelled wrong step, M2 1.0, where the checklist baseline catches none, 0.0, while tying the baseline at 0.958 on saying the next step; on six of Lenskart's real ceiling CCTV clips the same engine scores 0.083, because a camera two metres up sees a technician's hands a few dozen pixels wide and the step boundary is not in the image. It deliberately refuses to measure optical quality, and a scanned prescription cannot reach the rules engine until the operator confirms it, because a wrong value is a silent and expensive error; store mode also keeps the advisor saying the sentence because every moment it has been tested on is one we wrote.
+It watches a glazing station, says the next step in under two seconds, and flags a wrong step while it can still be undone. On our own synthetic sets, five runs against the shipped commit, it caught four of every five labelled wrong steps and missed one blocker in every run, so the factory gate is false and nothing ships; on six of Lenskart's real ceiling CCTV clips the same engine scores 0.083, because a camera two metres up sees a technician's hands a few dozen pixels wide and the step boundary is not in the image. It deliberately refuses to measure optical quality, and a scanned prescription cannot reach the rules engine until the operator confirms it, because a wrong value is a silent and expensive error; store mode also keeps the advisor saying the sentence because every moment it has been tested on is one we wrote.
 
 ## The documents
 
@@ -70,17 +70,18 @@ There are no Lenskart statistics in this repo that we did not have from the brie
 
 | | Status |
 | --- | --- |
-| Next-step accuracy, error recall, false alarms, latency, factory | `[measured]` 19 Dec, hidden set: M1 0.958, M2 1.0, M3 0.0 per clean frame and 0.333 alarm episodes per job, p50 1598 ms, p95 1929 ms, zero blocker misses. Clears every bar on the synthetic practice data and at the decision layer. |
-| Same, store | `[measured]` hidden set: M1 1.0, M2 1.0 (5 of 5 wrong moments), M3 0.0. Passes every bar. Practice recall was 0.833 against 1.0 on hidden, five of six wrong moments against five of five, which is why the advisor keeps the last word. |
-| Baseline without the agent, the number judges ask for first | `[measured]` M1 0.958, M2 0.0. The checklist gets the sequence right and cannot see a wrong step at all. |
-| Cost per job, from real token counts | `[measured]` $0.00133 per job, $1.33 per 1,000 pairs, 53 s for the full harness run |
-| Single-user sequential p95 | `[pending]` the 5778 ms figure is a three-concurrent-call number |
+| Next-step accuracy, error recall, false alarms, latency, factory | `[measured]` five runs, commit 8064eb3, medians: M1 0.875 against a 0.90 bar, M2 0.8 against 0.85, one blocker missed in every run, p50 1757 ms, p95 2019 ms. **Gate false, 0 of 5 runs shipped.** |
+| Same, store | `[measured]` hidden set: M1 1.0, M2 1.0 (5 of 5 wrong moments), M3 0.0, gate true on every run. Practice recall 0.833 against 1.0 on hidden, five of six against five of five, which is why the advisor keeps the last word. |
+| The one blocker miss | `[measured]` H03 tick 2, missed in all five runs: the model reports `check_alignment` equal to the recorded history while the key expects a clean first. A planned action, not a skip any code rule can see. |
+| Baseline without the agent, the number judges ask for first | `[pending]` a re-run on the current key. The earlier baseline was measured against an older key and is withdrawn rather than compared. |
+| Cost per job, from real token counts | `[measured]` $0.0014 per job and $1.40 per 1,000 pairs, median across five runs |
+| Single-user sequential latency | `[measured]` p50 1757 ms, p95 2019 ms across five runs; the 5778 ms figure is a three-concurrent-call capacity number |
 | Messy subset: gloves, occlusion, low light, two jobs in frame | `[pending]`, the next run |
 | Lenskart's own footage, first run | `[measured]` 6 clips hand-keyed: M1 0.083 single frame, 0.167 with a three-frame window. Ceiling CCTV at two to three metres; the step boundary is not in the image. See `docs/03-evals.md`. |
 | Lenskart's baseline error rate per 1,000 pairs | `[pending]` internal data, week one |
 | Lenskart's current ramp time for a new assembler | `[pending]` internal data, week one |
 
-The headline a judge should take: on the hidden set the system **ties the checklist at saying the next step (0.958 to 0.958) and beats it completely at seeing a wrong step (1.0 to 0.0)**, which is the number the brief asks for. Both columns are in `docs/03-evals.md`, including the perception-only score, because the accuracy is mostly the step graph's and saying so is the honest version. Both faces clear the gate, so `gate.ship` is true, and the documents also say plainly that the sets are synthetic and ours, which is the limit a judge should test first.
+The headline a judge should take: **the factory face does not pass its own gate, and the reason is one tick in one case.** Five runs, one blocker missed in every one, M1 at 0.875 against a 0.90 bar, so `gate.ship` is false and 0 of 5 runs shipped. The miss is H03 tick 2, where the model and the answer key disagree about whether a clean comes before the alignment check, and no deterministic guard can see an intention. The store face passes every bar. The documents also say plainly that the sets are synthetic and ours, and that on Lenskart's own ceiling footage the engine scores 0.083, which is the limit a judge should test first.
 
 `docs/03-evals.md` holds the exact schema, so the harness output and these documents cannot drift apart.
 
@@ -94,8 +95,9 @@ The headline a judge should take: on the hidden set the system **ties the checkl
 | Autonomy stops at L2 in the prototype | L3 changes who is accountable for a pair leaving the line, which is Lenskart's call, not ours |
 | Store mode is rules-first, not model-first | the expected action is computable from the policy, so the answer key is generated rather than hand-labelled |
 | One engine, two faces | the brief asks for both; two codebases would have been two demos |
-| Report M1 next to M1_model | the model alone scores 0.792 on the hidden set and the graph takes it to 0.958; a single number would hide where the accuracy comes from |
-| A downward bench camera is the sensor, not ceiling CCTV | on Lenskart's own ceiling clips M1 fell from 0.958 to 0.083, and no model work recovers a step boundary that was never photographed |
+| Report M1 next to M1_model | the perception-only score is lower than the shipped figure in every run and the step graph is what closes the gap; a single number would hide where the accuracy comes from, and would also hide the graph's blind spot |
+| A downward bench camera is the sensor, not ceiling CCTV | on Lenskart's own ceiling clips M1 fell to 0.083 from 87.5% on the synthetic set, and no model work recovers a step boundary that was never photographed |
+| Publish a failed gate rather than tune it | one blocker miss vetoes the factory face, and a systematic miss we can explain is worth more than an average we tuned |
 | Both faces pass the gate; store still ships suggest-only | store detection is keyed on rules and the advisor's words, and all 24 store moments are ones we wrote, so practice recall of 0.833 against 1.0 on hidden is a small-sample wobble a person should absorb until Lenskart's own moments run |
 | No operator scoring, no person-level metrics | a station that scores its operator is off by the second shift |
 

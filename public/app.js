@@ -413,6 +413,10 @@ async function runStore() {
     $('sWhy').textContent = out.why || '—';
     $('sLat').textContent = (out.latency_ms || roundtrip) + ' ms';
     $('sGuard').textContent = (out.guard && out.guard.length) ? out.guard.join(', ') : 'pass';
+    if (out.guard && out.guard.indexOf('model_unavailable') >= 0) {
+      $('sInst').textContent = out.instruction;
+      $('sWhy').textContent = (out.why || '') + ' — model unavailable, rulebook answer';
+    }
     $('sAlarm').classList.toggle('on', !!(out.wrong && out.wrong.detected));
     if (out.wrong && out.wrong.detected) $('sAlarmText').textContent = (out.wrong.observed || '') + (out.wrong.reason ? ' — ' + out.wrong.reason : '');
     $('btnStoreDone').disabled = !out.next;

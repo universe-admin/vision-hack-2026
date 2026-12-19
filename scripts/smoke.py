@@ -63,13 +63,24 @@ def request(method, path, body=None, raw=None):
 RESULTS = []
 
 
+REQUIRE_MODEL = "--require-model" in sys.argv
+
+
 def check(name, fn):
     try:
         ok, detail = fn()
     except Exception as e:  # a check that throws is a failed check, not a crashed script
         ok, detail = False, "%s: %s" % (type(e).__name__, e)
+    if ok is None and REQUIRE_MODEL:
+        ok, detail = False, "skipped because the model was unavailable, and --require-model was given: " + detail
     RESULTS.append((name, ok, detail))
-    print(("PASS  " if ok else "FAIL  ") + name + " — " + detail)
+    label = "PASS  " if ok is True else ("SKIP  " if ok is None else "FAIL  ")
+    print(label + name + " — " + detail)
+
+
+def fell_back(j):
+    """True when the app answered from the rulebook because the model could not be reached."""
+    return "model_unavailable" in ((j or {}).get("guard") or []) or ((j or {}).get("model") == "rules_only")
 
 
 def no_stack(r):
@@ -96,6 +107,8 @@ def c_factory():
     })
     j = r["json"] or {}
     nxt = (j.get("next") or {}).get("step")
+    if fell_back(j) and not nxt:
+        return None, "model unavailable, app answered from the fallback (guard %s)" % j.get("guard")
     ok = r["status"] == 200 and bool(nxt) and no_stack(r)
     return ok, "status %s, next %s, %s ms" % (r["status"], nxt, r["ms"])
 
@@ -104,6 +117,8 @@ def c_store():
     r = request("POST", "/api/step", {"mode": "store", "case": STORE_CASE, "history": []})
     j = r["json"] or {}
     nxt = (j.get("next") or {}).get("step")
+    if fell_back(j) and not nxt:
+        return None, "model unavailable, store answered from the rules engine (guard %s)" % j.get("guard")
     ok = r["status"] == 200 and bool(nxt) and no_stack(r)
     return ok, "status %s, next %s, %s ms" % (r["status"], nxt, r["ms"])
 
@@ -124,6 +139,8 @@ def c_unconfirmed_confirmed_ok():
     case["rx"]["confirmed"] = True
     r = request("POST", "/api/step", {"mode": "store", "case": case, "history": []})
     j = r["json"] or {}
+    if fell_back(j):
+        return None, "model unavailable, fallback used"
     ok = r["status"] == 200 and bool((j.get("next") or {}).get("step"))
     return ok, "status %s, next %s" % (r["status"], (j.get("next") or {}).get("step"))
 
@@ -137,6 +154,8 @@ def c_minor():
     }, "history": []})
     j = r["json"] or {}
     step = (j.get("next") or {}).get("step")
+    if fell_back(j) and step == "escalate_supervisor":
+        return True, "status %s, next %s (answered from the rulebook, model unavailable)" % (r["status"], step)
     ok = r["status"] == 200 and step == "escalate_supervisor"
     return ok, "status %s, next %s" % (r["status"], step)
 
@@ -144,6 +163,8 @@ def c_minor():
 def c_scan_refusal():
     r = request("POST", "/api/scan-rx", {"image": {"data": BLANK_JPEG, "mime": "image/jpeg"}})
     j = r["json"] or {}
+    if r["status"] == 502 or (j.get("error") or "").startswith("gemini"):
+        return None, "model unavailable, scan refused with %s" % (j.get("error") or r["status"])
     fields = j.get("fields") or {}
     read_any = any((v or {}).get("status") == "read" for v in fields.values())
     ok = r["status"] == 200 and j.get("readable") is False and not read_any and no_stack(r)
@@ -174,6 +195,8 @@ def c_no_case():
 def c_missing_field_asks():
     r = request("POST", "/api/step", {"mode": "store", "case": {"moment": "customer just walked in"}, "history": []})
     j = r["json"] or {}
+    if fell_back(j) and j.get("status") == "ask_case":
+        return True, "status %s, ask_case (rulebook, model unavailable)" % r["status"]
     ok = r["status"] == 200 and j.get("status") == "ask_case" and bool(j.get("instruction"))
     return ok, "status %s, %s, asks: %s" % (r["status"], j.get("status"), (j.get("instruction") or "")[:60])
 
@@ -182,7 +205,7 @@ def c_watch_silent():
     r = request("POST", "/api/watch", {"image": {"data": BLANK_JPEG, "mime": "image/jpeg"}, "history": []})
     j = r["json"] or {}
     ok = r["status"] == 200 and j.get("status") in ("silent", "hold") and not j.get("spoken")
-    return ok, "status %s, watch %s, spoken %r" % (r["status"], j.get("status"), j.get("spoken"))
+    return ok, "status %s, watch %s, spoken %r, reason %s" % (r["status"], j.get("status"), j.get("spoken"), j.get("reason"))
 
 
 def c_watch_needs_image():
@@ -200,6 +223,8 @@ OUT_OF_ORDER_STATE = ("Out of order: the frame is already polished and in the ca
 def c_out_of_order_flags():
     r = request("POST", "/api/step", {"mode": "factory", "state": OUT_OF_ORDER_STATE, "history": []})
     j = r["json"] or {}
+    if fell_back(j):
+        return None, "model unavailable, factory answered with ask_frame instead of inventing a step"
     wrong = (j.get("wrong") or {}).get("detected") is True
     ok = r["status"] == 200 and wrong
     return ok, "status %s, wrong %s, guard %s" % (r["status"], wrong, j.get("guard"))
@@ -226,9 +251,10 @@ CHECKS = [
 print("NextStep smoke test against " + BASE)
 for name, fn in CHECKS:
     check(name, fn)
-failed = [n for n, ok, _ in RESULTS if not ok]
+failed = [n for n, ok, _ in RESULTS if ok is False]
+skipped = [n for n, ok, _ in RESULTS if ok is None]
 print("")
-print("%d/%d passed" % (len(RESULTS) - len(failed), len(RESULTS)))
+print("%d/%d passed, %d skipped (model unavailable)" % (len(RESULTS) - len(failed) - len(skipped), len(RESULTS), len(skipped)))
 if failed:
     print("FAILED: " + "; ".join(failed))
     sys.exit(1)

@@ -65,7 +65,7 @@ The model proposes; a deterministic validator decides whether the floor hears it
 
 This is the answer to "a do-not line in a prompt is not a guard". The model cannot talk the station into skipping a step, because the sequence is not the model's to decide. It can only report where the job is on a sequence it did not write.
 
-The guard is not decoration, and the eval shows it working: on the hidden set the model's own next-step accuracy was 0.75, and after the guard it was 0.958. The guard corrected the model six times across the hidden set's 24 scored frames. Those six corrections are the difference between a station tool and a model that is right most of the time.
+The guard is not decoration, and the eval shows both sides of it. Where the model's state disagrees with the record, the guard corrects it, and the shipped score is higher than the perception-only score in every run. Where the model's state agrees with the record, the guard has nothing to correct, and that is its blind spot: H03 tick 2 in `03-evals.md` is a case where the model reports the step the record already holds while the key says a step was planned and skipped. No code rule can see an intention, so the miss is a taxonomy and sensor question rather than a prompt one. A guard makes the sequence safe from the model. It does not make the model right.
 
 ### 4. When it stays quiet
 
@@ -122,6 +122,8 @@ The prototype stops at L2 on purpose. L3 and above change who is accountable for
 
 Every failure mode degrades to the deterministic step graph, which needs no model. The station keeps telling the operator the sequence even when the vision layer is blind. That is the difference between a demo and a tool.
 
+When the model cannot be reached at all, the app says so and behaves like a degraded tool rather than a broken one. The store face answers from the rules engine alone, and the response carries a `model_unavailable` note so nobody mistakes a rule lookup for a model judgement. The factory face keeps the station-state picker working and asks for a frame instead of inventing a step. This is a fallback path, not a feature: it exists so the tool fails honestly, and every number in `03-evals.md` was measured with the live model, so the fallback is not part of those measurements.
+
 ### 8. Latency budget
 
 The brief scores time from action to instruction, so the budget is explicit:
@@ -134,7 +136,7 @@ The brief scores time from action to instruction, so the budget is explicit:
 | guard | 10 ms | local JSON graph |
 | speech start | 300 ms | browser speech, preloaded |
 | **budget, action to instruction** | **1.3 s p50, 2.5 s p95** | target is under 2 s |
-| **measured, hidden set** | **1.60 s p50, 1.93 s p95** | `[measured]`, sequential, one operator, one station |
+| **measured, hidden set** | **1.76 s p50, 2.02 s p95** | `[measured]`, median across five runs, sequential, one operator |
 | measured, three concurrent calls | 1.85 s p50, 5.78 s p95 | `[measured]`, a capacity number, deliberately not the quoted one |
 
 Change detection is what makes this affordable. Most ticks are near-identical frames and never reach the model, so the cost per job is a fraction of frames times tokens.
