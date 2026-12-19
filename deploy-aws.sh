@@ -62,7 +62,13 @@ aws ec2 wait instance-running --instance-ids "$ID"
 IP=$(aws ec2 describe-instances --instance-ids "$ID" --query 'Reservations[0].Instances[0].PublicIpAddress' --output text)
 echo "instance $ID at $IP"
 echo "url https://$IP.sslip.io"
+# wait for the box to answer, then run the smoke test. A failing smoke test stops here
+# with a non-zero exit, so a broken build never gets called deployed.
 for i in $(seq 1 30); do sleep 10
-  if curl -fsS "https://$IP.sslip.io/api/step" >/dev/null 2>&1; then echo "SMOKE OK"; exit 0; fi
+  if curl -fsS "https://$IP.sslip.io/api/health" >/dev/null 2>&1; then break; fi
 done
-echo "SMOKE FAILED: instance is up but the app did not answer"; exit 2
+if ! curl -fsS "https://$IP.sslip.io/api/health" >/dev/null 2>&1; then
+  echo "SMOKE FAILED: instance is up but the app never answered"; exit 2
+fi
+echo "instance answering, running smoke test"
+python3 scripts/smoke.py "https://$IP.sslip.io" || { echo "SMOKE FAILED: deploy rejected"; exit 2; }

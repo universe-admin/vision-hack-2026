@@ -2,13 +2,22 @@
 const $ = (id) => document.getElementById(id);
 
 async function postStep(body) {
-  const res = await fetch('/api/step', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  let res;
+  try {
+    res = await fetch('/api/step', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  } catch (e) {
+    console.warn('nextstep: request failed', e && e.message);
+    const err = new Error('service_down'); throw err;
+  }
   const ct = res.headers.get('content-type') || '';
-  if (!res.ok || !ct.includes('application/json')) {
+  let out = null;
+  if (ct.includes('application/json')) { try { out = await res.json(); } catch { out = null; } }
+  if (!res.ok) {
     console.warn('nextstep: origin answered', res.status, ct);
+    if (out && out.error) { const e = new Error(out.error); e.status = res.status; e.detail = out.message || ''; throw e; }
     const e = new Error('service_down'); e.status = res.status; throw e;
   }
-  const out = await res.json();
+  if (!out) { const e = new Error('service_down'); e.status = res.status; throw e; }
   if (out.error) throw new Error(out.error);
   return out;
 }
@@ -187,6 +196,8 @@ function buildCase() {
       valid: !/expired|no doctor|not signed|unsigned|2023|2022|2021/.test(notes),
       requires_lab: [sph, cyl, parseFloat($('sphL').value || '0'), parseFloat($('cylL').value || '0')]
         .some((v, i) => (i % 2 === 0 ? (v <= -8 || v >= 6) : v <= -2.5)),
+      source: rx.scanned ? 'scan' : 'typed',
+      confirmed: rx.scanned ? rx.confirmed : true,
     },
     frame: { name: $('frame').value || 'unspecified frame', stock, price },
     customer: { budget_max: budget, age: ageMatch ? parseInt(ageMatch[1], 10) : null, minor: ageMatch ? parseInt(ageMatch[1], 10) < 18 : /minor|child|kid/.test(notes) },
@@ -318,10 +329,12 @@ async function runStore() {
     $('storeErr').textContent = '';
   } catch (e) {
     const down = e.message === 'service_down';
-    $('storeErr').textContent = down ? '' : String(e.message || e);
-    $('sLabel').textContent = down ? 'Link problem' : 'Error';
-    $('sName').textContent = down ? DOWN : 'Could not read the case';
-    $('sInst').textContent = down ? 'Tap Get next step to try again.' : String(e.message || e);
+    const unconfirmed = e.message === 'rx_unconfirmed';
+    $('storeErr').textContent = down || unconfirmed ? '' : String(e.message || e);
+    $('sLabel').textContent = down ? 'Link problem' : (unconfirmed ? 'Not confirmed' : 'Error');
+    $('sName').textContent = down ? DOWN : (unconfirmed ? 'Confirm the prescription first' : 'Could not read the case');
+    $('sInst').textContent = down ? 'Tap Get next step to try again.'
+      : (unconfirmed ? 'The scanned values are not confirmed yet. Check them and tap Confirm prescription.' : String(e.message || e));
   }
 }
 $('btnStore').onclick = runStore;

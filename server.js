@@ -20,12 +20,31 @@ const server = http.createServer((req, res) => {
     let raw = '';
     req.on('data', (d) => { raw += d; if (raw.length > 8e6) req.destroy(); });
     req.on('end', async () => {
+      let body;
       try {
-        const body = JSON.parse(raw || '{}');
+        body = JSON.parse(raw || '{}');
+      } catch {
+        return json(res, 400, { ok: false, error: 'invalid_json', message: 'The request body is not valid JSON.' });
+      }
+      if (!body || typeof body !== 'object' || Array.isArray(body)) {
+        return json(res, 400, { ok: false, error: 'invalid_json', message: 'The request body must be a JSON object.' });
+      }
+      if (body.mode !== 'factory' && body.mode !== 'store') {
+        return json(res, 400, { ok: false, error: 'bad_request', message: 'mode must be "factory" or "store".' });
+      }
+      if (body.mode === 'store' && (!body.case || typeof body.case !== 'object')) {
+        return json(res, 400, { ok: false, error: 'no_case', message: 'store mode needs a case object.' });
+      }
+      // a scanned prescription is only usable after a human confirmed it: refuse before spending a model call
+      const rx = body.mode === 'store' && body.case && body.case.rx;
+      if (rx && rx.source === 'scan' && rx.confirmed !== true) {
+        return json(res, 409, { ok: false, error: 'rx_unconfirmed', message: 'The scanned prescription has not been confirmed by the operator.' });
+      }
+      try {
         const out = await step(body);
         json(res, 200, out);
       } catch (e) {
-        json(res, 500, { error: String(e && e.message || e) });
+        json(res, 500, { ok: false, error: 'server_error', message: String(e && e.message || e) });
       }
     });
     return;
