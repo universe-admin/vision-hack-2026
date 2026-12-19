@@ -6,6 +6,8 @@ Track 07, Staff Assistance (Factory + Store) · Vision Hack, 19 December 2026 ·
 
 **At a glance:** factory gate **false**, M1 87.5% against a 90% bar, wrong-step recall 80%, the single blocker tick undecided at this key, detected in some runs and missed in others, cost $0.0014 per job. Store gate true. On Lenskart's own ceiling clips, M1 0.083.
 
+**Live:** https://52.206.87.147.sslip.io · **Repo:** https://gitlab-visionhack.lenskart.com/shivashish/lenskart-vision-hack_2 · **Loom:** https://www.loom.com/share/6d20a34c670547eaa74b3310647b6e8e
+
 ---
 
 ## Submission links
