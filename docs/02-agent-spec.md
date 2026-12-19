@@ -143,7 +143,21 @@ Change detection is what makes this affordable. Most ticks are near-identical fr
 
 ### 9. Store face
 
-No camera, same loop. Input is the prescription record, live stock for the store, and a rules file with rule IDs. The planner returns the next best action plus the rule that produced it; the guard checks that every proposed action cites a rule that exists and that no action contradicts a hard rule, such as offering a mount outside the prescription range. The assistant confirms before anything is said to a customer. Autonomy here stays at L1, suggest only, because the person across the counter is a customer and the cost of a wrong sentence is not recoverable.
+No camera, same loop, different failure modes. Input is the prescription record, live stock for the store, and a rules file in which every rule has an ID and a severity.
+
+**What comes in.** A typed prescription, or a photographed slip. The scan returns strict JSON, sph, cyl and axis per eye, each field with its own confidence. The scan is a proposal: anything under 0.6 confidence or not visible comes back empty and named, and the form shows scanned values amber and unconfirmed with **Get next step** disabled. The server also refuses a store request that arrives unconfirmed, so the gate is not only in the browser. Confirming turns the values green; editing any field flips it back to unconfirmed.
+
+**How a step is chosen.** The planner reads the rules against the confirmed prescription and stock, and returns one next action plus the ID of the rule that produced it. Two rules can point in different directions, and the resolution is fixed rather than judged:
+
+- **Hard rules beat stock rules.** A frame in stock in the right size triggers an offer, but a lens rule that cannot be satisfied blocks it. The engine returns the blocking rule and the action that resolves it, not the offer.
+- **A missing input is asked for, not inferred.** No PD on the slip means no lens quote, whatever the stock says. The next action is to measure the PD, and the rule that held the action is named on screen.
+- **A conflict with no resolution goes to the person.** If two rules of the same severity disagree, the engine shows both and asks the advisor to choose, rather than picking one and sounding certain.
+
+That last case is the store face's version of the guard's blind spot. The engine is allowed to be unsure; it is not allowed to be quietly wrong in front of a customer.
+
+**What it has measured.** Hidden set: next step 1.0, wrong steps caught 1.0 (five of five). Practice set: next step 1.0, wrong steps caught 0.833 (five of six), which is why the advisor keeps the last word (`03-evals.md`). The scan is outside the scored eval and has four manual cases: clean slip all six fields at 0.99 in about two seconds for $0.0008, painted-over cells returned empty and named, blurred slip unreadable, ceiling bench frame unreadable.
+
+**Autonomy.** L1, suggest only. The person across the counter is a customer, and the cost of a wrong sentence is not recoverable by an edit.
 
 ## What this spec does not include
 

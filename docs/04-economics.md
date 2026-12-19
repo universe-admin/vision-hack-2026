@@ -88,13 +88,13 @@ The training case is also the one that compounds: every new hire is trained agai
 
 ## Store face
 
-Cost per store per day: about **150 counter moments** `[assumption]` at the measured unit cost of one analysis is **₹17 per store per day**, ₹440 a month. That is not a cost line, it is a rounding error, which is why the store face is worth piloting rather than dropping.
+Cost per store per day: about **150 counter moments** `[assumption]` at the measured unit cost of one analysis is **₹17 per store per day**, ₹440 a month. That is not a cost line, it is a rounding error.
 
-Value: out-of-stock moments. If a store hits six a day `[assumption]` and the next-best-action recovers one sale in seven, that is about 0.9 recovered pairs a day. At an average pair of ₹4,000 and a 60% gross margin `[assumption]`, that is roughly **₹2,100 of gross margin per store per day** against ₹17 of cost. The ratio is enormous, which is exactly why the number has to be measured in a pilot rather than believed from a spreadsheet. `[pending]`
+The value side is modelled, not measured, and this document will not dress it up. The store face earns money by recovering sales that an out-of-stock frame would have lost, and we have no measurement of how often that happens or what one is worth: no pilot, no counter data, no recovery rate. A revenue figure here would be three assumptions multiplied together, so there is not one.
 
-The conservative version, if recovery is one sale in twenty-one, is one recovered pair every three and a half days, about ₹690 of gross margin a day. The case survives a large error in that assumption.
+What is measured is the quality, and that is the reason the store face is the part that could move first: next step 1.0 and wrong steps caught 1.0 on the hidden set, 1.0 and 0.833 on practice, at ₹17 a store a day and ₹440 a month (`03-evals.md`). That is cheap enough to pilot on accuracy alone, and the pilot's first job is to measure out-of-stock recovery rather than to defend this page's arithmetic. `[pending]`
 
-What it has not survived yet is contact with real moments. Store recall was 0.833 on the practice set against 1.0 on hidden, five of six wrong moments against five of five, and every moment so far is one we wrote ourselves. That is why the advisor keeps the last word and why the recovery rate above is an assumption to test in a pilot rather than a number to bank.
+The one caution is the same one the factory face taught. Store recall was 0.833 on the practice set against 1.0 on hidden, five of six wrong moments against five of five, and every moment so far is one we wrote ourselves. That is why the advisor keeps the last word.
 
 ## The cost of nagging
 

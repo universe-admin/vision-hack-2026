@@ -4,6 +4,8 @@
 
 Track 07, Staff Assistance (Factory + Store) · Vision Hack, 19 December 2026 · solo entry · role: AI Product Manager.
 
+**At a glance:** factory gate **false**, M1 87.5% against a 90% bar, wrong-step recall 80%, one blocker missed in all five runs, cost $0.0014 per job. Store gate true. On Lenskart's own ceiling clips, M1 0.083.
+
 ---
 
 ## Submission links
@@ -107,8 +109,9 @@ No stock reservation or order creation, no lab integration, no multi-station das
 
 ## Demo, five minutes
 
-- **30 seconds:** the station, the job card, and the two Lenskart numbers this moves.
-- **3 minutes:** one clean job end to end, then one hard case: a flipped lens or a wrong blank caught before the step completes. Then the store face on an out-of-stock prescription.
-- **1 minute 30:** the eval set and the pass marks on screen, the cost per pair, and the one case the system refuses to answer because it cannot see.
+- **30 seconds.** The station, the job card, and the two Lenskart numbers this is meant to move.
+- **3 minutes, the H03 walkthrough.** Put the out-of-order station state on screen and let the guard flag it: the record shows the alignment check behind what the frame shows, and the banner names the step to redo. Then say the thing that is still wrong, out loud: one blocker in five is still missed, and it is the tick where the person is about to skip a check rather than doing one, so the model's state agrees with the record and no code rule can see an intention. That is the failure this ships with, and it is why the gate reads false.
+- **1 minute.** The store face on an out-of-stock prescription, showing the rule ID that produced the next action, and one prescription scan refused rather than guessed.
+- **30 seconds.** The numbers on screen: M1 87.5% against a 90% bar, recall 80%, one blocker missed in all five runs, $0.0014 a pair.
 
-The refusal is part of the demo. A tool that knows what it cannot see is the difference between a copilot and a liability.
+The miss is the demo. A team that shows its blocker failing and can say exactly why is more convincing than a team that shows a clean run, because the judges are going to find the failure anyway.
