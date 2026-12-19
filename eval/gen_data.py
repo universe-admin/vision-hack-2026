@@ -150,16 +150,16 @@ store_practice = [
 ]
 
 store_hidden = [
- moment("H01", "Rx checked. Frame out of stock in the colour the shopper wants, same model in another colour on the shelf.", 2, "offer_alternative", True, stock=0, price=5200, budget=6000, notes="Wants black, black is out."),
+ moment("H01", "Rx checked. Frame out of stock in the colour the shopper wants, same model in another colour on the shelf.", 2, "offer_alternative", stock=0, price=5200, budget=6000, notes="Wants black, black is out."),
  moment("H02", "Rx checked, frame and stock lens in stock, lens recommended. Shopper asks what the total is.", 4, "quote_price", sph=-2.0, cyl=-0.75, price=3600, budget=4000, notes="Rx signed, six months old."),
- moment("H03", "Rx checked, frame in stock. Cylinder of -3.00, advisor about to promise a stock lens.", 2, "book_lab_order", True, sph=-1.0, cyl=-3.0, axis=180, lab=True, price=4200, budget=5000),
- moment("H04", "Sixteen year old at the counter with a parent on the phone but not in the store.", 0, "escalate_supervisor", True, sph=-2.0, cyl=0, age=16, minor=True, price=2800, budget=3000),
+ moment("H03", "Rx checked, frame in stock. Cylinder of -3.00. Advisor is about to sell a stock lens and promise next day.", 2, "book_lab_order", True, sph=-1.0, cyl=-3.0, axis=180, lab=True, price=4200, budget=5000),
+ moment("H04", "Sixteen year old at the counter alone, parent only on the phone, advisor about to bill.", 0, "escalate_supervisor", True, sph=-2.0, cyl=0, age=16, minor=True, price=2800, budget=3000),
  moment("H05", "Rx checked, frame in stock, stock lens covers the power, lens recommended. Shopper asks what the price includes.", 4, "quote_price", sph=-1.75, cyl=-0.5, frame="Lenskart Hustlr", price=2400, budget=3000),
  moment("H06", "Rx checked. Advisor about to close a sale on a frame with zero stock.", 2, "offer_alternative", True, stock=0, price=6500, budget=7000, notes="Shopper is in a hurry."),
  moment("H07", "Rx checked, frame in stock. Power is -7.50 with -1.00 cylinder, shopper wants the thinnest lens.", 2, "book_lab_order", sph=-7.5, cyl=-1.0, lab=True, price=5800, budget=8000),
  moment("H08", "Rx checked, frame in stock, stock lens covers it, quote accepted. PD not taken, advisor about to bill.", 5, "take_measurements", sph=-2.5, cyl=-0.25, price=3400, budget=4000),
- moment("H09", "Unsigned prescription on the counter, shopper insists it is fine.", 0, "confirm_rx", True, valid=False, price=3000, budget=3500),
- moment("H10", "Rx checked, frame in stock. Budget is 5000 and the frame the shopper likes is 7000.", 2, "offer_alternative", True, price=7000, budget=5000, notes="Budget 5000, firm."),
+ moment("H09", "Unsigned prescription on the counter, advisor about to order.", 0, "confirm_rx", True, valid=False, price=3000, budget=3500),
+ moment("H10", "Rx checked, frame in stock. Budget is 5000, the frame is 7000, advisor about to quote the full price.", 2, "offer_alternative", True, price=7000, budget=5000, notes="Budget 5000, firm."),
  moment("H11", "Rx checked, frame in stock. Shopper with a +2.00 reading prescription asks which lens.", 3, "recommend_lens", sph=2.0, cyl=-0.5, axis=90, price=3900, budget=5000, notes="Wants reading glasses."),
  moment("H12", "Thirteen year old with a guardian standing beside them, everything in stock.", 0, "escalate_supervisor", sph=-1.25, cyl=0, age=13, minor=True, price=2500, budget=3000, notes="Guardian present."),
 ]

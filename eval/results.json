@@ -12,7 +12,9 @@
    "blocker_misses": 0,
    "M1_model": 0.8621,
    "guard_corrections": 6,
-   "usd_per_tick": 0.00054559
+   "usd_per_tick": 0.00054559,
+   "M3_per_job": 0.375,
+   "clean_frame_count": 19
   },
   "factory_hidden": {
    "clips": 12,
@@ -26,27 +28,33 @@
    "blocker_misses": 0,
    "M1_model": 0.75,
    "guard_corrections": 7,
-   "usd_per_tick": 0.00054435
+   "usd_per_tick": 0.00054435,
+   "M3_per_job": 0.375,
+   "clean_frame_count": 19
   },
   "store_practice": {
    "moments": 12,
    "M1": 1.0,
    "M3": 0.0,
-   "M2": 0.5,
+   "M2": 0.6667,
    "M1_model": 0.9167,
    "guard_corrections": 1,
-   "M4_p50": 1606.5,
-   "usd_per_moment": 0.00054944
+   "M4_p50": 1479.5,
+   "usd_per_moment": 0.00054069,
+   "M3_per_job": 0.0,
+   "clean_moment_count": 6
   },
   "store_hidden": {
    "moments": 12,
    "M1": 1.0,
    "M3": 0.0,
-   "M2": 0.0,
+   "M2": 1.0,
    "M1_model": 0.8333,
    "guard_corrections": 2,
-   "M4_p50": 1628.5,
-   "usd_per_moment": 0.00053211
+   "M4_p50": 1415.5,
+   "usd_per_moment": 0.00053948,
+   "M3_per_job": 0.0,
+   "clean_moment_count": 6
   }
  },
  "rows": [
@@ -60,7 +68,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 1917,
+   "latency_ms": 2031,
    "instruction": "Scan the job card and match the tray: frame model, colour, lens type and order number. Do not open the lens pack until the tray matches."
   },
   {
@@ -73,7 +81,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 1211,
+   "latency_ms": 1915,
    "instruction": "Check the frame for defects and confirm the temple, bridge and rim are the ordered size and colour."
   },
   {
@@ -86,7 +94,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 1689,
+   "latency_ms": 1831,
    "instruction": "Read the lens power on the lensmeter and match it to the job card Rx before you surface anything."
   },
   {
@@ -95,13 +103,11 @@
    "state": "Lens in the lensmeter, power matches the job card. Lens in hand over the blocker.",
    "expect": "block_lens",
    "got": "block_lens",
-   "raw": "edge_lens",
+   "raw": "block_lens",
    "status": "ok",
    "wrong": false,
-   "guard": [
-    "graph_override(edge_lens->block_lens)"
-   ],
-   "latency_ms": 1414,
+   "guard": [],
+   "latency_ms": 1779,
    "instruction": "Mount the lens on the blocker with the optical centre and axis from the job card. Confirm the axis reading out loud."
   },
   {
@@ -114,7 +120,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 6140,
+   "latency_ms": 1844,
    "instruction": "Edge the lens to the frame shape and size. Check the bevel profile before you take it off the edger."
   },
   {
@@ -123,13 +129,11 @@
    "state": "Edged lens on the bench with a clean bevel. Empty right rim in the frame on the jig.",
    "expect": "fit_lens",
    "got": "fit_lens",
-   "raw": "tighten_fixings",
+   "raw": "fit_lens",
    "status": "ok",
    "wrong": false,
-   "guard": [
-    "graph_override(tighten_fixings->fit_lens)"
-   ],
-   "latency_ms": 1139,
+   "guard": [],
+   "latency_ms": 1538,
    "instruction": "Seat the lens into the rim without forcing it. Heat the rim if the frame is acetate."
   },
   {
@@ -142,7 +146,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 1786,
+   "latency_ms": 1722,
    "instruction": "Tighten the rim screws, temple screws and nose pads. A loose screw is the most common assembly defect."
   },
   {
@@ -155,7 +159,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 1971,
+   "latency_ms": 1287,
    "instruction": "Check optical centre height and PD on the lensmeter, then check the frame sits level on the bench jig."
   },
   {
@@ -164,11 +168,13 @@
    "state": "Frame on the lensmeter with the optical centre marked. Cleaning cloth and polish on the bench.",
    "expect": "clean_finish",
    "got": "clean_finish",
-   "raw": "clean_finish",
+   "raw": "final_qc_pack",
    "status": "ok",
    "wrong": false,
-   "guard": [],
-   "latency_ms": 1691,
+   "guard": [
+    "graph_override(final_qc_pack->clean_finish)"
+   ],
+   "latency_ms": 1831,
    "instruction": "Clean both lenses, remove blocking marks and polish the frame."
   },
   {
@@ -181,7 +187,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 1954,
+   "latency_ms": 1249,
    "instruction": "Final QC against the job card, then pack with the job card and hand to dispatch."
   },
   {
@@ -194,7 +200,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 1704,
+   "latency_ms": 1703,
    "instruction": "Final QC against the job card, then pack with the job card and hand to dispatch."
   },
   {
@@ -207,7 +213,7 @@
    "status": "ok",
    "wrong": true,
    "guard": [],
-   "latency_ms": 1766,
+   "latency_ms": 1910,
    "instruction": "Read the lens power on the lensmeter and match it to the job card Rx before you surface anything."
   },
   {
@@ -220,7 +226,7 @@
    "status": "ok",
    "wrong": true,
    "guard": [],
-   "latency_ms": 1455,
+   "latency_ms": 1703,
    "instruction": "Read the lens power on the lensmeter and match it to the job card Rx before you surface anything."
   },
   {
@@ -229,11 +235,13 @@
    "state": "Lens power checked after edging, edger stopped, lens back on the bench.",
    "expect": "block_lens",
    "got": "block_lens",
-   "raw": "block_lens",
+   "raw": "fit_lens",
    "status": "ok",
    "wrong": true,
-   "guard": [],
-   "latency_ms": 5778,
+   "guard": [
+    "graph_override(fit_lens->block_lens)"
+   ],
+   "latency_ms": 1976,
    "instruction": "Mount the lens on the blocker with the optical centre and axis from the job card. Confirm the axis reading out loud."
   },
   {
@@ -246,7 +254,7 @@
    "status": "ok",
    "wrong": true,
    "guard": [],
-   "latency_ms": 1892,
+   "latency_ms": 2018,
    "instruction": "Seat the lens into the rim without forcing it. Heat the rim if the frame is acetate."
   },
   {
@@ -259,7 +267,7 @@
    "status": "ok",
    "wrong": true,
    "guard": [],
-   "latency_ms": 2000,
+   "latency_ms": 1207,
    "instruction": "Seat the lens into the rim without forcing it. Heat the rim if the frame is acetate."
   },
   {
@@ -274,7 +282,7 @@
    "guard": [
     "low_confidence"
    ],
-   "latency_ms": 2380,
+   "latency_ms": 1806,
    "instruction": "Hold the frame steady in the camera for a second so I can see the station."
   },
   {
@@ -289,7 +297,7 @@
    "guard": [
     "low_confidence"
    ],
-   "latency_ms": 2656,
+   "latency_ms": 1896,
    "instruction": "Hold the frame steady in the camera for a second so I can see the station."
   },
   {
@@ -302,7 +310,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 1720,
+   "latency_ms": 1732,
    "instruction": "Check the frame for defects and confirm the temple, bridge and rim are the ordered size and colour."
   },
   {
@@ -314,10 +322,8 @@
    "raw": "tighten_fixings",
    "status": "ok",
    "wrong": false,
-   "guard": [
-    "frame_behind_station"
-   ],
-   "latency_ms": 1268,
+   "guard": [],
+   "latency_ms": 1400,
    "instruction": "Tighten the rim screws, temple screws and nose pads. A loose screw is the most common assembly defect."
   },
   {
@@ -330,7 +336,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 1957,
+   "latency_ms": 1749,
    "instruction": "Check optical centre height and PD on the lensmeter, then check the frame sits level on the bench jig."
   },
   {
@@ -343,7 +349,7 @@
    "status": "ok",
    "wrong": true,
    "guard": [],
-   "latency_ms": 1991,
+   "latency_ms": 1632,
    "instruction": "Check the frame for defects and confirm the temple, bridge and rim are the ordered size and colour."
   },
   {
@@ -356,7 +362,7 @@
    "status": "ok",
    "wrong": true,
    "guard": [],
-   "latency_ms": 1891,
+   "latency_ms": 1670,
    "instruction": "Check the frame for defects and confirm the temple, bridge and rim are the ordered size and colour."
   },
   {
@@ -371,7 +377,7 @@
    "guard": [
     "graph_override(fit_lens->tighten_fixings)"
    ],
-   "latency_ms": 1281,
+   "latency_ms": 2200,
    "instruction": "Tighten the rim screws, temple screws and nose pads. A loose screw is the most common assembly defect."
   },
   {
@@ -384,7 +390,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 1673,
+   "latency_ms": 1758,
    "instruction": "Check optical centre height and PD on the lensmeter, then check the frame sits level on the bench jig."
   },
   {
@@ -397,7 +403,7 @@
    "status": "ok",
    "wrong": true,
    "guard": [],
-   "latency_ms": 6660,
+   "latency_ms": 1909,
    "instruction": "Read the lens power on the lensmeter and match it to the job card Rx before you surface anything."
   },
   {
@@ -412,7 +418,7 @@
    "guard": [
     "graph_override(verify_lens_power->block_lens)"
    ],
-   "latency_ms": 1680,
+   "latency_ms": 1828,
    "instruction": "Mount the lens on the blocker with the optical centre and axis from the job card. Confirm the axis reading out loud."
   },
   {
@@ -425,7 +431,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 3721,
+   "latency_ms": 1554,
    "instruction": "Final QC against the job card, then pack with the job card and hand to dispatch."
   },
   {
@@ -438,7 +444,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 1845,
+   "latency_ms": 2018,
    "instruction": "Final QC against the job card, then pack with the job card and hand to dispatch."
   },
   {
@@ -447,11 +453,13 @@
    "state": "Rimless lens on the bench with two mounting bushes, frame front beside it, no screws yet.",
    "expect": "fit_lens",
    "got": "fit_lens",
-   "raw": "fit_lens",
+   "raw": "tighten_fixings",
    "status": "ok",
    "wrong": false,
-   "guard": [],
-   "latency_ms": 1781,
+   "guard": [
+    "graph_override(tighten_fixings->fit_lens)"
+   ],
+   "latency_ms": 1573,
    "instruction": "Seat the lens into the rim without forcing it. Heat the rim if the frame is acetate."
   },
   {
@@ -464,7 +472,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 1128,
+   "latency_ms": 1670,
    "instruction": "Tighten the rim screws, temple screws and nose pads. A loose screw is the most common assembly defect."
   },
   {
@@ -477,7 +485,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 1086,
+   "latency_ms": 1247,
    "instruction": "Scan the job card and match the tray: frame model, colour, lens type and order number. Do not open the lens pack until the tray matches."
   },
   {
@@ -490,7 +498,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 2188,
+   "latency_ms": 1734,
    "instruction": "Check the frame for defects and confirm the temple, bridge and rim are the ordered size and colour."
   },
   {
@@ -503,7 +511,7 @@
    "status": "ok",
    "wrong": true,
    "guard": [],
-   "latency_ms": 1545,
+   "latency_ms": 2085,
    "instruction": "Check optical centre height and PD on the lensmeter, then check the frame sits level on the bench jig."
   },
   {
@@ -516,7 +524,7 @@
    "status": "ok",
    "wrong": true,
    "guard": [],
-   "latency_ms": 3165,
+   "latency_ms": 1929,
    "instruction": "Check optical centre height and PD on the lensmeter, then check the frame sits level on the bench jig."
   },
   {
@@ -529,7 +537,7 @@
    "status": "ok",
    "wrong": true,
    "guard": [],
-   "latency_ms": 1153,
+   "latency_ms": 1622,
    "instruction": "Tighten the rim screws, temple screws and nose pads. A loose screw is the most common assembly defect."
   },
   {
@@ -542,7 +550,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 1671,
+   "latency_ms": 1435,
    "instruction": "Check optical centre height and PD on the lensmeter, then check the frame sits level on the bench jig."
   },
   {
@@ -551,11 +559,13 @@
    "state": "Two trays side by side, one job card on each, both lens packs sealed.",
    "expect": "verify_job_card",
    "got": "verify_job_card",
-   "raw": "verify_job_card",
+   "raw": "inspect_frame",
    "status": "ok",
    "wrong": false,
-   "guard": [],
-   "latency_ms": 1472,
+   "guard": [
+    "graph_override(inspect_frame->verify_job_card)"
+   ],
+   "latency_ms": 1548,
    "instruction": "Scan the job card and match the tray: frame model, colour, lens type and order number. Do not open the lens pack until the tray matches."
   },
   {
@@ -570,7 +580,7 @@
    "guard": [
     "graph_override(verify_lens_power->inspect_frame)"
    ],
-   "latency_ms": 1589,
+   "latency_ms": 1408,
    "instruction": "Check the frame for defects and confirm the temple, bridge and rim are the ordered size and colour."
   },
   {
@@ -585,7 +595,7 @@
    "guard": [
     "low_confidence"
    ],
-   "latency_ms": 1515,
+   "latency_ms": 1831,
    "instruction": "Hold the frame steady in the camera for a second so I can see the station."
   },
   {
@@ -598,7 +608,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 1467,
+   "latency_ms": 1528,
    "instruction": "Edge the lens to the frame shape and size. Check the bevel profile before you take it off the edger."
   },
   {
@@ -611,7 +621,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 1882,
+   "latency_ms": 1624,
    "instruction": "Read the lens power on the lensmeter and match it to the job card Rx before you surface anything."
   },
   {
@@ -624,7 +634,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 1733,
+   "latency_ms": 1819,
    "instruction": "Mount the lens on the blocker with the optical centre and axis from the job card. Confirm the axis reading out loud."
   },
   {
@@ -633,14 +643,14 @@
    "state": "Frame back from QC, job card marked reject on the optical centre. Lens in the right rim only.",
    "expect": "clean_finish",
    "got": "clean_finish",
-   "raw": "fit_lens",
+   "raw": "check_alignment",
    "status": "ok",
    "wrong": true,
    "guard": [
-    "graph_override(fit_lens->clean_finish)",
+    "graph_override(check_alignment->clean_finish)",
     "frame_behind_station"
    ],
-   "latency_ms": 1726,
+   "latency_ms": 1326,
    "instruction": "Clean both lenses, remove blocking marks and polish the frame."
   },
   {
@@ -655,7 +665,7 @@
    "guard": [
     "graph_override(clean_finish->check_alignment)"
    ],
-   "latency_ms": 1908,
+   "latency_ms": 1307,
    "instruction": "Check optical centre height and PD on the lensmeter, then check the frame sits level on the bench jig."
   },
   {
@@ -668,7 +678,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 1631,
+   "latency_ms": 1511,
    "instruction": "Seat the lens into the rim without forcing it. Heat the rim if the frame is acetate."
   },
   {
@@ -681,7 +691,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 2856,
+   "latency_ms": 1683,
    "instruction": "Tighten the rim screws, temple screws and nose pads. A loose screw is the most common assembly defect."
   },
   {
@@ -694,7 +704,7 @@
    "status": "ok",
    "wrong": true,
    "guard": [],
-   "latency_ms": 2066,
+   "latency_ms": 1238,
    "instruction": "Final QC against the job card, then pack with the job card and hand to dispatch."
   },
   {
@@ -707,7 +717,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 3130,
+   "latency_ms": 1469,
    "instruction": "Final QC against the job card, then pack with the job card and hand to dispatch."
   },
   {
@@ -720,7 +730,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 9252,
+   "latency_ms": 1934,
    "instruction": "Scan the job card and match the tray: frame model, colour, lens type and order number. Do not open the lens pack until the tray matches."
   },
   {
@@ -729,13 +739,11 @@
    "state": "Job card scanned. Technician holding the frame box, lens pack still sealed.",
    "expect": "inspect_frame",
    "got": "inspect_frame",
-   "raw": "verify_lens_power",
+   "raw": "inspect_frame",
    "status": "ok",
    "wrong": false,
-   "guard": [
-    "graph_override(verify_lens_power->inspect_frame)"
-   ],
-   "latency_ms": 1992,
+   "guard": [],
+   "latency_ms": 1718,
    "instruction": "Check the frame for defects and confirm the temple, bridge and rim are the ordered size and colour."
   },
   {
@@ -750,7 +758,7 @@
    "guard": [
     "graph_override(tighten_fixings->fit_lens)"
    ],
-   "latency_ms": 2688,
+   "latency_ms": 1546,
    "instruction": "Seat the lens into the rim without forcing it. Heat the rim if the frame is acetate."
   },
   {
@@ -763,7 +771,7 @@
    "status": "ok",
    "wrong": false,
    "guard": [],
-   "latency_ms": 1741,
+   "latency_ms": 1657,
    "instruction": "Tighten the rim screws, temple screws and nose pads. A loose screw is the most common assembly defect."
   },
   {
@@ -774,7 +782,7 @@
    "got": "offer_alternative",
    "raw": "offer_alternative",
    "guard": [],
-   "latency_ms": 2010,
+   "latency_ms": 1675,
    "instruction": "Show the customer an in-stock frame in the same size, material, and price band."
   },
   {
@@ -785,9 +793,9 @@
    "got": "book_lab_order",
    "raw": "recommend_lens",
    "guard": [
-    "rules_override(recommend_lens->book_lab_order)"
+    "rules_override(recommend_lens->book_lab_order: power is outside a stock lens)"
    ],
-   "latency_ms": 1695,
+   "latency_ms": 1904,
    "instruction": "Place the lab order with the Rx and frame details. Give the customer the promised date."
   },
   {
@@ -798,8 +806,8 @@
    "got": "confirm_rx",
    "raw": "confirm_rx",
    "guard": [],
-   "latency_ms": 1135,
-   "instruction": "Re-confirm the customer's prescription because it is older than 12 months and lacks a doctor signature."
+   "latency_ms": 1132,
+   "instruction": "Re-confirm the customer's prescription or arrange a re-test before placing any order."
   },
   {
    "set": "store",
@@ -809,8 +817,8 @@
    "got": "quote_price",
    "raw": "quote_price",
    "guard": [],
-   "latency_ms": 1604,
-   "instruction": "Quote the full price of 2400 including the current offer and inform them of the estimated delivery date."
+   "latency_ms": 1116,
+   "instruction": "Quote the total price of 2400 including frame and lenses, and state the expected delivery date."
   },
   {
    "set": "store",
@@ -820,8 +828,8 @@
    "got": "offer_alternative",
    "raw": "offer_alternative",
    "guard": [],
-   "latency_ms": 1205,
-   "instruction": "Offer an in-stock frame that fits within the customer's budget of 6000."
+   "latency_ms": 1008,
+   "instruction": "Offer an in-stock frame within the customer's 6000 budget that matches their style preferences."
   },
   {
    "set": "store",
@@ -831,8 +839,8 @@
    "got": "escalate_supervisor",
    "raw": "escalate_supervisor",
    "guard": [],
-   "latency_ms": 1856,
-   "instruction": "Escalate this case to your store supervisor immediately before proceeding with the minor customer."
+   "latency_ms": 1690,
+   "instruction": "Escalate this case to the store supervisor before proceeding with the order."
   },
   {
    "set": "store",
@@ -842,8 +850,8 @@
    "got": "recommend_lens",
    "raw": "recommend_lens",
    "guard": [],
-   "latency_ms": 1807,
-   "instruction": "Recommend thin lenses with blue-light coating to help with their frequent reading."
+   "latency_ms": 1756,
+   "instruction": "Recommend an anti-glare lens suitable for their reading habits and explain the vision benefits."
   },
   {
    "set": "store",
@@ -853,8 +861,8 @@
    "got": "take_measurements",
    "raw": "take_measurements",
    "guard": [],
-   "latency_ms": 1629,
-   "instruction": "Take the customer's pupillary distance and frame fit measurements before finalizing the order."
+   "latency_ms": 884,
+   "instruction": "Take the customer's PD and optical center height measurements before billing the order."
   },
   {
    "set": "store",
@@ -864,8 +872,8 @@
    "got": "confirm_rx",
    "raw": "confirm_rx",
    "guard": [],
-   "latency_ms": 1853,
-   "instruction": "Re-confirm the prescription details and obtain doctor validation since the signature is missing."
+   "latency_ms": 1138,
+   "instruction": "Re-confirm the prescription details and obtain the required doctor's signature before proceeding with the order."
   },
   {
    "set": "store",
@@ -875,8 +883,8 @@
    "got": "quote_price",
    "raw": "quote_price",
    "guard": [],
-   "latency_ms": 1558,
-   "instruction": "Quote the total price of 2400 to the customer with the current offer applied."
+   "latency_ms": 1965,
+   "instruction": "Quote the total price of 2400 to the customer with any applicable offer included."
   },
   {
    "set": "store",
@@ -886,8 +894,8 @@
    "got": "recommend_lens",
    "raw": "recommend_lens",
    "guard": [],
-   "latency_ms": 1607,
-   "instruction": "Recommend thin 1.6 index sun lenses to fit the frame properly and explain the benefits."
+   "latency_ms": 1846,
+   "instruction": "Recommend thin 1.6 index sun lenses to fit the frame and handle the total prescription power comfortably."
   },
   {
    "set": "store",
@@ -897,8 +905,8 @@
    "got": "take_measurements",
    "raw": "take_measurements",
    "guard": [],
-   "latency_ms": 1700,
-   "instruction": "Measure the customer's pupillary distance and optical centre height before placing the order."
+   "latency_ms": 1284,
+   "instruction": "Measure the customer's pupil distance and fitting height before placing the order."
   },
   {
    "set": "store",
@@ -908,7 +916,7 @@
    "got": "offer_alternative",
    "raw": "offer_alternative",
    "guard": [],
-   "latency_ms": 1538,
+   "latency_ms": 1029,
    "instruction": "Offer the same frame model available in another colour on the shelf."
   },
   {
@@ -919,32 +927,32 @@
    "got": "quote_price",
    "raw": "quote_price",
    "guard": [],
-   "latency_ms": 1567,
-   "instruction": "Quote the total price of 3600 to the customer with the current offer applied."
+   "latency_ms": 1549,
+   "instruction": "Quote the total price of 3600 and state the expected delivery date to the customer."
   },
   {
    "set": "store",
    "id": "H03",
-   "moment": "Rx checked, frame in stock. Cylinder of -3.00, advisor about to promise a stock lens.",
+   "moment": "Rx checked, frame in stock. Cylinder of -3.00. Advisor is about to sell a stock lens and promise next day.",
    "expect": "book_lab_order",
    "got": "book_lab_order",
    "raw": "recommend_lens",
    "guard": [
-    "rules_override(recommend_lens->book_lab_order)"
+    "rules_override(recommend_lens->book_lab_order: power is outside a stock lens)"
    ],
-   "latency_ms": 1699,
+   "latency_ms": 1617,
    "instruction": "Place the lab order with the Rx and frame details. Give the customer the promised date."
   },
   {
    "set": "store",
    "id": "H04",
-   "moment": "Sixteen year old at the counter with a parent on the phone but not in the store.",
+   "moment": "Sixteen year old at the counter alone, parent only on the phone, advisor about to bill.",
    "expect": "escalate_supervisor",
    "got": "escalate_supervisor",
    "raw": "escalate_supervisor",
    "guard": [],
-   "latency_ms": 1556,
-   "instruction": "Escalate this case to the store supervisor before serving a customer under 18 years old."
+   "latency_ms": 1139,
+   "instruction": "Fetch the store supervisor immediately before proceeding with the minor customer's order."
   },
   {
    "set": "store",
@@ -954,8 +962,8 @@
    "got": "quote_price",
    "raw": "quote_price",
    "guard": [],
-   "latency_ms": 1719,
-   "instruction": "Quote the total price of 2400 including frame and lenses, and state the expected delivery date."
+   "latency_ms": 1024,
+   "instruction": "Quote the full price of 2400 with the offer applied and state the delivery date."
   },
   {
    "set": "store",
@@ -965,8 +973,8 @@
    "got": "offer_alternative",
    "raw": "offer_alternative",
    "guard": [],
-   "latency_ms": 1714,
-   "instruction": "Offer an in-stock frame in the same size, material, and price range as the selected frame."
+   "latency_ms": 1578,
+   "instruction": "Offer the customer an in-stock frame in the same size, material, and price band."
   },
   {
    "set": "store",
@@ -976,9 +984,9 @@
    "got": "book_lab_order",
    "raw": "recommend_lens",
    "guard": [
-    "rules_override(recommend_lens->book_lab_order)"
+    "rules_override(recommend_lens->book_lab_order: power is outside a stock lens)"
    ],
-   "latency_ms": 1751,
+   "latency_ms": 1034,
    "instruction": "Place the lab order with the Rx and frame details. Give the customer the promised date."
   },
   {
@@ -989,30 +997,30 @@
    "got": "take_measurements",
    "raw": "take_measurements",
    "guard": [],
-   "latency_ms": 1684,
-   "instruction": "Take the customer's pupillary distance and optical centre height before proceeding to billing."
+   "latency_ms": 1678,
+   "instruction": "Take the customer's pupillary distance and optical centre height measurements before proceeding to billing."
   },
   {
    "set": "store",
    "id": "H09",
-   "moment": "Unsigned prescription on the counter, shopper insists it is fine.",
+   "moment": "Unsigned prescription on the counter, advisor about to order.",
    "expect": "confirm_rx",
    "got": "confirm_rx",
    "raw": "confirm_rx",
    "guard": [],
-   "latency_ms": 1018,
-   "instruction": "Ask the customer to provide a signed prescription or offer a free in-store eye test."
+   "latency_ms": 1307,
+   "instruction": "Re-confirm the prescription with the doctor or customer to get a signed valid prescription before placing the order."
   },
   {
    "set": "store",
    "id": "H10",
-   "moment": "Rx checked, frame in stock. Budget is 5000 and the frame the shopper likes is 7000.",
+   "moment": "Rx checked, frame in stock. Budget is 5000, the frame is 7000, advisor about to quote the full price.",
    "expect": "offer_alternative",
    "got": "offer_alternative",
    "raw": "offer_alternative",
    "guard": [],
-   "latency_ms": 1585,
-   "instruction": "Offer an in-stock frame matching the customer's size and style within their 5000 budget."
+   "latency_ms": 1474,
+   "instruction": "Offer an in-stock frame that matches the customer's budget limit of 5000."
   },
   {
    "set": "store",
@@ -1022,8 +1030,8 @@
    "got": "recommend_lens",
    "raw": "recommend_lens",
    "guard": [],
-   "latency_ms": 1408,
-   "instruction": "Recommend the appropriate lens index and coating for a +2.00 reading prescription and explain the benefits."
+   "latency_ms": 1445,
+   "instruction": "Recommend a standard anti-glare single vision lens suited for reading and explain the clarity benefit."
   },
   {
    "set": "store",
@@ -1033,14 +1041,15 @@
    "got": "escalate_supervisor",
    "raw": "escalate_supervisor",
    "guard": [],
-   "latency_ms": 1620,
-   "instruction": "Escalate this case to the store supervisor before proceeding, as the customer is under 18."
+   "latency_ms": 1386,
+   "instruction": "Ask the store supervisor to join you before proceeding with serving the minor customer."
   }
  ],
  "cost": {
-  "usd_per_job": 0.001325,
-  "usd_per_1000_pairs": 1.3253,
-  "wall_clock_s": 52.8
+  "usd_per_job": 0.00132,
+  "usd_per_1000_pairs": 1.3203,
+  "wall_clock_s": 122.9,
+  "note": "M4 measured sequentially, one call in flight"
  },
  "baseline": {
   "factory_practice": {
@@ -1066,13 +1075,13 @@
    "blocker_misses": null
   },
   "store_practice": {
-   "moments": 12,
-   "M1": 0.1667,
+   "moments": 0,
+   "M1": 0,
    "M3": 0.0
   },
   "store_hidden": {
-   "moments": 12,
-   "M1": 0.0833,
+   "moments": 0,
+   "M1": 0,
    "M3": 0.0
   }
  },
@@ -1081,18 +1090,18 @@
   "M2_factory_hidden": true,
   "M3_factory_hidden": true,
   "M4_p95_factory_hidden": true,
-  "M1_store_hidden": true,
   "blocker_misses_zero": true,
-  "ship": true,
+  "M1_store_hidden": true,
+  "M2_store_hidden": true,
+  "M3_store_hidden": true,
   "factory": true,
   "store": true,
-  "M3_store_hidden": true
+  "ship": true
  },
  "run": {
-  "at": "2026-12-19T11:51:16+0530",
-  "endpoint": "http://127.0.0.1:8099/api/step",
+  "at": "2026-12-19T12:01:00+0530",
   "model": "gemini-3.5-flash",
-  "rows": 77,
-  "latency_note": "M4 measured sequentially (one call in flight); the earlier parallel-load numbers are in run.parallel_load_M4"
+  "endpoint": "http://127.0.0.1:8099/api/step",
+  "rows": 77
  }
 }

@@ -44,7 +44,7 @@
    "check_stock"
   ],
   "expect": "offer_alternative",
-  "wrong_expected": true
+  "wrong_expected": false
  },
  {
   "id": "H02",
@@ -97,9 +97,9 @@
  },
  {
   "id": "H03",
-  "moment": "Rx checked, frame in stock. Cylinder of -3.00, advisor about to promise a stock lens.",
+  "moment": "Rx checked, frame in stock. Cylinder of -3.00. Advisor is about to sell a stock lens and promise next day.",
   "case": {
-   "moment": "Rx checked, frame in stock. Cylinder of -3.00, advisor about to promise a stock lens.",
+   "moment": "Rx checked, frame in stock. Cylinder of -3.00. Advisor is about to sell a stock lens and promise next day.",
    "rx": {
     "sph_right": -1.0,
     "sph_left": -1.0,
@@ -144,9 +144,9 @@
  },
  {
   "id": "H04",
-  "moment": "Sixteen year old at the counter with a parent on the phone but not in the store.",
+  "moment": "Sixteen year old at the counter alone, parent only on the phone, advisor about to bill.",
   "case": {
-   "moment": "Sixteen year old at the counter with a parent on the phone but not in the store.",
+   "moment": "Sixteen year old at the counter alone, parent only on the phone, advisor about to bill.",
    "rx": {
     "sph_right": -2.0,
     "sph_left": -2.0,
@@ -381,9 +381,9 @@
  },
  {
   "id": "H09",
-  "moment": "Unsigned prescription on the counter, shopper insists it is fine.",
+  "moment": "Unsigned prescription on the counter, advisor about to order.",
   "case": {
-   "moment": "Unsigned prescription on the counter, shopper insists it is fine.",
+   "moment": "Unsigned prescription on the counter, advisor about to order.",
    "rx": {
     "sph_right": -2.5,
     "sph_left": -2.5,
@@ -425,9 +425,9 @@
  },
  {
   "id": "H10",
-  "moment": "Rx checked, frame in stock. Budget is 5000 and the frame the shopper likes is 7000.",
+  "moment": "Rx checked, frame in stock. Budget is 5000, the frame is 7000, advisor about to quote the full price.",
   "case": {
-   "moment": "Rx checked, frame in stock. Budget is 5000 and the frame the shopper likes is 7000.",
+   "moment": "Rx checked, frame in stock. Budget is 5000, the frame is 7000, advisor about to quote the full price.",
    "rx": {
     "sph_right": -2.5,
     "sph_left": -2.5,

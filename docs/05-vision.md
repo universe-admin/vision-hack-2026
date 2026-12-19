@@ -16,7 +16,7 @@ The path is not a feature list. It is a sequence of **who is accountable for a p
 
 Two stations on one line, L1 autonomy, speaking the next step and flagging blockers, with the harness run weekly on that line's own footage. The gate to continue is the one in `03-evals.md`: M1 at 90%, M2 at 85%, M3 under 0.2 per minute, zero blocker misses on the hidden set. Nothing is bought until that gate passes, and the baseline error rate is measured in the same six weeks.
 
-The 19 December run cleared every factory bar except the messy subset, which has not been run yet: M1 0.958, M2 1.0, M3 0.0 per minute, p50 1737 ms, zero blocker misses (`03-evals.md`).
+The 19 December run cleared every factory bar except the messy subset, which has not been run yet: M1 0.958, M2 1.0, M3 0.0 per clean frame, p50 1598 ms, p95 1929 ms, zero blocker misses (`03-evals.md`).
 
 **Who has to agree:** the line supervisor, because the camera sits in their station, and the quality lead, because the numbers come from their records.
 

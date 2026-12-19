@@ -52,7 +52,7 @@ What we do not have, and will not pretend to:
 | Assembly errors per 1,000 pairs | `[pending]` measured in week 1 | 30% lower than baseline | catch rate measured, baseline still pending |
 | Time to train a new assembler | `[assumption]` six weeks to independent work | four weeks | assumption, both ends |
 
-The catch rate is no longer a guess. On the hidden eval set the system flagged every labelled wrong step before it completed: M2 = 1.0, with no blocker missed (`03-evals.md`). What is still an assumption is the size of the class the camera can see: identity, orientation and sequence errors as 40% of all assembly errors. At a measured catch rate of 1.0 and a 40% visible share, the modelled reduction is 40%. The target stays at 30% until that catch rate is confirmed on footage beyond 288 ticks, because a number that is right on 24 clips is not yet a number that is right on a line.
+The catch rate is no longer a guess. On the hidden eval set the system flagged every labelled wrong step before it completed: M2 = 1.0, with no blocker missed (`03-evals.md`). What is still an assumption is the size of the class the camera can see: identity, orientation and sequence errors as 40% of all assembly errors. At a measured catch rate of 1.0 and a 40% visible share, the modelled reduction is 40%. The target stays at 30% until that catch rate is confirmed on footage beyond about 300 ticks, because a number that is right on 24 clips is not yet a number that is right on a line.
 
 ## The store face, in one paragraph
 
