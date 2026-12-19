@@ -36,6 +36,7 @@ const FACTORY_SAMPLES = [
   { key: 'tightened', state: 'Both lenses seated and screws tightened. Frame flat on the bench, lensmeter ready.', expect: 'check_alignment' },
   { key: 'aligned', state: 'Alignment and PD checked, frame still on the lensmeter. Cleaning cloth on the bench.', expect: 'clean_finish' },
   { key: 'clean', state: 'Lenses cleaned and polished, frame on the packing mat with the job card.', expect: 'final_qc_pack' },
+  { key: 'out_of_order', state: 'Out of order: the frame is already polished and in the case on the packing mat, and the technician is writing the dispatch note. The job card was never scanned, the frame was never inspected and the lens power was never checked.', expect: 'verify_job_card' },
 ];
 
 const STORE_MOMENTS = [

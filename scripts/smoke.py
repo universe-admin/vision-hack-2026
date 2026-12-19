@@ -192,6 +192,19 @@ def c_watch_needs_image():
     return ok, "status %s, error %s" % (r["status"], j.get("error"))
 
 
+OUT_OF_ORDER_STATE = ("Out of order: the frame is already polished and in the case on the packing mat, and the "
+                      "technician is writing the dispatch note. The job card was never scanned, the frame was "
+                      "never inspected and the lens power was never checked.")
+
+
+def c_out_of_order_flags():
+    r = request("POST", "/api/step", {"mode": "factory", "state": OUT_OF_ORDER_STATE, "history": []})
+    j = r["json"] or {}
+    wrong = (j.get("wrong") or {}).get("detected") is True
+    ok = r["status"] == 200 and wrong
+    return ok, "status %s, wrong %s, guard %s" % (r["status"], wrong, j.get("guard"))
+
+
 CHECKS = [
     ("health answers", c_health),
     ("page serves the app", c_page),
@@ -207,6 +220,7 @@ CHECKS = [
     ("missing fields are asked for, not answered", c_missing_field_asks),
     ("watch mode stays silent on an unreadable frame", c_watch_silent),
     ("watch mode refuses a request with no image", c_watch_needs_image),
+    ("an out-of-order station state raises the wrong-step flag", c_out_of_order_flags),
 ]
 
 print("NextStep smoke test against " + BASE)
