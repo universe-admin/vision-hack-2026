@@ -32,21 +32,21 @@
    "moments": 12,
    "M1": 1.0,
    "M3": 0.0,
-   "M2": 1.0,
+   "M2": 0.5,
    "M1_model": 0.9167,
    "guard_corrections": 1,
-   "M4_p50": 1662.0,
-   "usd_per_moment": 0.00055673
+   "M4_p50": 1606.5,
+   "usd_per_moment": 0.00054944
   },
   "store_hidden": {
    "moments": 12,
    "M1": 1.0,
-   "M3": 0.3333,
-   "M2": 1.0,
+   "M3": 0.0,
+   "M2": 0.0,
    "M1_model": 0.8333,
    "guard_corrections": 2,
-   "M4_p50": 1602.5,
-   "usd_per_moment": 0.00052607
+   "M4_p50": 1628.5,
+   "usd_per_moment": 0.00053211
   }
  },
  "rows": [
@@ -1083,10 +1083,10 @@
   "M4_p95_factory_hidden": true,
   "M1_store_hidden": true,
   "blocker_misses_zero": true,
-  "ship": false,
+  "ship": true,
   "factory": true,
-  "store": false,
-  "M3_store_hidden": false
+  "store": true,
+  "M3_store_hidden": true
  },
  "run": {
   "at": "2026-12-19T11:51:16+0530",
