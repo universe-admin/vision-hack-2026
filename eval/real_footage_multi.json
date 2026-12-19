@@ -1,0 +1,56 @@
+{
+ "clips": 6,
+ "ticks": 6,
+ "M1": 0.167,
+ "M4_p50": 2011,
+ "rows": [
+  {
+   "clip": "1348790164 FR0 QC Video.AVI",
+   "expect": "check_alignment",
+   "got": "final_qc_pack",
+   "completed": "clean_finish",
+   "latency": 1892,
+   "status": "ok"
+  },
+  {
+   "clip": "1349856518 QC Video.mp4",
+   "expect": "verify_lens_power",
+   "got": "verify_job_card",
+   "completed": "verify_job_card",
+   "latency": 1812,
+   "status": "ok"
+  },
+  {
+   "clip": "1348319226 FR0 QC Video.AVI",
+   "expect": "inspect_frame",
+   "got": "inspect_frame",
+   "completed": "verify_job_card",
+   "latency": 3184,
+   "status": "ok"
+  },
+  {
+   "clip": "1349397936 Fitting Video.AVI",
+   "expect": "edge_lens",
+   "got": "tighten_fixings",
+   "completed": "fit_lens",
+   "latency": 3082,
+   "status": "ok"
+  },
+  {
+   "clip": "1349561695 Fitting Video.AVI",
+   "expect": "fit_lens",
+   "got": "final_qc_pack",
+   "completed": "clean_finish",
+   "latency": 1915,
+   "status": "ok"
+  },
+  {
+   "clip": "SNXS1270000003361851 Fitting Video.AVI",
+   "expect": "tighten_fixings",
+   "got": "final_qc_pack",
+   "completed": "clean_finish",
+   "latency": 2107,
+   "status": "ok"
+  }
+ ]
+}
