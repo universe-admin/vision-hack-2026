@@ -49,6 +49,8 @@ Lenskart's practice folders hold more than 40 QC clips and more than 40 fitting 
 
 Two causes, and they are not equal. The smaller one is taxonomy: our step graph models glazing and final assembly, and these clips show lens inspection and frame-to-lens work, so several steps have no counterpart in the key. The bigger one is sensor placement. The clips are ceiling CCTV, two to three metres up, the technician small in the frame, his hands a few dozen pixels wide, a timestamp overlay across the corner. The detail that would say a step is finished is not in the image.
 
+We also ran the cheap fix a reader will think of before we did: crop the bench region, upscale it, and re-run the same six clips. It scored **M1 0.0**, worse than the uncropped 0.083, and the model answered more vaguely rather than more sharply (`eval/real_footage_crop.json`). This is not a preprocessing problem, so the fix is where the camera is, not what we do to its output.
+
 That is a product finding, not a model finding. A station copilot needs a downward-facing camera at bench distance. The sensor this product is designed around is the operator's phone, which is what the app runs on, and which we could not test because there is no bench here. Fixing the camera is the first thing to do before a pilot, ahead of any accuracy work, because no amount of model quality recovers a step boundary that was never photographed.
 
 ## The four measurements

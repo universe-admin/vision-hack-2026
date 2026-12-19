@@ -64,20 +64,21 @@ footer{color:var(--dim);font-size:11px;text-align:center;padding:18px}
     <div class="grid">
       <div class="card">
         <h2>Station camera</h2>
-        <div class="stage" id="stage">
+        <label for="sample" style="margin-top:0">Pick a station state (no camera needed)</label>
+        <div class="row" style="margin-top:4px">
+          <select id="sample" style="max-width:100%">
+            <option value="">Pick a station state…</option>
+          </select>
+          <button class="act" id="btnSample" disabled>Show next step</button>
+        </div>
+        <div class="stage" id="stage" style="margin-top:12px">
           <video id="video" playsinline muted></video>
-          <div class="hint" id="hint">Tap Start camera and point the phone at the station. Nothing is recorded; frames go to the model and are dropped.</div>
+          <div class="hint" id="hint">Or use the station camera: tap Start camera and point the phone at the bench. Nothing is recorded; frames go to the model and are dropped.</div>
         </div>
         <div class="row">
-          <button class="act" id="btnCam">Start camera</button>
+          <button class="act ghost" id="btnCam">Start camera</button>
           <button class="act ghost" id="btnLive">Live: off</button>
           <button class="act ghost" id="btnShot" disabled>Capture now</button>
-        </div>
-        <div class="row">
-          <select id="sample" style="max-width:100%">
-            <option value="">No camera? Pick a station state…</option>
-          </select>
-          <button class="act ghost" id="btnSample" disabled>Run sample</button>
         </div>
         <div class="err" id="camErr"></div>
       </div>
