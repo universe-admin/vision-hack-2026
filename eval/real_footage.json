@@ -1,0 +1,145 @@
+{
+ "clips": 6,
+ "ticks": 12,
+ "M1": 0.083,
+ "M4_p50": 1804.0,
+ "M4_p95": 2181,
+ "rows": [
+  {
+   "clip": "1348790164 FR0 QC Video.AVI",
+   "expect": "check_alignment",
+   "got": "verify_job_card",
+   "completed": "verify_job_card",
+   "status": "ok",
+   "latency": 1727,
+   "wrong": true,
+   "guard": []
+  },
+  {
+   "clip": "1348790164 FR0 QC Video.AVI",
+   "expect": "check_alignment",
+   "got": "inspect_frame",
+   "completed": "verify_job_card",
+   "status": "ok",
+   "latency": 1830,
+   "wrong": false,
+   "guard": [
+    "graph_override(verify_lens_power->inspect_frame)"
+   ]
+  },
+  {
+   "clip": "1349856518 QC Video.mp4",
+   "expect": "verify_lens_power",
+   "got": "verify_job_card",
+   "completed": "verify_job_card",
+   "status": "ok",
+   "latency": 1616,
+   "wrong": false,
+   "guard": [
+    "graph_override(inspect_frame->verify_job_card)"
+   ]
+  },
+  {
+   "clip": "1349856518 QC Video.mp4",
+   "expect": "verify_lens_power",
+   "got": "verify_job_card",
+   "completed": "verify_job_card",
+   "status": "ok",
+   "latency": 1476,
+   "wrong": false,
+   "guard": []
+  },
+  {
+   "clip": "1348319226 FR0 QC Video.AVI",
+   "expect": "inspect_frame",
+   "got": "verify_job_card",
+   "completed": "verify_job_card",
+   "status": "ok",
+   "latency": 1802,
+   "wrong": false,
+   "guard": [
+    "graph_override(inspect_frame->verify_job_card)"
+   ]
+  },
+  {
+   "clip": "1348319226 FR0 QC Video.AVI",
+   "expect": "inspect_frame",
+   "got": "inspect_frame",
+   "completed": "verify_job_card",
+   "status": "ok",
+   "latency": 1854,
+   "wrong": false,
+   "guard": []
+  },
+  {
+   "clip": "1349397936 Fitting Video.AVI",
+   "expect": "edge_lens",
+   "got": "verify_job_card",
+   "completed": "verify_job_card",
+   "status": "ok",
+   "latency": 2181,
+   "wrong": true,
+   "guard": []
+  },
+  {
+   "clip": "1349397936 Fitting Video.AVI",
+   "expect": "edge_lens",
+   "got": "verify_job_card",
+   "completed": "verify_job_card",
+   "status": "ok",
+   "latency": 1892,
+   "wrong": false,
+   "guard": [
+    "graph_override(inspect_frame->verify_job_card)"
+   ]
+  },
+  {
+   "clip": "1349561695 Fitting Video.AVI",
+   "expect": "fit_lens",
+   "got": "inspect_frame",
+   "completed": "verify_job_card",
+   "status": "ok",
+   "latency": 1805,
+   "wrong": false,
+   "guard": [
+    "graph_override(verify_lens_power->inspect_frame)"
+   ]
+  },
+  {
+   "clip": "1349561695 Fitting Video.AVI",
+   "expect": "fit_lens",
+   "got": "inspect_frame",
+   "completed": "verify_job_card",
+   "status": "ok",
+   "latency": 1563,
+   "wrong": false,
+   "guard": [
+    "graph_override(verify_lens_power->inspect_frame)"
+   ]
+  },
+  {
+   "clip": "SNXS1270000003361851 Fitting Video.AVI",
+   "expect": "tighten_fixings",
+   "got": "verify_job_card",
+   "completed": "verify_job_card",
+   "status": "ok",
+   "latency": 1812,
+   "wrong": false,
+   "guard": [
+    "graph_override(inspect_frame->verify_job_card)"
+   ]
+  },
+  {
+   "clip": "SNXS1270000003361851 Fitting Video.AVI",
+   "expect": "tighten_fixings",
+   "got": "fit_lens",
+   "completed": "edge_lens",
+   "status": "ok",
+   "latency": 1752,
+   "wrong": false,
+   "guard": [
+    "graph_override(tighten_fixings->fit_lens)"
+   ]
+  }
+ ]
+}

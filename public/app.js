@@ -1,6 +1,21 @@
 'use strict';
 const $ = (id) => document.getElementById(id);
 
+async function postStep(body) {
+  const res = await fetch('/api/step', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const ct = res.headers.get('content-type') || '';
+  if (!res.ok || !ct.includes('application/json')) {
+    console.warn('nextstep: origin answered', res.status, ct);
+    const e = new Error('service_down'); e.status = res.status; throw e;
+  }
+  const out = await res.json();
+  if (out.error) throw new Error(out.error);
+  return out;
+}
+const DOWN = 'The service is not answering. Retry in a moment.';
+
+
+
 const FACTORY_SAMPLES = [
   { key: 'tray_open', state: 'Tray on the bench, job card on top, lens pack still sealed. Technician has not scanned the card yet.', expect: 'verify_job_card' },
   { key: 'card_matched', state: 'Job card scanned and matched to the tray. Frame out of the box, lens pack still sealed on the bench.', expect: 'inspect_frame' },
@@ -87,18 +102,14 @@ async function runFactory(payload) {
   $('fLabel').textContent = 'Reading the station';
   try {
     const image = payload.image ? { data: payload.image, mime: 'image/jpeg' } : undefined;
-    const res = await fetch('/api/step', {
-      method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ mode: 'factory', state: payload.state, image, history: state.factory.history }),
-    });
-    const out = await res.json();
-    if (out.error) throw new Error(out.error);
+    const out = await postStep({ mode: 'factory', state: payload.state, image, history: state.factory.history });
     const roundtrip = Math.round(performance.now() - t0);
     renderFactory(out, roundtrip);
   } catch (e) {
-    $('fLabel').textContent = 'Error';
-    $('fName').textContent = 'Could not read the station';
-    $('fInst').textContent = String(e.message || e);
+    $('fLabel').textContent = e.message === 'service_down' ? 'Link problem' : 'Error';
+    $('fName').textContent = e.message === 'service_down' ? DOWN : 'Could not read the station';
+    $('fInst').textContent = e.message === 'service_down' ? 'Tap Capture now to try again.' : String(e.message || e);
+    $('fAlarm').classList.remove('on');
   } finally {
     state.factory.busy = false;
   }
@@ -192,12 +203,7 @@ async function runStore() {
   const t0 = performance.now();
   $('sLabel').textContent = 'Reading the case';
   try {
-    const res = await fetch('/api/step', {
-      method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ mode: 'store', case: buildCase(), history: state.store.history }),
-    });
-    const out = await res.json();
-    if (out.error) throw new Error(out.error);
+    const out = await postStep({ mode: 'store', case: buildCase(), history: state.store.history });
     const roundtrip = Math.round(performance.now() - t0);
     $('sLabel').textContent = 'Do this next';
     $('sName').textContent = out.next ? out.next.label : '—';
@@ -211,8 +217,11 @@ async function runStore() {
     state.store.lastNext = out.next ? out.next.step : null;
     $('storeErr').textContent = '';
   } catch (e) {
-    $('storeErr').textContent = String(e.message || e);
-    $('sLabel').textContent = 'Error';
+    const down = e.message === 'service_down';
+    $('storeErr').textContent = down ? '' : String(e.message || e);
+    $('sLabel').textContent = down ? 'Link problem' : 'Error';
+    $('sName').textContent = down ? DOWN : 'Could not read the case';
+    $('sInst').textContent = down ? 'Tap Get next step to try again.' : String(e.message || e);
   }
 }
 $('btnStore').onclick = runStore;
