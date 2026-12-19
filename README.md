@@ -4,7 +4,7 @@
 
 Track 07, Staff Assistance (Factory + Store) · Vision Hack, 19 December 2026 · solo entry · role: AI Product Manager.
 
-**At a glance:** factory gate **false**, M1 87.5% against a 90% bar, wrong-step recall 80%, one blocker missed in all five runs, cost $0.0014 per job. Store gate true. On Lenskart's own ceiling clips, M1 0.083.
+**At a glance:** factory gate **false**, M1 87.5% against a 90% bar, wrong-step recall 80%, the single blocker tick undecided at this key, detected in some runs and missed in others, cost $0.0014 per job. Store gate true. On Lenskart's own ceiling clips, M1 0.083.
 
 ---
 
@@ -13,7 +13,7 @@ Track 07, Staff Assistance (Factory + Store) · Vision Hack, 19 December 2026 ·
 | | |
 | --- | --- |
 | Live build | https://52.206.87.147.sslip.io · durable host, health check at /api/health returns ok; this line is the only place the URL lives, so it swaps in one edit |
-| GitLab repo | https://gitlab-visionhack.lenskart.com/shivashish/lenskart-vision-hack_2 |
+| GitLab repo | `[BUILD: repo URL]` |
 | Loom walkthrough | `[BUILD: Loom URL]` |
 
 Keys, tokens and any Lenskart data are out of this repo. `.env.example` lists what the app needs.
@@ -28,7 +28,7 @@ The two numbers it is built to move, in Lenskart's own words: **assembly errors 
 
 ## What this proves, in three sentences
 
-NextStep demonstrates a camera-assisted factory workflow and a rules-first store workflow, with measured sequential factory latency of 1757 ms p50 and 2019 ms p95. Across five synthetic evaluation runs, factory M1 is 0.875 and wrong-step recall is 0.8, with H03 tick 2 missed in every run, so the factory gate is false and 0 of 5 runs shipped; on six real Lenskart ceiling CCTV clips, single-frame M1 is 0.083 and the three-frame result is 0.167. The prototype demonstrates procedural assistance and explicit refusal boundaries, not production-ready error prevention: optical quality is out of scope, a scanned prescription needs the operator's confirmation, and store suggestions stay under advisor control because the store cases are self-authored.
+NextStep demonstrates a camera-assisted factory workflow and a rules-first store workflow, with measured sequential factory latency of 1757 ms p50 and 2019 ms p95. Across five synthetic evaluation runs, factory M1 is 0.875 and wrong-step recall is 0.8, with the single blocker tick, H03 frame 2, undecided across runs on an identical model next step, so the factory gate is false and 0 of 5 runs shipped; on six real Lenskart ceiling CCTV clips, single-frame M1 is 0.083 and the three-frame result is 0.167. The prototype demonstrates procedural assistance and explicit refusal boundaries, not production-ready error prevention: optical quality is out of scope, a scanned prescription needs the operator's confirmation, and store suggestions stay under advisor control because the store cases are self-authored.
 
 ## The documents
 
@@ -72,9 +72,9 @@ There are no Lenskart statistics in this repo that we did not have from the brie
 
 | | Status |
 | --- | --- |
-| Next-step accuracy, error recall, false alarms, latency, factory | `[measured]` five runs, commit 8064eb3, medians: M1 0.875 against a 0.90 bar, M2 0.8 against 0.85, one blocker missed in every run, p50 1757 ms, p95 2019 ms. **Gate false, 0 of 5 runs shipped.** |
+| Next-step accuracy, error recall, false alarms, latency, factory | `[measured]` five runs, commit 8064eb3, medians: M1 0.875 against a 0.90 bar, M2 0.8 against 0.85, the single blocker tick undecided across runs, p50 1757 ms, p95 2019 ms. **Gate false, 0 of 5 runs shipped.** |
 | Same, store | `[measured]` hidden set: M1 1.0, M2 1.0 (5 of 5 wrong moments), M3 0.0. The harness gate returned true, but complete release evidence is pending: store p95 is pending, the bar was set after the first run, and all 24 moments are ours. Store stays advisor-supervised and suggest-only. |
-| The one blocker miss | `[measured]` H03 tick 2, missed in all five runs: the model reports `check_alignment` equal to the recorded history while the key expects a clean first. A planned action, not a skip any code rule can see. |
+| The one blocker tick | `[measured]` H03 frame 2, undecided at this key: detected in three of five fresh runs and missed in two, while the model's next step was identical every time. The state sentence reads equally as holding a cloth and as about to check alignment, so the key cannot settle it from the text. |
 | Baseline without the agent, the number judges ask for first | `[pending]` a re-run on the current key. The earlier baseline was measured against an older key and is withdrawn rather than compared. |
 | Cost per job, from real token counts | `[measured]` $0.0014 per job and $1.40 per 1,000 pairs, median across five runs |
 | Single-user sequential latency | `[measured]` p50 1757 ms, p95 2019 ms across five runs; the 5778 ms figure is a three-concurrent-call capacity number |
@@ -83,7 +83,7 @@ There are no Lenskart statistics in this repo that we did not have from the brie
 | Lenskart's baseline error rate per 1,000 pairs | `[pending]` internal data, week one |
 | Lenskart's current ramp time for a new assembler | `[pending]` internal data, week one |
 
-The headline a judge should take: **the factory face does not pass its own gate, and the reason is one tick in one case.** Five runs, one blocker missed in every one, M1 at 0.875 against a 0.90 bar, so `gate.ship` is false and 0 of 5 runs shipped. The miss is H03 tick 2, where the model and the answer key disagree about whether a clean comes before the alignment check, and no deterministic guard can see an intention. The store face passes every bar. The documents also say plainly that the sets are synthetic and ours, and that on Lenskart's own ceiling footage the engine scores 0.083, which is the limit a judge should test first.
+The headline a judge should take: **the factory face does not pass its own gate, and the reason is one tick in one case.** Five runs, M1 at 0.875 against a 0.90 bar, and one blocker tick that is undecided at this key: detected in some runs and missed in others on the same sentence, so `gate.ship` is false and 0 of 5 runs shipped. The tick is H03 frame 2, where the model and the answer key disagree about whether a clean comes before the alignment check, and no deterministic guard can see an intention. The store face passes every bar. The documents also say plainly that the sets are synthetic and ours, and that on Lenskart's own ceiling footage the engine scores 0.083, which is the limit a judge should test first.
 
 `docs/03-evals.md` holds the exact schema, so the harness output and these documents cannot drift apart.
 
@@ -100,7 +100,7 @@ The headline a judge should take: **the factory face does not pass its own gate,
 | Report M1 next to M1_model | the perception-only score is lower than the shipped figure in every run and the step graph is what closes the gap; a single number would hide where the accuracy comes from, and would also hide the graph's blind spot |
 | A downward bench camera is the sensor, not ceiling CCTV | on Lenskart's own ceiling clips M1 fell to 0.083 from 87.5% on the synthetic set, and no model work recovers a step boundary that was never photographed |
 | Publish a failed gate rather than tune it | one blocker miss vetoes the factory face, and a systematic miss we can explain is worth more than an average we tuned |
-| Factory launch vetoed; store eligible for controlled validation only | Factory M1 is 0.875 against 0.90, M2 is 0.8 against 0.85, and H03 tick 2 is missed in every run, so the factory gate is false and 0 of 5 runs shipped. The store harness gate is true, but all 24 store moments are self-authored, practice recall is 0.833, the store bar was set after the first run, and store p95 is pending. Store remains suggest-only; a passing harness gate is not production approval. |
+| Factory launch vetoed; store eligible for controlled validation only | Factory M1 is 0.875 against 0.90, M2 is 0.8 against 0.85, and H03 frame 2 is undecided across runs, so the factory gate is false and 0 of 5 runs shipped. The store harness gate is true, but all 24 store moments are self-authored, practice recall is 0.833, the store bar was set after the first run, and store p95 is pending. Store remains suggest-only; a passing harness gate is not production approval. |
 | No operator scoring, no person-level metrics | a station that scores its operator is off by the second shift |
 
 ## Not building
@@ -110,8 +110,8 @@ No stock reservation or order creation, no lab integration, no multi-station das
 ## Demo, five minutes
 
 - **30 seconds.** The station, the job card, and the two Lenskart numbers this is meant to move.
-- **3 minutes, the H03 walkthrough.** Put the out-of-order station state on screen and let the guard flag it: the record shows the alignment check behind what the frame shows, and the banner names the step to redo. Then say the thing that is still wrong, out loud: one blocker in five is still missed, and it is the tick where the person is about to skip a check rather than doing one, so the model's state agrees with the record and no code rule can see an intention. That is the failure this ships with, and it is why the gate reads false.
+- **3 minutes, the H03 walkthrough.** Put the out-of-order station state on screen and let the guard flag it: the record shows the alignment check behind what the frame shows, and the banner names the step to redo. Then say the thing that is still wrong, out loud: the single blocker tick is undecided: on one sentence that reads equally as holding a cloth and as about to check alignment, the model calls it a wrong step in some runs and not in others, so no code rule can settle it. That is the failure this ships with, and it is why the gate reads false.
 - **1 minute.** The store face on an out-of-stock prescription, showing the rule ID that produced the next action, and one prescription scan refused rather than guessed.
-- **30 seconds.** The numbers on screen: M1 87.5% against a 90% bar, recall 80%, one blocker missed in all five runs, $0.0014 a pair.
+- **30 seconds.** The numbers on screen: M1 87.5% against a 90% bar, recall 80%, the blocker tick undecided across runs, $0.0014 a pair.
 
 The miss is the demo. A team that shows its blocker failing and can say exactly why is more convincing than a team that shows a clean run, because the judges are going to find the failure anyway.

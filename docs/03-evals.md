@@ -4,7 +4,7 @@
 
 Every figure below is tagged: `[measured]` comes from the run recorded in this document, `[assumption]` is a stated guess, `[pending]` is a gap. There are no Lenskart statistics in this document that did not come from the brief.
 
-**The headline: the gate fails, and the reason is one case.** Five runs against the shipped commit, factory next-step accuracy medians at 0.875 against a 0.90 bar, wrong-step recall at 0.8 against 0.85, and one blocker missed in every single run. The factory face does not ship on this evidence. The miss is a single tick in a single case, understood and named below, and the store face passes. That is the result, and it is worth more to a Lenskart judge than a number we tuned.
+**The headline: the gate fails, and the reason is one case.** Five runs against the shipped commit, factory next-step accuracy medians at 0.875 against a 0.90 bar, wrong-step recall at 0.8 against 0.85, and one blocker tick that is undecided at this key, detected in some runs and missed in others on an identical model next step. The factory face does not ship on this evidence. The tick is a single case, understood and named below, and the store face passes. That is the result, and it is worth more to a Lenskart judge than a number we tuned.
 
 ## The run
 
@@ -30,7 +30,7 @@ Medians across the five runs, with the spread, because a single run would have f
 | Factory hidden M1 next step | 87.5% | 83.3% to 95.8% |
 | Factory practice M1 next step | 86.2% | 86.2% to 93.1% |
 | Factory hidden M2 wrong steps caught | 80% | 80% in all five runs |
-| Blocker misses | 1 | 1 in all five runs |
+| Blocker misses, recorded set | 1 | 1 in each of the first five runs; undecided across ten |
 | Latency p50 | 1757 ms | `[pending]` per-run spread in `results.json` |
 | Latency p95 | 2019 ms | `[pending]` per-run spread in `results.json` |
 | Cost per job | $0.0014 | `[pending]` per-run spread in `results.json` |
@@ -42,21 +42,23 @@ Store figures come from the single run earlier the same day: hidden M1 1.0, M2 1
 
 These are sequential, single-operator numbers, which is the honest unit: one person at one station. The parallel-load run, three concurrent calls, measured 1845 ms p50 and 5778 ms p95 on factory practice. That is a capacity number and it is deliberately not the quoted one.
 
+M4 needs a repeat-measurement rule before it can be trusted on its own. A single 4157 ms call fails the p95 bar by itself while p50 sat between 1.4 and 1.7 seconds across runs, so p95 is reported as a distribution across repeats rather than as the worst call in one run.
+
 M3 has two rates because they answer different questions. The technical rate divides by clean cases only, clean frames for factory and clean moments for store. The per-job rate counts alarm episodes, and it is the one that describes the station: **consecutive frames of the same step are a single interruption to the person standing there.** The factory practice rate of 0.417 alarm episodes per job is one every two to three pairs, and whether that burden is acceptable on a working line is `[pending]`, because the product has not run on one; the per-frame rate is the version to use when comparing models.
 
-## The one blocker miss, in full
+## The one blocker tick, in full
 
 This is the finding that decides the entry, so it is stated without softening.
 
 The hidden set has one case with two scored error ticks, H03. **Tick 1 is now caught in all five runs.** The skip guard added for it does exactly what it was built to do: if the completed step is more than one step ahead of the recorded history, that is a skip, and the step to redo is named in code rather than by the model.
 
-**Tick 2 is missed in all five runs.** The frame is a cloth in hand, the lensmeter still empty, the frame on the bench. The key says the technician is about to clean the lens before the alignment check. The model reports `completed_step: check_alignment`, which equals the recorded history, so nothing is skipped and no code rule can see it. There is no visible wrong action to catch: there is a disagreement about what the person is about to do.
+**Tick 2 is undecided.** On the first five runs it was missed in all five. A fresh five runs against the live box found it in three and missed it in two, with the model's next step identical every time; what flips is the model's own wrong_step flag on a state sentence that reads equally as holding a cloth and as about to check alignment. Ten runs in, the honest statement is that the key cannot settle this tick from the text, and neither can the gate. The frame is a cloth in hand, the lensmeter empty, the frame on the bench; the key says the technician is about to clean before the alignment check, and the model reports `completed_step: check_alignment`, which equals the recorded history.
 
 H03 tick 2 exposes a mismatch between the evaluation target and the observable evidence. The key labels a planned action, while the engine reports a completed state consistent with its recorded history, and the deterministic guard cannot resolve that disagreement.
 
-The original result stands: a blocker miss in every run. It will not be removed from the historical result, reclassified to improve the score, or excluded from the launch decision. The next annotation protocol separates observable action onset, verified completion and inferred intention, and Lenskart's quality lead decides which events are operationally meaningful and which are observable with the proposed bench camera. A revised protocol is a new version of the key; the original stays published beside it and the whole gate is re-run against the revision.
+The original result stands: a blocker miss on the recorded run, and a miss in at least two of ten. It will not be removed from the historical result, reclassified to improve the score, or excluded from the launch decision. The next annotation protocol separates observable action onset, verified completion and inferred intention, and Lenskart's quality lead decides which events are operationally meaningful and which are observable with the proposed bench camera. A revised protocol is a new version of the key; the original stays published beside it and the whole gate is re-run against the revision.
 
-Because a missed blocker is a veto, **the factory gate is false and nothing ships.** One missed blocker is one wrong pair on a truck, and the rule that says so was written before the run.
+Because a blocker miss is a veto and the tick has been missed in at least two of ten runs, **the factory gate is false and nothing ships.** One missed blocker is one wrong pair on a truck, and the rule that says so was written before the run.
 
 ## Two more things this run says
 
@@ -193,13 +195,15 @@ The manifest lists clips and store moments with their key paths. The harness rep
 }
 ```
 
+The recorded aggregate still names the original five-run condition in `decided_by`. The repeat set above supersedes that description, not the number in the file.
+
 `gate.factory` and `gate.store` are computed by the harness, and `gate.ship` is the AND of the two. `decided_by` names the condition that blocked the ship, so the file explains itself without this document. Where this document and `results.json` disagree, `results.json` wins and this document is wrong.
 
 ## What is still open
 
 | Item | Status |
 | --- | --- |
-| H03 tick 2 | Blocker missed in every run; original result retained. Pending independent SOP adjudication, observable-action annotation and a bench-camera run. Factory stays NO-GO until the complete gate passes. |
+| H03 tick 2 | Undecided at this key: missed in all of the first five runs, detected in three of five fresh runs on an identical model next step. Original result retained. Pending SOP adjudication, observable-action annotation and a bench-camera run. Factory stays NO-GO until the complete gate passes. |
 | Baseline re-run on the current key | `[pending]`, and no claim about beating the checklist until it exists |
 | Messy subset: gloves, occlusion, low light, two jobs in frame | `[pending]`, the next run |
 | Full factory set, 20 to 30 clips | `[pending]`, 24 scored frames run |
