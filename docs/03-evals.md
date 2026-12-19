@@ -42,7 +42,7 @@ Store figures come from the single run earlier the same day: hidden M1 1.0, M2 1
 
 These are sequential, single-operator numbers, which is the honest unit: one person at one station. The parallel-load run, three concurrent calls, measured 1845 ms p50 and 5778 ms p95 on factory practice. That is a capacity number and it is deliberately not the quoted one.
 
-M3 has two rates because they answer different questions. The technical rate divides by clean cases only, clean frames for factory and clean moments for store. The per-job rate counts alarm episodes, and it is the one that describes the station: **consecutive frames of the same step are a single interruption to the person standing there.** The factory practice rate of 0.417 alarm episodes per job is one every two to three pairs, and it is inside what a station tolerates; the per-frame rate is the version to use when comparing models.
+M3 has two rates because they answer different questions. The technical rate divides by clean cases only, clean frames for factory and clean moments for store. The per-job rate counts alarm episodes, and it is the one that describes the station: **consecutive frames of the same step are a single interruption to the person standing there.** The factory practice rate of 0.417 alarm episodes per job is one every two to three pairs, and whether that burden is acceptable on a working line is `[pending]`, because the product has not run on one; the per-frame rate is the version to use when comparing models.
 
 ## The one blocker miss, in full
 
@@ -52,7 +52,9 @@ The hidden set has one case with two scored error ticks, H03. **Tick 1 is now ca
 
 **Tick 2 is missed in all five runs.** The frame is a cloth in hand, the lensmeter still empty, the frame on the bench. The key says the technician is about to clean the lens before the alignment check. The model reports `completed_step: check_alignment`, which equals the recorded history, so nothing is skipped and no code rule can see it. There is no visible wrong action to catch: there is a disagreement about what the person is about to do.
 
-That is a model and key disagreement about a planned action, not a skip the guard can detect. The guard is deterministic and it is blind to intent by construction. Fixing it is a taxonomy question, whether cleaning before alignment is a step the key should score at all, and a camera question, whether a bench camera would show the cloth and the lensmeter clearly enough to settle it. It is not a prompt change, and it has not been tuned away.
+H03 tick 2 exposes a mismatch between the evaluation target and the observable evidence. The key labels a planned action, while the engine reports a completed state consistent with its recorded history, and the deterministic guard cannot resolve that disagreement.
+
+The original result stands: a blocker miss in every run. It will not be removed from the historical result, reclassified to improve the score, or excluded from the launch decision. The next annotation protocol separates observable action onset, verified completion and inferred intention, and Lenskart's quality lead decides which events are operationally meaningful and which are observable with the proposed bench camera. A revised protocol is a new version of the key; the original stays published beside it and the whole gate is re-run against the revision.
 
 Because a missed blocker is a veto, **the factory gate is false and nothing ships.** One missed blocker is one wrong pair on a truck, and the rule that says so was written before the run.
 
@@ -115,6 +117,7 @@ Rules that make the key defensible:
 - **Two annotators per clip, independently**, a third adjudicates. Report Cohen's kappa; the bar is 0.80 on `step_id` and 0.70 on `error.type`. `[pending]`
 - **A written protocol before annotation**, fixing what counts as a step boundary, what counts as an error onset, and how partial actions are labelled.
 - **Blocker types are listed in the protocol**, not decided case by case: wrong blank, lens flipped, blocked to the wrong mark, pair packed before QC. Everything else is `major` or `minor`.
+- **Observability contract.** Every scored error names the observable evidence, the SOP requirement it violates, and the last point at which intervention can prevent the consequence. Inferred intention is labelled separately from observable action and verified completion. A labelled blocker that happens while the system is blind still counts as a miss if no timely intervention was delivered, and disagreements are adjudicated against the written SOP rather than against the model's answer.
 - **Store moments use the same shape**, with `expected_next` replaced by the expected next action plus its rule ID, generated from the policy file and spot-checked at 10%.
 
 H03 tick 2 is the case that shows why the protocol needs a rule for planned actions as well as completed ones. A key that scores intent needs a definition of intent that a camera can settle. Ours does not have one yet, and the miss is the evidence.
@@ -149,13 +152,15 @@ M4 = p50 and p95 of (speech onset − action onset)
 | M1 next step | ≥ 0.90 | 0.875 **fail** | 1.0 pass |
 | M2 wrong steps caught | ≥ 0.85 | 0.8 **fail** | 1.0 pass |
 | M3 false alarms | ≤ 0.2 per clean frame factory, ≤ 0.10 per clean moment store | 0.0 pass | 0.0 pass |
-| M4 latency | p50 ≤ 2000 ms, p95 ≤ 3500 ms | 1757 / 2019 pass | 1602 pass |
+| M4 latency | p50 ≤ 2000 ms, p95 ≤ 3500 ms | 1757 / 2019 pass | p50 1602 pass; p95 pending |
 | Blocker misses | 0 | 1 **fail** | n/a |
-| **Gate** | | **false** | **true** |
+| **Recorded harness gate** | | **false** | **true; complete latency evidence pending** |
 
 **Ship: false. Zero of five runs shipped.** The blocker rule is the launch judgment and it fired: one missed blocker on the hidden set means the system does not go to a line, whatever the other numbers say. It also failed M1 and M2 on its own merits, which matters less than the veto, because a system that misses a blocker is not made shippable by better averages.
 
-What that means in practice, and it is a decision rather than a mood: the factory face goes to no pilot station until H03 tick 2 is either removed from the key with a written reason or caught, and the store face, which passes every bar, is the part that could go first. That is the opposite of the plan this document carried this morning, and the numbers changed it.
+**Launch decision: factory NO-GO, store controlled validation only.**
+
+Resolving H03 is necessary but not sufficient. Factory remains NO-GO until every existing pass mark is met on independently annotated, representative bench-camera footage using Lenskart's own SOP. The store harness gate is true, but production readiness is not established: its cases are self-authored, its bar was set after the first run, practice recall is 0.833 and p95 is pending. Store may proceed to advisor-supervised validation against Lenskart's own policies and counter moments, with no autonomous customer communication and no transaction execution. The combined ship gate remains false.
 
 ## The harness
 
@@ -194,7 +199,7 @@ The manifest lists clips and store moments with their key paths. The harness rep
 
 | Item | Status |
 | --- | --- |
-| H03 tick 2 | the blocker. Either the key drops the planned clean step with a written reason, or the model and the camera learn to see it. |
+| H03 tick 2 | Blocker missed in every run; original result retained. Pending independent SOP adjudication, observable-action annotation and a bench-camera run. Factory stays NO-GO until the complete gate passes. |
 | Baseline re-run on the current key | `[pending]`, and no claim about beating the checklist until it exists |
 | Messy subset: gloves, occlusion, low light, two jobs in frame | `[pending]`, the next run |
 | Full factory set, 20 to 30 clips | `[pending]`, 24 scored frames run |
@@ -218,4 +223,4 @@ The loop is what keeps the bar from decaying once the demo is over, and every it
 
 ## What would make me not launch
 
-This section has already fired. A blocker miss on the hidden set vetoes the factory face, and the veto is why the gate reads false. Beyond it: more than one false alarm per job in production, because operators mute nagging tools within a shift, and a cost per 1,000 pairs that exceeds the value of the remakes it prevents, which the measured cost has put well out of reach (`04-economics.md`).
+This section has already fired. A blocker miss on the hidden set vetoes the factory face, and the veto is why the gate reads false. Beyond it: more than one false alarm per job in production, because operators mute nagging tools within a shift, and a fully loaded cost per 1,000 pairs above the verified value of the rework it prevents. Measured inference cost is encouraging, but the business outcome and the operational cost remain unvalidated (`04-economics.md`).

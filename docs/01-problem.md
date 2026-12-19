@@ -1,6 +1,6 @@
 # P1 · Customer problem and JTBD insight (4x)
 
-**One line.** Lenskart assembles and dispenses glasses through people who are trained on the floor, and the errors that cost the most are not optical mysteries. They are sequence, identity and orientation mistakes made in the ninety seconds between picking up a lens and seating it in a frame. NextStep is a station camera that knows which step the job is on, says the next one out loud, and stops a wrong one before it is finished.
+**One line.** NextStep tests whether camera-assisted procedural guidance at glazing and final fit can reduce avoidable assembly errors and shorten the time a new operator needs to work independently, without replacing optical QC or moving accountability away from the operator.
 
 ## The station, and the specific failure it removes
 
@@ -8,7 +8,19 @@ The station is **glazing and final fit** in a Lenskart assembly line: the point 
 
 The job runs on a job card: job ID, right and left prescription, lens type (single vision or progressive), index, coating, frame model and size, and the step sequence for that lens and frame combination. A competent operator holds that whole sequence in their head and checks the card at each hand-off. A new operator does not, and neither does an experienced one on their two-hundredth pair of the shift.
 
-The failures a camera at that station can actually see:
+### Jobs to be done
+
+| User | Situation | Job to be done | Evidence of success |
+| --- | --- | --- | --- |
+| New assembler | an unfamiliar lens and frame procedure | know the next correct action without interrupting a supervisor | time to independent work |
+| Experienced assembler | a familiar procedure, interrupted | recover the correct job state and avoid a sequence or identity slip | assembly errors per 1,000 pairs |
+| Line supervisor | supporting operators while holding throughput | see when assistance is needed without adding interruptions | error rate, alarm episodes per job, training time |
+| Quality lead | deciding a pair may leave the station | keep QC authority while catching recoverable deviations earlier | verified reduction in rework, with QC unchanged |
+| Store advisor | the customer's first choice is unavailable or incompatible | find an eligible alternative and explain it from policy | correct next action, time to serve, out-of-stock recovery |
+
+The brief validates that assembly errors and training time matter. These user-level jobs, their frequency and their relative weight are hypotheses, because no floor observation or operator interview has been done.
+
+The following are candidate error classes for camera-assisted detection, subject to validation against Lenskart's SOP, its rework records and what a bench camera can actually observe:
 
 | Failure | What it looks like | Where it surfaces today |
 | --- | --- | --- |

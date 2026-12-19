@@ -67,6 +67,21 @@ This is the answer to "a do-not line in a prompt is not a guard". The model cann
 
 The guard is not decoration, and the eval shows both sides of it. Where the model's state disagrees with the record, the guard corrects it, and the shipped score is higher than the perception-only score in every run. Where the model's state agrees with the record, the guard has nothing to correct, and that is its blind spot: H03 tick 2 in `03-evals.md` is a case where the model reports the step the record already holds while the key says a step was planned and skipped. No code rule can see an intention, so the miss is a taxonomy and sensor question rather than a prompt one. A guard makes the sequence safe from the model. It does not make the model right.
 
+**Safety precedence and the authority boundary.** The guard validates consistency with the configured SOP and the recorded state. It does not verify physical reality, lens identity, optical quality or operator intention, and H03 tick 2 is the proof of that boundary.
+
+The following precedence is a release requirement, not a claim about behaviour the current prototype has been validated for:
+
+| Condition | Required behaviour |
+| --- | --- |
+| Unknown job or invalid job record | suppress procedural instructions; ask for the job to be confirmed |
+| Unverified or stale physical state | do not advance the state or assert the next physical action |
+| Blocker with sufficient evidence | warn before ordinary next-step speech, and before any rate limiting |
+| Previously announced blocker still unresolved | keep the warning visible; suppress the repeated speech without clearing the blocker |
+| Insufficient evidence for a safety-critical call | ask the operator to verify; never say the work is correct |
+| Verified state, no unresolved blocker | normal next-step speech |
+
+Each row needs a regression case before release. The shipped prototype is advisory L2 and cannot physically stop an operator or hold a job record.
+
 ### 4. When it stays quiet
 
 Silence is the default, and speaking is the exception. It speaks when:
@@ -108,7 +123,7 @@ The engine never guesses the identity of a lens it cannot read, never infers a p
 | L3 | Holds the job record until a blocker is resolved | supervisor | designed, not built |
 | L4 | Holds the physical job at QC until verified | line supervisor | roadmap |
 
-The prototype stops at L2 on purpose. L3 and above change who is accountable for a pair leaving the line, and that is a management decision inside Lenskart, not a product decision a hackathon team makes. The design is written so the step is a configuration change, not a rebuild: the guard already owns the state, so "refuse to advance" is the same code path as "refuse to speak".
+The prototype stops at L2 on purpose. L3 and above change who is accountable for a pair leaving the line, and that is a management decision inside Lenskart, not a product decision a hackathon team makes. The step graph is a foundation for higher autonomy, but L3 is not merely a configuration change: holding a job record needs integration with Lenskart's job system, authorised supervisor clearance, an auditable override and a defined recovery path. Those are release requirements, not capabilities of the shipped prototype.
 
 ### 7. Failure modes, and what the operator sees
 
@@ -120,7 +135,7 @@ The prototype stops at L2 on purpose. L3 and above change who is accountable for
 | Gloves or low light | confidence collapse across ticks | asks for the lens to be held up, then silence |
 | Model service down | health check per tick | falls back to the step graph and the last known state, says "next step" only |
 
-Every failure mode degrades to the deterministic step graph, which needs no model. The station keeps telling the operator the sequence even when the vision layer is blind. That is the difference between a demo and a tool.
+The deterministic graph stays available when perception fails, but graph availability is not evidence that the physical job state is known. The graph may show the configured procedure; it must not present an unverified next step as a live observation. Safe degradation means keeping useful manual functionality without pretending that perception succeeded.
 
 When the model cannot be reached at all, the app says so and behaves like a degraded tool rather than a broken one. The store face answers from the rules engine alone, and the response carries a `model_unavailable` note so nobody mistakes a rule lookup for a model judgement. The factory face keeps the station-state picker working and asks for a frame instead of inventing a step. This is a fallback path, not a feature: it exists so the tool fails honestly, and every number in `03-evals.md` was measured with the live model, so the fallback is not part of those measurements.
 

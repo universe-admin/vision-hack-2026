@@ -1,6 +1,6 @@
 # NextStep
 
-**A station copilot for Lenskart. It watches the work, says the next step, and stops a wrong one before it is finished.**
+**A station copilot for Lenskart: it tracks the job state, suggests the next SOP step, and warns the operator about a detected deviation before the work moves on. The operator keeps control.**
 
 Track 07, Staff Assistance (Factory + Store) · Vision Hack, 19 December 2026 · solo entry · role: AI Product Manager.
 
@@ -28,7 +28,7 @@ The two numbers it is built to move, in Lenskart's own words: **assembly errors 
 
 ## What this proves, in three sentences
 
-It watches a glazing station, says the next step in under two seconds, and flags a wrong step while it can still be undone. On our own synthetic sets, five runs against the shipped commit, it caught four of every five labelled wrong steps and missed one blocker in every run, so the factory gate is false and nothing ships; on six of Lenskart's real ceiling CCTV clips the same engine scores 0.083, because a camera two metres up sees a technician's hands a few dozen pixels wide and the step boundary is not in the image. It deliberately refuses to measure optical quality, and a scanned prescription cannot reach the rules engine until the operator confirms it, because a wrong value is a silent and expensive error; store mode also keeps the advisor saying the sentence because every moment it has been tested on is one we wrote.
+NextStep demonstrates a camera-assisted factory workflow and a rules-first store workflow, with measured sequential factory latency of 1757 ms p50 and 2019 ms p95. Across five synthetic evaluation runs, factory M1 is 0.875 and wrong-step recall is 0.8, with H03 tick 2 missed in every run, so the factory gate is false and 0 of 5 runs shipped; on six real Lenskart ceiling CCTV clips, single-frame M1 is 0.083 and the three-frame result is 0.167. The prototype demonstrates procedural assistance and explicit refusal boundaries, not production-ready error prevention: optical quality is out of scope, a scanned prescription needs the operator's confirmation, and store suggestions stay under advisor control because the store cases are self-authored.
 
 ## The documents
 
@@ -73,7 +73,7 @@ There are no Lenskart statistics in this repo that we did not have from the brie
 | | Status |
 | --- | --- |
 | Next-step accuracy, error recall, false alarms, latency, factory | `[measured]` five runs, commit 8064eb3, medians: M1 0.875 against a 0.90 bar, M2 0.8 against 0.85, one blocker missed in every run, p50 1757 ms, p95 2019 ms. **Gate false, 0 of 5 runs shipped.** |
-| Same, store | `[measured]` hidden set: M1 1.0, M2 1.0 (5 of 5 wrong moments), M3 0.0, gate true on every run. Practice recall 0.833 against 1.0 on hidden, five of six against five of five, which is why the advisor keeps the last word. |
+| Same, store | `[measured]` hidden set: M1 1.0, M2 1.0 (5 of 5 wrong moments), M3 0.0. The harness gate returned true, but complete release evidence is pending: store p95 is pending, the bar was set after the first run, and all 24 moments are ours. Store stays advisor-supervised and suggest-only. |
 | The one blocker miss | `[measured]` H03 tick 2, missed in all five runs: the model reports `check_alignment` equal to the recorded history while the key expects a clean first. A planned action, not a skip any code rule can see. |
 | Baseline without the agent, the number judges ask for first | `[pending]` a re-run on the current key. The earlier baseline was measured against an older key and is withdrawn rather than compared. |
 | Cost per job, from real token counts | `[measured]` $0.0014 per job and $1.40 per 1,000 pairs, median across five runs |
@@ -100,7 +100,7 @@ The headline a judge should take: **the factory face does not pass its own gate,
 | Report M1 next to M1_model | the perception-only score is lower than the shipped figure in every run and the step graph is what closes the gap; a single number would hide where the accuracy comes from, and would also hide the graph's blind spot |
 | A downward bench camera is the sensor, not ceiling CCTV | on Lenskart's own ceiling clips M1 fell to 0.083 from 87.5% on the synthetic set, and no model work recovers a step boundary that was never photographed |
 | Publish a failed gate rather than tune it | one blocker miss vetoes the factory face, and a systematic miss we can explain is worth more than an average we tuned |
-| Both faces pass the gate; store still ships suggest-only | store detection is keyed on rules and the advisor's words, and all 24 store moments are ones we wrote, so practice recall of 0.833 against 1.0 on hidden is a small-sample wobble a person should absorb until Lenskart's own moments run |
+| Factory launch vetoed; store eligible for controlled validation only | Factory M1 is 0.875 against 0.90, M2 is 0.8 against 0.85, and H03 tick 2 is missed in every run, so the factory gate is false and 0 of 5 runs shipped. The store harness gate is true, but all 24 store moments are self-authored, practice recall is 0.833, the store bar was set after the first run, and store p95 is pending. Store remains suggest-only; a passing harness gate is not production approval. |
 | No operator scoring, no person-level metrics | a station that scores its operator is off by the second shift |
 
 ## Not building

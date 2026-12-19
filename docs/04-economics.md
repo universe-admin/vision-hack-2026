@@ -44,6 +44,10 @@ The device is now the largest line in the cost. If stations already have a table
 
 ## Value: errors per 1,000 pairs
 
+The model separates detection from prevention. M2 = 0.8 is measured wrong-step recall on our synthetic hidden set; it is not a measured reduction in factory rework. The 40% camera-visible error share is an assumption, and the 32% that follows is a conditional scenario, not an observed business outcome. It also assumes a detected error is corrected before the next irreversible step, which is unvalidated.
+
+The commercial target stays a 30% reduction in assembly errors per 1,000 pairs. No realised saving is claimed, and the factory gate is false, so what follows describes a product that has not yet qualified for deployment.
+
 The camera sees identity, orientation and sequence errors. Call that **40% of all assembly errors** `[assumption]`. The measured catch rate on that visible class is **M2 = 0.8 on our synthetic hidden set** `[measured]`, median across five runs on 24 scored frames. So the modelled share of all assembly errors prevented is **32%**, and this document holds the target at 30% until the catch rate is confirmed on more footage.
 
 That 40% assumes a camera that can see the work. On Lenskart's own ceiling CCTV clips the engine scored M1 0.083, so the value table below holds only for a bench-mounted camera at working distance (`03-evals.md`, real footage). On ceiling footage the arithmetic does not apply at all, which is the strongest financial argument for fixing the sensor first: the entire return depends on it.
@@ -61,6 +65,16 @@ Value per 1,000 pairs = baseline errors × 0.32 × ₹450 = baseline errors × �
 | 20 | ₹2,880 | ₹429 | +₹2,451 |
 
 **Break-even baseline error rate** = cost per 1,000 pairs ÷ (₹450 × 0.32) = **2.98 errors per 1,000 pairs.**
+
+| Scenario | Modelled result | Evidence status |
+| --- | --- | --- |
+| Baseline of 4 errors per 1,000 pairs | +₹147 per 1,000 pairs | conditional scenario |
+| Baseline of 8 errors per 1,000 pairs | +₹723 per 1,000 pairs | conditional scenario |
+| Camera-visible share of 25% | break-even at 4.8 errors per 1,000 pairs | sensitivity scenario |
+| Stations already have tablets | ₹149 cost per 1,000 pairs | conditional cost scenario |
+| Current factory launch status | NO-GO | measured gate failure |
+
+Every net figure above is before the cost of operator interruptions, SOP authoring, annotation, integration, support and supervisor review. They are contribution scenarios, not fully loaded operating profit.
 
 One condition sits above all of this arithmetic: the product has to ship. It currently does not, because the hidden set has a missed blocker (`03-evals.md`). A cheaper mistake catcher that misses a blocker has no unit economics, because there is no unit.
 
@@ -84,6 +98,8 @@ This is the second number in the brief, and it does not depend on the error rate
 | Cost of 10 stations for a year | ₹1,99,680 | ₹19,968 × 10 |
 | **Net per plant, year one** | **+₹2,80,320**, before any remake saving | |
 
+The training figure is a scenario, not a cash saving. A shorter ramp may release supervisor capacity without reducing payroll, and the value depends on that capacity being productively redeployed. The hypothesis is testable the same way as the error rate: compare time to independent work under the existing training process and the assisted one, against the same competency and quality bar.
+
 The training case is also the one that compounds: every new hire is trained against the same standard, and the standard lives in the step graph rather than in whoever is on the floor that week. The graph is also what makes the ramp measurable at all, which is the only way the second number in the brief stops being folklore.
 
 ## Store face
@@ -100,7 +116,7 @@ The one caution is the same one the factory face taught. Store recall was 0.833 
 
 False alarms are an economic line, not only a quality line, and the number that matters is episodes per job rather than frames. Consecutive frames of one step are a single interruption to the person at the station, so a per-frame rate overstates what an operator feels.
 
-On the factory floor the practice set produced **0.417 alarm episodes per job**, one every two to three pairs, and the hidden set **0.333**, one every three. The hidden set's clean frames produced none at all. At twenty to thirty seconds of checking an episode, that is roughly ten seconds of operator time per pair at the practice rate and less at the hidden one, which is inside what a station tolerates. The per-clean-frame rate of 0.095 is the technical version of the same fact: use it to compare models, not to imagine a shift.
+On the factory floor the practice set produced **0.417 alarm episodes per job**, one every two to three pairs, and the hidden set **0.333**, one every three. The hidden set's clean frames produced none at all. At twenty to thirty seconds of checking an episode, that is roughly ten seconds of operator time per pair at the practice rate and less at the hidden one. Whether that burden is acceptable on a working line is `[pending]`: the product has not run on one, and no operator-tolerance claim is made. The per-clean-frame rate of 0.095 is the technical version of the same fact: use it to compare models, not to imagine a shift.
 
 Store produced **no false alarms on either set**, so the counter costs nothing in interruptions today. The store risk runs the other way, a missed wrong step rather than a wrong suggestion, which is why recall there is watched more closely than precision, and why a person still says the sentence out loud.
 
