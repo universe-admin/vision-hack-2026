@@ -13,8 +13,9 @@
    "M1_model": 0.8621,
    "guard_corrections": 6,
    "usd_per_tick": 0.00054559,
-   "M3_per_job": 0.375,
-   "clean_frame_count": 19
+   "M3_per_job": 0.417,
+   "clean_frame_count": 21,
+   "wrong_frame_count": 8
   },
   "factory_hidden": {
    "clips": 12,
@@ -29,8 +30,9 @@
    "M1_model": 0.75,
    "guard_corrections": 7,
    "usd_per_tick": 0.00054435,
-   "M3_per_job": 0.375,
-   "clean_frame_count": 19
+   "M3_per_job": 0.333,
+   "clean_frame_count": 19,
+   "wrong_frame_count": 5
   },
   "store_practice": {
    "moments": 12,
@@ -42,7 +44,8 @@
    "M4_p50": 1479.5,
    "usd_per_moment": 0.00054069,
    "M3_per_job": 0.0,
-   "clean_moment_count": 6
+   "clean_moment_count": 6,
+   "wrong_moment_count": 6
   },
   "store_hidden": {
    "moments": 12,
@@ -54,7 +57,8 @@
    "M4_p50": 1415.5,
    "usd_per_moment": 0.00053948,
    "M3_per_job": 0.0,
-   "clean_moment_count": 6
+   "clean_moment_count": 7,
+   "wrong_moment_count": 5
   }
  },
  "rows": [
