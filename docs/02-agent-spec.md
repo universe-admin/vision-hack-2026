@@ -151,7 +151,7 @@ No camera, same loop, different failure modes. Input is the prescription record,
 
 - **Hard rules beat stock rules.** A frame in stock in the right size triggers an offer, but a lens rule that cannot be satisfied blocks it. The engine returns the blocking rule and the action that resolves it, not the offer.
 - **A missing input is asked for, not inferred.** No PD on the slip means no lens quote, whatever the stock says. The next action is to measure the PD, and the rule that held the action is named on screen.
-- **A conflict with no resolution goes to the person.** If two rules of the same severity disagree, the engine shows both and asks the advisor to choose, rather than picking one and sounding certain.
+- **A conflict with no resolution goes to the supervisor.** When two rules of the same severity collide, the engine returns `escalate_supervisor` with its reason, and no rule of its own. Deciding between two shoppers waiting on the same piece is a shop-floor judgement rather than a rules problem, so the engine's job is to name the collision and hand it up, not to settle it.
 
 That last case is the store face's version of the guard's blind spot. The engine is allowed to be unsure; it is not allowed to be quietly wrong in front of a customer.
 
