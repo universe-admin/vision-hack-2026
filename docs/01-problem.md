@@ -1,0 +1,67 @@
+# P1 · Customer problem and JTBD insight (4x)
+
+**One line.** Lenskart assembles and dispenses glasses through people who are trained on the floor, and the errors that cost the most are not optical mysteries. They are sequence, identity and orientation mistakes made in the ninety seconds between picking up a lens and seating it in a frame. NextStep is a station camera that knows which step the job is on, says the next one out loud, and stops a wrong one before it is finished.
+
+## The station, and the specific failure it removes
+
+The station is **glazing and final fit** in a Lenskart assembly line: the point where a cut lens goes into a frame and the pair is checked before it leaves for the store.
+
+The job runs on a job card: job ID, right and left prescription, lens type (single vision or progressive), index, coating, frame model and size, and the step sequence for that lens and frame combination. A competent operator holds that whole sequence in their head and checks the card at each hand-off. A new operator does not, and neither does an experienced one on their two-hundredth pair of the shift.
+
+The failures a camera at that station can actually see:
+
+| Failure | What it looks like | Where it surfaces today |
+| --- | --- | --- |
+| Wrong blank picked | lens from the wrong tray: index or coating or left/right mismatch | after edging, or at store fit |
+| Lens flipped | antireflective side facing the eye, or nasal and temporal swapped | at store fit, or at the customer |
+| Blocked to the wrong mark | lens on the blocker before the layout is confirmed | after edging, unrecoverable |
+| Step skipped | lens seated before the verification pass | QC, or not at all |
+| Pair packed early | job closed before the QC scan | store, as a return |
+
+The product's job is narrow on purpose: **catch the wrong step before the work moves on, and say the next step without being asked.** It does not measure optical power, and it does not replace the QC instruments. A phone camera at a metre cannot read axis to a tenth of a degree, and claiming otherwise would be the first thing a Lenskart judge pulls apart.
+
+## What the AI takes on, and what it refuses
+
+NextStep takes on three parts of the job:
+
+1. **State.** Which step is this job on, right now, from what is in the operator's hands and on the bench.
+2. **Next step.** One instruction, under two seconds, in the order the job card defines.
+3. **Deviation.** A wrong object, a wrong orientation, or a skipped step, flagged while the step can still be undone.
+
+It refuses four things: reading prescription values off the card, judging optical quality, writing to the job record, and anything about the person's performance. The last one is a design choice, not a limitation. A station that scores its operator stops being used by the second shift.
+
+## Evidence
+
+What we have:
+
+- **Lenskart's own brief** names the two numbers this has to move: assembly errors per 1,000 pairs, and time to train new staff. That is the buyer telling us what they measure, which is stronger evidence than any interview we could run in a day.
+- **Lenskart's PM rubric** frames the work as autonomous PODs, and scores the live prototype on whether it handles the judges' own cases. So the product has to be a station tool, not a demo flow.
+- **The sequence itself is standard.** Glazing is a fixed, ordered procedure per lens and frame type, which is exactly the shape a step model and a deterministic guard can hold.
+
+What we do not have, and will not pretend to:
+
+- The **current error rate per 1,000 pairs** at any Lenskart line. `[pending]` This is the first data pull in week one.
+- The **current ramp time** for a new assembler, in days to independent work. `[pending]`
+- The **written SOP** and its step names. The app ships with a seven-step graph we authored; Lenskart's own SOP replaces it without code changes.
+- Any floor observation. We built on the brief, not on a site visit.
+
+## The number it moves
+
+| Metric | Today | Target after two quarters | Status |
+| --- | --- | --- | --- |
+| Assembly errors per 1,000 pairs | `[pending]` measured in week 1 | 30% lower than baseline | catch rate measured, baseline still pending |
+| Time to train a new assembler | `[assumption]` six weeks to independent work | four weeks | assumption, both ends |
+
+The catch rate is no longer a guess. On the hidden eval set the system flagged every labelled wrong step before it completed: M2 = 1.0, with no blocker missed (`03-evals.md`). What is still an assumption is the size of the class the camera can see: identity, orientation and sequence errors as 40% of all assembly errors. At a measured catch rate of 1.0 and a 40% visible share, the modelled reduction is 40%. The target stays at 30% until that catch rate is confirmed on footage beyond 288 ticks, because a number that is right on 24 clips is not yet a number that is right on a line.
+
+## The store face, in one paragraph
+
+The same engine, no camera. A counter assistant has a prescription, the store's stock, and a rule book, and has to pick the next right step when the obvious one is blocked: the frame is out of stock, the prescription is outside the range of the frame the customer likes, the lens needs a lab order. Today that decision depends on who is on the floor. NextStep Counter takes the prescription, live stock and the rules, and returns one next action with the rule it came from, for example offer the same frame in the alternate colour, do not offer the rimless mount because the prescription is outside its range, or quote the three-day lab order with the date. The assistant confirms before saying it to the customer. The measured outcome is the same shape as the factory: right next step against an answer key, and time to serve.
+
+## Why this problem, for this entrant
+
+The entrant is a solo AI product manager. The scored artefacts are the spec, the eval set and the numbers, and the prototype has to survive judges bringing their own cases. Track 07 is the only brief in the set where the scoring rubric is published as four named measurements with an answer key, which means the quality bar can be designed rather than asserted. That is the whole reason to pick it.
+
+## What would make me drop this
+
+If week one shows the error rate is below two per 1,000 pairs, the factory case does not clear its own break-even (see `04-economics.md`) and the product should not ship as an error catcher. It would still have a training case, but that is a different product with a different buyer, and it should be sold as one.

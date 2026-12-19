@@ -1,0 +1,70 @@
+# P6 · Vision, roadmap and influence (2x)
+
+## What the live prototype proves today (P5)
+
+The prototype is scored live, on the judges' own cases, so this page only records what it claims and what it does not.
+
+One web app, two modes, one engine. Factory mode takes a station camera feed, states the next step, and flags a wrong step before it completes. Store mode takes a prescription, the store's stock and the rules, and returns one next action with the rule it came from. The prototype runs in a phone browser and on a laptop, which is what a station and a counter actually have.
+
+What it does not do is on the record: no job-record writes, no optical measurement, no multi-station view, no operator scoring. Those are named in the spec as later phases, not implied as done.
+
+## Twelve months, in four moves
+
+The path is not a feature list. It is a sequence of **who is accountable for a pair**, because that is what changes when a camera starts telling people what to do.
+
+### Move 1 · Weeks 0 to 6: one station, one shift, measured
+
+Two stations on one line, L1 autonomy, speaking the next step and flagging blockers, with the harness run weekly on that line's own footage. The gate to continue is the one in `03-evals.md`: M1 at 90%, M2 at 85%, M3 under 0.2 per minute, zero blocker misses on the hidden set. Nothing is bought until that gate passes, and the baseline error rate is measured in the same six weeks.
+
+The 19 December run cleared every factory bar except the messy subset, which has not been run yet: M1 0.958, M2 1.0, M3 0.0 per minute, p50 1737 ms, zero blocker misses (`03-evals.md`).
+
+**Who has to agree:** the line supervisor, because the camera sits in their station, and the quality lead, because the numbers come from their records.
+
+### Move 2 · Months 2 to 5: the SOP becomes executable
+
+The step graph stops being ours and becomes Lenskart's. Every lens and frame combination on the line gets a graph, authored by the process team in the same file format the guard already reads. From here the product is not a model that watches people, it is **the SOP running live**, and a process change ships as a data change on the same day instead of a retraining cycle.
+
+This is the move that makes the product defensible, and it is the one most likely to be skipped, because it is process work rather than model work. If the process team does not adopt the graph, the product stays a demo with a good demo.
+
+**Who has to agree:** the process and quality team, who own the SOP. Their incentive is real: today the SOP is a document nobody can prove was followed. After this it is a trace.
+
+### Move 3 · Months 5 to 9: L3, the record refuses
+
+Autonomy moves from "says" to "holds". The job record does not advance past a blocker until the deviation is cleared by a supervisor. The pair cannot be packed, which means a wrong pair cannot reach a store.
+
+This is a management decision, not a technical one, and it should be sold as one: the system does not fire anyone, it makes the sign-off real. The evidence for it is a quarter of traces showing the model was right about blockers and quiet when it should be.
+
+**Who has to agree:** plant leadership and quality, with the floor supervisor as the person whose judgment the system is backing rather than replacing.
+
+### Move 4 · Months 9 to 12: the training system, and the counter
+
+Two expansions, in this order.
+
+**Training.** New hires run the same station with the same step graph, and the trace becomes the training record. Ramp time stops being folklore and becomes a measured curve, which is the second number in the brief. This is the cheapest expansion to sell, because it needs no new hardware and it makes the first ninety days of a hire visible.
+
+**The counter.** Store mode, already built as the second face, goes to 50 stores. The rules file is the store's own policy, so a change in what to offer when a frame is out of stock is a data change, not a release. The measured outcome is out-of-stock recovery, not "assistant usage".
+
+## The company-level case
+
+By month twelve the product is three things Lenskart does not have today:
+
+1. **A measured error rate that moves.** Assembly errors per 1,000 pairs, tracked per station, with the interventions that changed it. The number exists; what does not exist is a system that moves it and can prove which change did.
+2. **A ramp time that is a curve, not an anecdote.** Every new hire produces a trace, so training investment can be judged instead of assumed.
+3. **An executable SOP.** The process lives in a file the floor runs, which is the precondition for any further automation on the line. A robot arm cannot follow a PDF. It can follow a step graph.
+
+That third one is the strategic argument. The station copilot is the cheapest way to make Lenskart's assembly process machine-readable, and every later automation on the line depends on that being done first.
+
+## The four ways this fails
+
+| Risk | Why it kills the product | What we do about it |
+| --- | --- | --- |
+| Operators mute it | A tool that is wrong once a minute is off by the second shift | M3 is a launch gate, not a metric; utterance budget per job |
+| The SOP never lands in the graph | The product stays a demo with our seven steps, not Lenskart's forty | Move 2 is a deliverable with the process team's name on it, in month three |
+| Camera fatigue and privacy | Staff read it as surveillance, and they are not wrong to ask | No person-level metrics, no frames stored past seven days, no scoring of operators, stated on the station screen |
+| Model cost creeps | Cheap tier misses blockers, good tier costs more than the remakes | Blocker veto applies to model choice; cost per 1,000 pairs is a tracked number, not a one-time estimate |
+
+## The answer to the hardest question
+
+The question a Lenskart judge should ask is: **"why would an operator trust a camera over their own eyes?"**
+
+The honest answer is that they should not, and the product does not ask them to. It does not see better than a trained optician. It remembers the sequence when someone is on their two-hundredth pair of a shift, it does not get tired at four in the afternoon, and it says the same thing to a new hire as it says to a twenty-year veteran. The camera is not a better pair of eyes. It is a second memory that never looks away, and it is checked against a deterministic step graph so it cannot invent a procedure.

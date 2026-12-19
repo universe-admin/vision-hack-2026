@@ -214,7 +214,9 @@ def main():
         "M1_store_hidden": (sh.get("M1") or 0) >= 0.80,
         "blocker_misses_zero": (fh.get("blocker_misses") or 0) == 0,
     }
-    gate["ship"] = all(gate.values())
+    gate["factory"] = all(gate[k] for k in ("M1_factory_hidden", "M2_factory_hidden", "M3_factory_hidden", "M4_p95_factory_hidden", "blocker_misses_zero"))
+    gate["store"] = gate["M1_store_hidden"]
+    gate["ship"] = gate["factory"] and gate["store"]
     res["gate"] = gate
     res["run"] = {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "endpoint": endpoint,
                   "model": os.environ.get("GEMINI_MODEL", "gemini-3.5-flash"),
