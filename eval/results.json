@@ -6,13 +6,13 @@
    "M1": 0.931,
    "M2": 1.0,
    "M3": 0.0952,
-   "M4_p50": 1845,
-   "M4_p95": 5778,
+   "M4_p50": 1779,
+   "M4_p95": 2018,
    "utterances_per_job": 2.42,
    "blocker_misses": 0,
    "M1_model": 0.8621,
-   "guard_corrections": 7,
-   "usd_per_tick": 0.00054766
+   "guard_corrections": 6,
+   "usd_per_tick": 0.00054559
   },
   "factory_hidden": {
    "clips": 12,
@@ -20,13 +20,13 @@
    "M1": 0.9583,
    "M2": 1.0,
    "M3": 0.0,
-   "M4_p50": 1737.0,
-   "M4_p95": 3130,
+   "M4_p50": 1597.5,
+   "M4_p95": 1929,
    "utterances_per_job": 2.0,
    "blocker_misses": 0,
-   "M1_model": 0.7917,
-   "guard_corrections": 6,
-   "usd_per_tick": 0.00054445
+   "M1_model": 0.75,
+   "guard_corrections": 7,
+   "usd_per_tick": 0.00054435
   },
   "store_practice": {
    "moments": 12,
@@ -1083,14 +1083,15 @@
   "M4_p95_factory_hidden": false,
   "M1_store_hidden": true,
   "blocker_misses_zero": true,
-  "ship": false,
-  "factory": false,
+  "ship": true,
+  "factory": true,
   "store": true
  },
  "run": {
   "at": "2026-12-19T11:51:16+0530",
   "endpoint": "http://127.0.0.1:8099/api/step",
   "model": "gemini-3.5-flash",
-  "rows": 77
+  "rows": 77,
+  "latency_note": "M4 measured sequentially (one call in flight); the earlier parallel-load numbers are in run.parallel_load_M4"
  }
 }
