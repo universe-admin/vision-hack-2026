@@ -71,7 +71,7 @@ There are no Lenskart statistics in this repo that we did not have from the brie
 | | Status |
 | --- | --- |
 | Next-step accuracy, error recall, false alarms, latency, factory | `[measured]` 19 Dec, hidden set: M1 0.958, M2 1.0, M3 0.0 per clean frame and 0.333 alarm episodes per job, p50 1598 ms, p95 1929 ms, zero blocker misses. Clears every bar. |
-| Same, store | `[measured]` hidden set: M1 1.0, M2 1.0 (5 of 5 wrong moments), M3 0.0. Passes every bar. Practice recall was 0.667 against 1.0 on hidden, on six and five wrong moments, which is why the advisor keeps the last word. |
+| Same, store | `[measured]` hidden set: M1 1.0, M2 1.0 (5 of 5 wrong moments), M3 0.0. Passes every bar. Practice recall was 0.833 against 1.0 on hidden, five of six wrong moments against five of five, which is why the advisor keeps the last word. |
 | Baseline without the agent, the number judges ask for first | `[measured]` M1 0.958, M2 0.0. The checklist gets the sequence right and cannot see a wrong step at all. |
 | Cost per job, from real token counts | `[measured]` $0.00133 per job, $1.33 per 1,000 pairs, 53 s for the full harness run |
 | Single-user sequential p95 | `[pending]` the 5778 ms figure is a three-concurrent-call number |
@@ -94,7 +94,7 @@ The headline a judge should take: on the hidden set the system **ties the checkl
 | Store mode is rules-first, not model-first | the expected action is computable from the policy, so the answer key is generated rather than hand-labelled |
 | One engine, two faces | the brief asks for both; two codebases would have been two demos |
 | Report M1 next to M1_model | the model alone scores 0.792 on the hidden set and the graph takes it to 0.958; a single number would hide where the accuracy comes from |
-| Both faces pass the gate; store still ships suggest-only | store detection is keyed on rules and the advisor's words, and all 24 store moments are ones we wrote, so practice recall of 0.667 against 1.0 on hidden is a small-sample wobble a person should absorb until Lenskart's own moments run |
+| Both faces pass the gate; store still ships suggest-only | store detection is keyed on rules and the advisor's words, and all 24 store moments are ones we wrote, so practice recall of 0.833 against 1.0 on hidden is a small-sample wobble a person should absorb until Lenskart's own moments run |
 | No operator scoring, no person-level metrics | a station that scores its operator is off by the second shift |
 
 ## Not building

@@ -16,7 +16,7 @@ python eval/run_eval.py --manifest data/manifest.json --out eval/results.json
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | factory, practice | 12 clips · 29 frames (21 clean, 8 wrong) | 0.931 | 0.862 | 1.0 (8/8) | 0.095 | 0.417 | 1779 ms | 2018 ms | 7 | 0 |
 | factory, hidden | 12 clips · 24 frames (19 clean, 5 wrong) | 0.958 | 0.75 | 1.0 (5/5) | 0.0 | 0.333 | 1598 ms | 1929 ms | 6 | 0 |
-| store, practice | 12 moments (6 clean, 6 wrong) | 1.0 | 0.917 | 0.667 (4/6) | 0.0 | 0.0 | 1662 ms | `[pending]` | `[pending]` | n/a |
+| store, practice | 12 moments (6 clean, 6 wrong) | 1.0 | 0.917 | 0.833 (5/6) | 0.0 | 0.0 | 1662 ms | `[pending]` | `[pending]` | n/a |
 | store, hidden | 12 moments (7 clean, 5 wrong) | 1.0 | 0.833 | 1.0 (5/5) | 0.0 | 0.0 | 1602 ms | `[pending]` | `[pending]` | n/a |
 
 These are sequential, single-operator numbers, which is the honest unit: one person at one station. The parallel-load run, three concurrent calls, measured 1845 ms p50 and 5778 ms p95 on factory practice. That is a capacity number and it is deliberately not the quoted one.
@@ -35,7 +35,7 @@ No-agent baseline, factory hidden set, next step taken from the printed card and
 
 **2. M1 is mostly the step graph, not the model.** The perception-only score is 0.75 on the hidden set, and the shipped score is 0.958. The gap is the deterministic graph correcting the model, and that gap is the design working. The model reads the bench; the graph owns the sequence. A do-not line in a prompt is not a guard, so the sequence was never given to the model to decide. Reporting only 0.958 would hide where the accuracy comes from, which is why both columns are in the table.
 
-**3. Both faces clear their bars, and the store face still keeps the advisor in the loop.** Store mode passes M1, M2 and M3 on both sets, and it caught every wrong moment on the hidden set. It stays suggest-only in the prototype anyway, and the reason is not a failed check. Store wrong-step detection is keyed on the rules plus the words the advisor uses, every moment it has been tested on is one we wrote ourselves, and practice recall was 0.667 against 1.0 on hidden, which on six and five wrong moments is one miss moving the number sixteen points. That is a small-sample wobble, not a trend, and it is exactly the kind of wobble that should keep a person deciding what gets said to a customer until Lenskart's own moments have run.
+**3. Both faces clear their bars, and the store face still keeps the advisor in the loop.** Store mode passes M1, M2 and M3 on both sets, and it caught every wrong moment on the hidden set. It stays suggest-only in the prototype anyway, and the reason is not a failed check. Store wrong-step detection is keyed on the rules plus the words the advisor uses, every moment it has been tested on is one we wrote ourselves, and practice recall was 0.833 against 1.0 on hidden, which on six and five wrong moments is one miss moving the number sixteen points. That is a small-sample wobble, not a trend, and it is exactly the kind of wobble that should keep a person deciding what gets said to a customer until Lenskart's own moments have run.
 
 ## The four measurements
 
@@ -144,7 +144,7 @@ The manifest lists clips and store moments with their key paths. The harness rep
                           "M4_p50": 1598, "M4_p95": 1929,
                           "guard_corrections": 6, "blocker_misses": 0},
     "store_practice":   {"moments": 12, "clean": 6, "wrong": 6,
-                          "M1": 1.0, "M1_model": 0.917, "M2": 0.667,
+                          "M1": 1.0, "M1_model": 0.917, "M2": 0.833,
                           "M3_per_clean_moment": 0.0, "M3_per_job": 0.0, "M4_p50": 1662},
     "store_hidden":     {"moments": 12, "clean": 7, "wrong": 5,
                           "M1": 1.0, "M1_model": 0.833, "M2": 1.0,

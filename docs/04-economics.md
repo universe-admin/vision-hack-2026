@@ -90,7 +90,7 @@ Value: out-of-stock moments. If a store hits six a day `[assumption]` and the ne
 
 The conservative version, if recovery is one sale in twenty-one, is one recovered pair every three and a half days, about ₹690 of gross margin a day. The case survives a large error in that assumption.
 
-What it has not survived yet is contact with real moments. Store recall was 0.667 on the practice set against 1.0 on hidden, on six and five wrong moments respectively, and every moment so far is one we wrote ourselves. That is why the advisor keeps the last word and why the recovery rate above is an assumption to test in a pilot rather than a number to bank.
+What it has not survived yet is contact with real moments. Store recall was 0.833 on the practice set against 1.0 on hidden, five of six wrong moments against five of five, and every moment so far is one we wrote ourselves. That is why the advisor keeps the last word and why the recovery rate above is an assumption to test in a pilot rather than a number to bank.
 
 ## The cost of nagging
 
