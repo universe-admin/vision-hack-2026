@@ -46,6 +46,8 @@ Two expansions, in this order.
 
 **The counter.** Store mode, already built as the second face, goes to 50 stores. The rules file is the store's own policy, so a change in what to offer when a frame is out of stock is a data change, not a release. The measured outcome is out-of-stock recovery, not "assistant usage".
 
+**The hardware face, later in the same year.** The same engine, the same step graph and the same guard run on a head-worn camera for field staff, where both hands are busy and there is no bench for a phone. It is not built, and nothing in this entry claims otherwise: the factory and store faces are the two that exist today. It follows rather than jumps because the hard part is already solved once, which is that the sequence lives in the graph and not in the model, so a new sensor changes the input and not the decision layer. And a head-worn camera at hand distance is exactly the sensor placement the ceiling footage showed we need, which is why it is the next move rather than a wish.
+
 ## The company-level case
 
 By month twelve the product is three things Lenskart does not have today:
