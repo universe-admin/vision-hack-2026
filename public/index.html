@@ -61,6 +61,11 @@ footer{color:var(--dim);font-size:11px;text-align:center;padding:18px}
 .spoken{font-size:12px;color:var(--dim);margin-top:8px;display:none}
 .spoken.on{display:block}
 .spoken b{color:#cfe0ff}
+.hintline{font-size:12px;color:var(--dim);margin:0 0 10px}
+.states{display:flex;flex-wrap:wrap;gap:8px}
+.states button{background:#0e1420;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:10px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.states button:active{background:#1b2436}
+.states button.on{border-color:var(--blue);background:#13203a}
 .eyerow{display:grid;grid-template-columns:26px 1fr 1fr 1fr;gap:6px;align-items:center;margin-top:6px}
 .eyetag{font-size:11px;color:var(--dim);letter-spacing:.5px}
 .scanrow{align-items:center;margin-top:8px}
@@ -84,20 +89,15 @@ input.confirmed{border-color:var(--ok);background:#0f2018}
     <div class="grid factory">
       <div class="card" id="cardPick">
         <h2>Station state</h2>
-        <label for="sample" style="margin-top:0">Pick a station state (no camera needed)</label>
-        <div class="row" style="margin-top:4px">
-          <select id="sample" style="max-width:100%">
-            <option value="">Pick a station state…</option>
-          </select>
-          <button class="act" id="btnSample" disabled>Show next step</button>
-        </div>
+        <div class="hintline">Tap the state you see at the bench. No camera needed.</div>
+        <div class="states" id="states"></div>
       </div>
       <div class="card" id="cardStep">
         <h2>Next step</h2>
         <div class="step">
           <div class="label" id="fLabel">Waiting</div>
-          <div class="name" id="fName">Pick a station state, or start the camera</div>
-          <div class="inst" id="fInst">Choose the state above and press Show next step, or start the camera and point the phone at the bench. The next step lands here in under two seconds.</div>
+          <div class="name" id="fName">Tap a station state, or start the camera</div>
+          <div class="inst" id="fInst">Tap the state you see above, or start the camera and point the phone at the bench. The next step lands here in under two seconds.</div>
           <div class="meta">
             <div>observed <b id="fNow">—</b></div>
             <div>confidence <b id="fConf">—</b></div>

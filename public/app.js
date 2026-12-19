@@ -26,17 +26,17 @@ const DOWN = 'The service is not answering. Retry in a moment.';
 
 
 const FACTORY_SAMPLES = [
-  { key: 'tray_open', state: 'Tray on the bench, job card on top, lens pack still sealed. Technician has not scanned the card yet.', expect: 'verify_job_card' },
-  { key: 'card_matched', state: 'Job card scanned and matched to the tray. Frame out of the box, lens pack still sealed on the bench.', expect: 'inspect_frame' },
-  { key: 'frame_checked', state: 'Frame inspected and laid on the jig. Lens pack open, lens in hand, lensmeter free beside it.', expect: 'verify_lens_power' },
-  { key: 'power_ok', state: 'Lens power verified against the job card on the lensmeter. Lens now in the blocker, axis ring visible.', expect: 'block_lens' },
-  { key: 'blocked', state: 'Lens blocked and mounted in the edger. Frame waiting in the tray.', expect: 'edge_lens' },
-  { key: 'edged', state: 'Lens edged, sitting on the bench beside the empty rim. Screwdriver not picked up.', expect: 'fit_lens' },
-  { key: 'lens_in', state: 'Lens seated in the right rim, left lens still on the bench. Rim screw loose.', expect: 'tighten_fixings' },
-  { key: 'tightened', state: 'Both lenses seated and screws tightened. Frame flat on the bench, lensmeter ready.', expect: 'check_alignment' },
-  { key: 'aligned', state: 'Alignment and PD checked, frame still on the lensmeter. Cleaning cloth on the bench.', expect: 'clean_finish' },
-  { key: 'clean', state: 'Lenses cleaned and polished, frame on the packing mat with the job card.', expect: 'final_qc_pack' },
-  { key: 'out_of_order', state: 'Out of order: the frame is already polished and in the case on the packing mat, and the technician is writing the dispatch note. The job card was never scanned, the frame was never inspected and the lens power was never checked.', expect: 'verify_job_card' },
+  { key: 'tray_open', state: 'Tray on the bench, job card on top, lens pack still sealed. Technician has not scanned the card yet.', expect: 'verify_job_card', history: [], state_step: 'verify_job_card' },
+  { key: 'card_matched', state: 'Job card scanned and matched to the tray. Frame out of the box, lens pack still sealed on the bench.', expect: 'inspect_frame', history: ["verify_job_card"], state_step: 'verify_job_card' },
+  { key: 'frame_checked', state: 'Frame inspected and laid on the jig. Lens pack open, lens in hand, lensmeter free beside it.', expect: 'verify_lens_power', history: ["verify_job_card", "inspect_frame"], state_step: 'inspect_frame' },
+  { key: 'power_ok', state: 'Lens power verified against the job card on the lensmeter. Lens now in the blocker, axis ring visible.', expect: 'block_lens', history: ["verify_job_card", "inspect_frame", "verify_lens_power"], state_step: 'verify_lens_power' },
+  { key: 'blocked', state: 'Lens blocked and mounted in the edger. Frame waiting in the tray.', expect: 'edge_lens', history: ["verify_job_card", "inspect_frame", "verify_lens_power", "block_lens"], state_step: 'block_lens' },
+  { key: 'edged', state: 'Lens edged, sitting on the bench beside the empty rim. Screwdriver not picked up.', expect: 'fit_lens', history: ["verify_job_card", "inspect_frame", "verify_lens_power", "block_lens", "edge_lens"], state_step: 'edge_lens' },
+  { key: 'lens_in', state: 'Lens seated in the right rim, left lens still on the bench. Rim screw loose.', expect: 'tighten_fixings', history: ["verify_job_card", "inspect_frame", "verify_lens_power", "block_lens", "edge_lens", "fit_lens"], state_step: 'fit_lens' },
+  { key: 'tightened', state: 'Both lenses seated and screws tightened. Frame flat on the bench, lensmeter ready.', expect: 'check_alignment', history: ["verify_job_card", "inspect_frame", "verify_lens_power", "block_lens", "edge_lens", "fit_lens", "tighten_fixings"], state_step: 'tighten_fixings' },
+  { key: 'aligned', state: 'Alignment and PD checked, frame still on the lensmeter. Cleaning cloth on the bench.', expect: 'clean_finish', history: ["verify_job_card", "inspect_frame", "verify_lens_power", "block_lens", "edge_lens", "fit_lens", "tighten_fixings", "check_alignment"], state_step: 'check_alignment' },
+  { key: 'clean', state: 'Lenses cleaned and polished, frame on the packing mat with the job card.', expect: 'final_qc_pack', history: ["verify_job_card", "inspect_frame", "verify_lens_power", "block_lens", "edge_lens", "fit_lens", "tighten_fixings", "check_alignment", "clean_finish"], state_step: 'clean_finish' },
+  { key: 'out_of_order', state: 'Out of order: the frame is already polished and in the case on the packing mat, and the technician is writing the dispatch note. The job card was never scanned, the frame was never inspected and the lens power was never checked.', expect: 'verify_job_card', history: [], state_step: 'final_qc_pack' },
 ];
 
 const STORE_MOMENTS = [
@@ -67,17 +67,24 @@ $('tabFactory').onclick = () => setTab('factory');
 $('tabStore').onclick = () => setTab('store');
 
 // ---------- factory ----------
-const sampleSel = $('sample');
+// One tap per state, as buttons rather than a native select: inside an Android WebView the
+// select's popup could leave an invisible layer over the card and swallow the next tap.
+const statesBox = $('states');
 FACTORY_SAMPLES.forEach((s, i) => {
-  const o = document.createElement('option');
-  o.value = String(i); o.textContent = s.key.replace(/_/g, ' ');
-  sampleSel.appendChild(o);
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = s.key === 'out_of_order' ? 'out of order' : s.key.replace(/_/g, ' ');
+  b.dataset.i = String(i);
+  b.onclick = () => {
+    [...statesBox.children].forEach((c) => c.classList.remove('on'));
+    b.classList.add('on');
+    // the sample knows which steps come before it, so the graph never reads a mid-job state as a skip
+    state.factory.history = Array.isArray(s.history) ? s.history.slice() : [];
+    chips($('fHist'), state.factory.history.map((h, i) => `${i + 1}. ${h}`));
+    runFactory({ state: s.state, state_step: s.state_step });
+  };
+  statesBox.appendChild(b);
 });
-sampleSel.onchange = () => { $('btnSample').disabled = sampleSel.value === ''; };
-$('btnSample').onclick = () => {
-  const s = FACTORY_SAMPLES[Number(sampleSel.value)];
-  if (s) runFactory({ state: s.state });
-};
 
 async function startCam() {
   try {
@@ -187,7 +194,7 @@ async function runFactory(payload) {
   $('fLabel').textContent = 'Reading the station';
   try {
     const image = payload.image ? { data: payload.image, mime: 'image/jpeg' } : undefined;
-    const out = await postStep({ mode: 'factory', state: payload.state, image, history: state.factory.history });
+    const out = await postStep({ mode: 'factory', state: payload.state, state_step: payload.state_step, image, history: state.factory.history });
     const roundtrip = Math.round(performance.now() - t0);
     renderFactory(out, roundtrip);
   } catch (e) {
@@ -209,7 +216,10 @@ function renderFactory(out, roundtrip) {
   $('fLat').textContent = (out.latency_ms || roundtrip) + ' ms';
   $('fGuard').textContent = (out.guard && out.guard.length) ? out.guard.join(', ') : 'pass';
   $('btnDone').disabled = !out.next;
-  const alarmOn = out.wrong && out.wrong.detected && (state.factory.prevWrong || (out.guard || []).some((g) => g.startsWith('confirm')));
+  // a skip is decided by the guard from the record, so one tap is enough to raise it;
+  // an ordinary wrong-step flag still needs a second frame before it speaks, to avoid nagging
+  const alarmOn = out.wrong && out.wrong.detected &&
+    (state.factory.prevWrong || (out.guard || []).some((g) => g.startsWith('confirm') || g.startsWith('skip_detected')));
   $('fAlarm').classList.toggle('on', !!alarmOn);
   if (alarmOn) $('fAlarmText').textContent = (out.wrong.observed || 'Wrong action') + (out.wrong.reason ? ' — ' + out.wrong.reason : '');
   state.factory.prevWrong = !!(out.wrong && out.wrong.detected);
@@ -240,8 +250,8 @@ $('btnDone').onclick = () => {
 $('btnReset').onclick = () => {
   state.factory.history = []; state.factory.prevWrong = false; state.factory.lastNext = null;
   chips($('fHist'), []); $('btnDone').disabled = true;
-  $('fLabel').textContent = 'Waiting'; $('fName').textContent = 'Pick a station state, or start the camera';
-  $('fInst').textContent = 'Choose the state above and press Show next step, or start the camera and point the phone at the bench. The next step lands here in under two seconds.';
+  $('fLabel').textContent = 'Waiting'; $('fName').textContent = 'Tap a station state, or start the camera';
+  $('fInst').textContent = 'Tap the state you see above, or start the camera and point the phone at the bench. The next step lands here in under two seconds.';
   $('fNow').textContent = '—'; $('fConf').textContent = '—'; $('fLat').textContent = '—'; $('fGuard').textContent = '—';
   $('fAlarm').classList.remove('on');
 };
