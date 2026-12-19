@@ -77,6 +77,7 @@ async function startCam() {
     v.srcObject = stream; v.style.display = 'block'; await v.play();
     $('hint').style.display = 'none';
     $('btnCam').textContent = 'Camera on';
+    $('cardCam').classList.add('live');
     $('btnShot').disabled = false;
     $('camErr').textContent = '';
   } catch (e) {

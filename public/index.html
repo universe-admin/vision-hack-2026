@@ -11,13 +11,20 @@ body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#16213a 0%,var
 header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,15,25,.9);backdrop-filter:blur(8px);z-index:5}
 .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#ff4d6d);display:grid;place-items:center;font-weight:800;color:#111}
 h1{font-size:17px;margin:0;letter-spacing:.2px}
-.sub{color:var(--dim);font-size:12px}
+.sub{color:var(--dim);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+header>div{min-width:0}
 .tabs{margin-left:auto;display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);padding:3px;border-radius:10px}
 .tabs button{background:none;border:0;color:var(--dim);padding:7px 12px;border-radius:7px;font-weight:600;font-size:13px;cursor:pointer}
 .tabs button.on{background:var(--blue);color:#fff}
 main{max-width:960px;margin:0 auto;padding:16px;display:grid;gap:14px}
 .grid{display:grid;gap:14px;grid-template-columns:1.1fr .9fr}
 @media(max-width:760px){.grid{grid-template-columns:1fr}}
+.grid.factory{align-items:start}
+@media(min-width:761px){.grid.factory{grid-template-columns:1.1fr .9fr}#cardPick{grid-column:1;grid-row:1}#cardStep{grid-column:2;grid-row:1/span 2}#cardCam{grid-column:1;grid-row:2}}
+.camhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.camhead h2{margin:0}
+.camhead button{padding:8px 12px;font-size:13px}
+@media(max-width:760px){.grid.factory{grid-template-columns:1fr}#cardPick{order:1}#cardStep{order:2}#cardCam{order:3}#cardCam .stage{display:none}#cardCam.live .stage{display:grid}#cardCam .camrow{display:none}#cardCam.live .camrow{display:flex}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
 .card h2{font-size:12px;text-transform:uppercase;letter-spacing:.9px;color:var(--dim);margin:0 0 10px}
 .stage{position:relative;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center}
@@ -56,14 +63,14 @@ footer{color:var(--dim);font-size:11px;text-align:center;padding:18px}
 <body>
 <header>
   <div class="logo">N</div>
-  <div><h1>NextStep</h1><div class="sub">Tells Lenskart staff what to do next</div></div>
+  <div><h1>NextStep</h1><div class="sub">Next step for Lenskart staff</div></div>
   <div class="tabs"><button id="tabFactory" class="on">Factory</button><button id="tabStore">Store</button></div>
 </header>
 <main>
   <section id="viewFactory">
-    <div class="grid">
-      <div class="card">
-        <h2>Station camera</h2>
+    <div class="grid factory">
+      <div class="card" id="cardPick">
+        <h2>Station state</h2>
         <label for="sample" style="margin-top:0">Pick a station state (no camera needed)</label>
         <div class="row" style="margin-top:4px">
           <select id="sample" style="max-width:100%">
@@ -71,23 +78,13 @@ footer{color:var(--dim);font-size:11px;text-align:center;padding:18px}
           </select>
           <button class="act" id="btnSample" disabled>Show next step</button>
         </div>
-        <div class="stage" id="stage" style="margin-top:12px">
-          <video id="video" playsinline muted></video>
-          <div class="hint" id="hint">Or use the station camera: tap Start camera and point the phone at the bench. Nothing is recorded; frames go to the model and are dropped.</div>
-        </div>
-        <div class="row">
-          <button class="act ghost" id="btnCam">Start camera</button>
-          <button class="act ghost" id="btnLive">Live: off</button>
-          <button class="act ghost" id="btnShot" disabled>Capture now</button>
-        </div>
-        <div class="err" id="camErr"></div>
       </div>
-      <div class="card">
+      <div class="card" id="cardStep">
         <h2>Next step</h2>
         <div class="step">
           <div class="label" id="fLabel">Waiting</div>
-          <div class="name" id="fName">Point the camera at the station</div>
-          <div class="inst" id="fInst">Start the camera, then the copilot names the next step in under two seconds.</div>
+          <div class="name" id="fName">Pick a station state, or start the camera</div>
+          <div class="inst" id="fInst">Choose the state above and press Show next step, or start the camera and point the phone at the bench. The next step lands here in under two seconds.</div>
           <div class="meta">
             <div>observed <b id="fNow">—</b></div>
             <div>confidence <b id="fConf">—</b></div>
@@ -101,6 +98,21 @@ footer{color:var(--dim);font-size:11px;text-align:center;padding:18px}
           <button class="act ghost" id="btnReset">Reset job</button>
         </div>
         <div class="hist" id="fHist"></div>
+      </div>
+      <div class="card" id="cardCam">
+        <div class="camhead">
+          <h2>Station camera</h2>
+          <button class="act ghost" id="btnCam">Start camera</button>
+        </div>
+        <div class="stage" id="stage" style="margin-top:12px">
+          <video id="video" playsinline muted></video>
+          <div class="hint" id="hint">Point the phone at the bench. Nothing is recorded; frames go to the model and are dropped.</div>
+        </div>
+        <div class="row camrow">
+          <button class="act ghost" id="btnLive">Live: off</button>
+          <button class="act ghost" id="btnShot" disabled>Capture now</button>
+        </div>
+        <div class="err" id="camErr"></div>
       </div>
     </div>
   </section>
