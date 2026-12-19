@@ -13,7 +13,7 @@ Track 07, Staff Assistance (Factory + Store) · Vision Hack, 19 December 2026 ·
 | | |
 | --- | --- |
 | Live build | https://52.206.87.147.sslip.io · durable host, health check at /api/health returns ok; this line is the only place the URL lives, so it swaps in one edit |
-| GitLab repo | `[BUILD: repo URL]` |
+| GitLab repo | https://gitlab-visionhack.lenskart.com/shivashish/lenskart-vision-hack_2 |
 | Loom walkthrough | `[BUILD: Loom URL]` |
 
 Keys, tokens and any Lenskart data are out of this repo. `.env.example` lists what the app needs.
