@@ -25,6 +25,9 @@ python eval/run_eval.py --manifest data/manifest.json --out eval/results.json
 
 Medians across the five runs, with the spread, because a single run would have flattered us:
 
+**Model note, 19 December 16:50.** The live build now runs `gemini-3.8-flash`; every figure elsewhere in this document was measured on `gemini-3.5-flash` and is kept as measured, not restated. A like-for-like comparison on `factory_hidden`, five runs each, same key and same code, gave M1 0.9583 identical in all five runs against 0.875, at 0.0022 against 0.0012 USD per job and roughly thirty percent more latency. The four-set five-run table on the deployed 3.8 build is still being measured and will replace this note when it lands.
+
+
 | Metric | Median | Spread across five runs |
 | --- | --- | --- |
 | Factory hidden M1 next step | 87.5% | 83.3% to 95.8% |

@@ -79,6 +79,8 @@ There are no Lenskart statistics in this repo that we did not have from the brie
 | False alarms raised | M3 | factory 0.0 hidden, 0.048 practice per clean frame; store 0.0 both sets |
 | Time from the action to the instruction | M4 | factory p50 1757 ms, p95 2019 ms; store p50 1632 ms hidden, 1664 ms practice |
 
+**Model note, 19 December 16:50.** The live build now runs `gemini-3.8-flash`; every figure elsewhere in this document was measured on `gemini-3.5-flash` and is kept as measured, not restated. A like-for-like comparison on `factory_hidden`, five runs each, same key and same code, gave M1 0.9583 identical in all five runs against 0.875, at 0.0022 against 0.0012 USD per job and roughly thirty percent more latency. The four-set five-run table on the deployed 3.8 build is still being measured and will replace this note when it lands.
+
 ## What is measured today, and what is not
 
 | | Status |
