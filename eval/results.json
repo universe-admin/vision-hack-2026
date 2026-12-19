@@ -1080,11 +1080,11 @@
   "M1_factory_hidden": true,
   "M2_factory_hidden": true,
   "M3_factory_hidden": true,
-  "M4_p95_factory_hidden": false,
+  "M4_p95_factory_hidden": true,
   "M1_store_hidden": true,
   "blocker_misses_zero": true,
   "ship": false,
-  "factory": false,
+  "factory": true,
   "store": false,
   "M3_store_hidden": false
  },
