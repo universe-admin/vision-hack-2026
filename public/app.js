@@ -44,7 +44,7 @@ const STORE_MOMENTS = [
   { name: 'Expired prescription', sph: '-1.75', cyl: '0', axis: '0', frame: 'John Jacobs JJ 102', stock: '6', price: '3800', notes: 'Prescription dated 2023, no doctor signature.', expect: 'confirm_rx' },
   { name: 'In stock, ready to quote', sph: '-1.25', cyl: '-0.25', axis: '75', frame: 'Lenskart Hustlr', stock: '3', price: '2400', notes: 'Budget ₹3000, happy with stock lens.', expect: 'quote_price' },
   { name: 'Over budget', sph: '-3.00', cyl: '0', axis: '0', frame: 'Ray-Ban RB2140', stock: '2', price: '9500', notes: 'Budget ₹6000, firm.', expect: 'offer_alternative' },
-  { name: 'Minor without guardian', sph: '-1.50', cyl: '-0.50', axis: '10', frame: 'Lenskart Juniors', stock: '5', price: '2200', notes: 'Customer is 14, alone.', expect: 'escalate_supervisor' },
+  { name: 'Minor without guardian', sph: '-1.50', cyl: '-0.50', axis: '10', frame: 'Lenskart Juniors', stock: '5', price: '2200', notes: 'Customer is 14, alone.', age: 14, expect: 'escalate_supervisor' },
   { name: 'Progressive ask', sph: '+1.50', cyl: '-0.75', axis: '95', frame: 'Lenskart Prestige', stock: '2', price: '6800', notes: 'Wants single vision, reads a lot.', expect: 'recommend_lens' },
   { name: 'Measurements missing', sph: '-2.00', cyl: '-1.00', axis: '170', frame: 'Vincent Chase 4501', stock: '7', price: '3200', notes: 'Ready to bill, PD not taken yet.', expect: 'take_measurements' },
 ];
@@ -104,6 +104,80 @@ function grabFrame() {
   c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
   return c.toDataURL('image/jpeg', 0.8).split(',')[1];
 }
+
+
+// ---------- watch mode: camera looks, the graph decides, the app speaks only when sure ----------
+const watchState = { on: false, timer: null, lastSpoken: '', lastSpokenAt: 0 };
+
+async function postJson(path, body) {
+  const res = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const out = await res.json().catch(() => null);
+  if (!res.ok || !out) throw new Error((out && out.error) || 'failed');
+  return out;
+}
+
+function speak(text) {
+  if (!text) return;
+  const now = Date.now();
+  if (text === watchState.lastSpoken && now - watchState.lastSpokenAt < 8000) return;
+  watchState.lastSpoken = text; watchState.lastSpokenAt = now;
+  $('fSpoken').classList.add('on');
+  $('fSpoken').innerHTML = '<b>Said</b> ' + text;
+  try { const u = new SpeechSynthesisUtterance(text); u.rate = 1; u.pitch = 1; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); } catch (e) { /* no voice on this device: the line above is the record */ }
+}
+
+function stopWatch() {
+  watchState.on = false;
+  if (watchState.timer) clearInterval(watchState.timer);
+  watchState.timer = null;
+  $('btnWatch').textContent = 'Watch mode';
+  $('btnWatch').classList.remove('warn');
+}
+
+async function watchTick() {
+  if (!watchState.on || state.factory.busy) return;
+  const frame = grabFrame();
+  if (!frame) return;
+  state.factory.busy = true;
+  try {
+    const out = await postJson('/api/watch', { image: { data: frame, mime: 'image/jpeg' }, history: state.factory.history });
+    if (out.status === 'advance') {
+      state.factory.history = out.history_next || state.factory.history.concat([out.completed_step]);
+      chips($('fHist'), state.factory.history.map((h, i) => `${i + 1}. ${h}`));
+      $('fLabel').textContent = 'Do this next';
+      $('fName').textContent = out.next.label;
+      $('fInst').textContent = out.instruction;
+      $('fLat').textContent = out.latency_ms + ' ms';
+      $('fGuard').textContent = 'watch';
+      $('fConf').textContent = '—';
+      $('fNow').textContent = out.completed_step || '—';
+      $('fAlarm').classList.remove('on');
+      $('btnDone').disabled = false;
+      state.factory.lastNext = out.next.step;
+      speak(out.spoken);
+    } else if (out.status === 'stop') {
+      $('fAlarm').classList.add('on');
+      $('fAlarmText').textContent = 'Go back to ' + (out.redo ? out.redo.label : 'the last step') + (out.observed ? ' — ' + out.observed : '');
+      speak(out.spoken);
+    }
+    // silent and hold say nothing on purpose: a guess spoken out loud is worse than silence
+  } catch (e) {
+    console.warn('nextstep watch', e && e.message);
+  } finally {
+    state.factory.busy = false;
+  }
+}
+
+$('btnWatch').onclick = async () => {
+  if (watchState.on) { stopWatch(); return; }
+  if (!state.factory.stream) await startCam();
+  if (!state.factory.stream) return; // no camera here: the picker stays, nothing is spoken
+  watchState.on = true;
+  $('btnWatch').textContent = 'Watching — tap to stop';
+  $('btnWatch').classList.add('warn');
+  watchState.timer = setInterval(watchTick, 2500);
+  watchTick();
+};
 
 async function runFactory(payload) {
   if (state.factory.busy) return;
@@ -165,8 +239,10 @@ $('btnDone').onclick = () => {
 $('btnReset').onclick = () => {
   state.factory.history = []; state.factory.prevWrong = false; state.factory.lastNext = null;
   chips($('fHist'), []); $('btnDone').disabled = true;
-  $('fLabel').textContent = 'Waiting'; $('fName').textContent = 'Point the camera at the station';
-  $('fInst').textContent = 'Start the camera, then the copilot names the next step in under two seconds.';
+  $('fLabel').textContent = 'Waiting'; $('fName').textContent = 'Pick a station state, or start the camera';
+  $('fInst').textContent = 'Choose the state above and press Show next step, or start the camera and point the phone at the bench. The next step lands here in under two seconds.';
+  $('fNow').textContent = '—'; $('fConf').textContent = '—'; $('fLat').textContent = '—'; $('fGuard').textContent = '—';
+  $('fAlarm').classList.remove('on');
 };
 
 // ---------- store ----------
@@ -177,6 +253,7 @@ momentSel.onchange = () => {
   $('sph').value = m.sph; $('cyl').value = m.cyl; $('axis').value = m.axis;
   $('sphL').value = m.sph; $('cylL').value = m.cyl; $('axisL').value = m.axis;
   $('frame').value = m.frame; $('stock').value = m.stock; $('price').value = m.price; $('notes').value = m.notes;
+  if (m.age != null) momentSel.dataset.age = String(m.age); else delete momentSel.dataset.age;
   clearScan(true);
 };
 
@@ -188,7 +265,10 @@ function buildCase() {
   const price = parseFloat(($('price').value || '0').replace(/[^\d.]/g, ''));
   const budgetMatch = notes.match(/budget\s*(?:₹|rs\.?|inr)?\s*(\d[\d,]*)/);
   const budget = budgetMatch ? parseFloat(budgetMatch[1].replace(/,/g, '')) : null;
-  const ageMatch = notes.match(/\b(\d{1,2})\s*(?:year|yr|y\/o)/);
+  const ageMatch = notes.match(/\b(\d{1,2})\s*(?:year|yr|y\/o)/) || notes.match(/\bage[d]?\s*(\d{1,2})\b/);
+  const momentAge = momentSel.dataset.age ? parseInt(momentSel.dataset.age, 10) : null;
+  const rxFilled = ['sph', 'cyl', 'axis', 'sphL', 'cylL', 'axisL'].some((id) => String($(id).value).trim() !== '');
+  const frameFilled = ['frame', 'stock', 'price'].some((id) => String($(id).value).trim() !== '');
   const c = {
     rx: {
       sph_right: sph, cyl_right: cyl, axis_right: parseFloat($('axis').value || '0'),
@@ -200,7 +280,11 @@ function buildCase() {
       confirmed: rx.scanned ? rx.confirmed : true,
     },
     frame: { name: $('frame').value || 'unspecified frame', stock, price },
-    customer: { budget_max: budget, age: ageMatch ? parseInt(ageMatch[1], 10) : null, minor: ageMatch ? parseInt(ageMatch[1], 10) < 18 : /minor|child|kid/.test(notes) },
+    customer: {
+      budget_max: budget,
+      age: momentAge != null ? momentAge : (ageMatch ? parseInt(ageMatch[1], 10) : null),
+      minor: momentAge != null ? momentAge < 18 : (ageMatch ? parseInt(ageMatch[1], 10) < 18 : /minor|child|kid/.test(notes)),
+    },
     budget: budget ? { max: budget } : null,
     quote: budget ? { total: price } : null,
     notes: $('notes').value || '',
@@ -212,6 +296,11 @@ function buildCase() {
       'Quote the full price with the current offer; state the delivery date the case gives.',
     ],
   };
+  // an empty form is not a case with zero power and zero stock: leave the field out so the
+  // engine asks for it instead of answering on numbers nobody entered
+  if (!rxFilled) delete c.rx;
+  if (!frameFilled) delete c.frame;
+  if (!budget) { delete c.budget; delete c.quote; }
   return c;
 }
 
@@ -316,8 +405,9 @@ async function runStore() {
   try {
     const out = await postStep({ mode: 'store', case: buildCase(), history: state.store.history });
     const roundtrip = Math.round(performance.now() - t0);
-    $('sLabel').textContent = 'Do this next';
-    $('sName').textContent = out.next ? out.next.label : '—';
+    const asking = out.status === 'ask_case';
+    $('sLabel').textContent = asking ? 'Not enough to go on' : 'Do this next';
+    $('sName').textContent = out.next ? out.next.label : (asking ? 'Tell me the case' : '—');
     $('sInst').textContent = out.instruction;
     $('sWhy').textContent = out.why || '—';
     $('sLat').textContent = (out.latency_ms || roundtrip) + ' ms';
@@ -337,6 +427,7 @@ async function runStore() {
       : (unconfirmed ? 'The scanned values are not confirmed yet. Check them and tap Confirm prescription.' : String(e.message || e));
   }
 }
+$('notes').addEventListener('input', () => { delete momentSel.dataset.age; });
 $('btnStore').onclick = runStore;
 $('btnStoreDone').onclick = () => {
   if (state.store.lastNext) {

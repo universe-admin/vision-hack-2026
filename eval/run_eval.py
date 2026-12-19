@@ -101,6 +101,10 @@ def run_factory(endpoint, clips, rows):
         "M1_model": round(m1_model / ticks, 4) if ticks else 0,
         "guard_corrections": guard_fix,
         "usd_per_tick": round(sum(cost) / len(cost), 8) if cost else 0,
+        # alarm episodes per job: how often an operator hears the banner while working one pair
+        "M3_per_job": round(false_alarms / len(clips), 4) if clips else 0,
+        "clean_frame_count": clean_ticks,
+        "wrong_frame_count": wrong_ticks,
     }
 
 
@@ -138,6 +142,9 @@ def run_store(endpoint, moments, rows):
         "guard_corrections": guard_fix,
         "M4_p50": round(statistics.median(lat), 1) if lat else None,
         "usd_per_moment": round(sum(cost) / len(cost), 8) if cost else 0,
+        "M3_per_job": round(false_alarms / n, 4) if n else 0,
+        "clean_moment_count": n - wrong_ticks,
+        "wrong_moment_count": wrong_ticks,
     }
 
 

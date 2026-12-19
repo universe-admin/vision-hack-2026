@@ -178,6 +178,20 @@ def c_missing_field_asks():
     return ok, "status %s, %s, asks: %s" % (r["status"], j.get("status"), (j.get("instruction") or "")[:60])
 
 
+def c_watch_silent():
+    r = request("POST", "/api/watch", {"image": {"data": BLANK_JPEG, "mime": "image/jpeg"}, "history": []})
+    j = r["json"] or {}
+    ok = r["status"] == 200 and j.get("status") in ("silent", "hold") and not j.get("spoken")
+    return ok, "status %s, watch %s, spoken %r" % (r["status"], j.get("status"), j.get("spoken"))
+
+
+def c_watch_needs_image():
+    r = request("POST", "/api/watch", {"history": []})
+    j = r["json"] or {}
+    ok = r["status"] == 400 and j.get("error") == "no_image"
+    return ok, "status %s, error %s" % (r["status"], j.get("error"))
+
+
 CHECKS = [
     ("health answers", c_health),
     ("page serves the app", c_page),
@@ -191,6 +205,8 @@ CHECKS = [
     ("empty body is a clean 400", c_empty_body),
     ("store with no case is a clean 400", c_no_case),
     ("missing fields are asked for, not answered", c_missing_field_asks),
+    ("watch mode stays silent on an unreadable frame", c_watch_silent),
+    ("watch mode refuses a request with no image", c_watch_needs_image),
 ]
 
 print("NextStep smoke test against " + BASE)

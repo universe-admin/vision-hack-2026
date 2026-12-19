@@ -58,6 +58,9 @@ textarea{min-height:56px;resize:vertical}
 .hist span{font-size:11px;background:#0e1420;border:1px solid var(--line);padding:4px 8px;border-radius:20px;color:var(--dim)}
 footer{color:var(--dim);font-size:11px;text-align:center;padding:18px}
 .err{color:#ffb8c0;font-size:12px;margin-top:8px}
+.spoken{font-size:12px;color:var(--dim);margin-top:8px;display:none}
+.spoken.on{display:block}
+.spoken b{color:#cfe0ff}
 .eyerow{display:grid;grid-template-columns:26px 1fr 1fr 1fr;gap:6px;align-items:center;margin-top:6px}
 .eyetag{font-size:11px;color:var(--dim);letter-spacing:.5px}
 .scanrow{align-items:center;margin-top:8px}
@@ -103,6 +106,7 @@ input.confirmed{border-color:var(--ok);background:#0f2018}
           </div>
         </div>
         <div class="alarm" id="fAlarm"><b>Wrong step.</b> <span id="fAlarmText"></span></div>
+        <div class="spoken" id="fSpoken"></div>
         <div class="row">
           <button class="act" id="btnDone" disabled>Step done</button>
           <button class="act ghost" id="btnReset">Reset job</button>
@@ -112,7 +116,10 @@ input.confirmed{border-color:var(--ok);background:#0f2018}
       <div class="card" id="cardCam">
         <div class="camhead">
           <h2>Station camera</h2>
-          <button class="act ghost" id="btnCam">Start camera</button>
+          <div class="row" style="margin:0;gap:6px">
+            <button class="act ghost" id="btnWatch">Watch mode</button>
+            <button class="act ghost" id="btnCam">Start camera</button>
+          </div>
         </div>
         <div class="stage" id="stage" style="margin-top:12px">
           <video id="video" playsinline muted></video>

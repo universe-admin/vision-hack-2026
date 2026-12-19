@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { step } = require('./lib/engine');
 const { scanRx } = require('./lib/scan');
+const { watch } = require('./lib/watch');
 
 const PORT = Number(process.env.PORT || 8099);
 const ROOT = path.join(__dirname, 'public');
@@ -58,6 +59,23 @@ const server = http.createServer((req, res) => {
         const img = body.image || { data: body.image_data, mime: body.mime || 'image/jpeg' };
         if (!img || !img.data) return json(res, 400, { ok: false, error: 'no_image' });
         const out = await scanRx({ data: String(img.data).replace(/^data:[^;]+;base64,/, ''), mime: img.mime || 'image/jpeg' });
+        json(res, 200, out);
+      } catch (e) {
+        json(res, 502, { ok: false, error: String(e && e.message || e) });
+      }
+    });
+    return;
+  }
+  if (req.method === 'POST' && req.url.split('?')[0] === '/api/watch') {
+    let raw = '';
+    req.on('data', (d) => { raw += d; if (raw.length > 14e6) req.destroy(); });
+    req.on('end', async () => {
+      let body;
+      try { body = JSON.parse(raw || '{}'); } catch { return json(res, 400, { ok: false, error: 'invalid_json' }); }
+      const img = body.image;
+      if (!img || !img.data) return json(res, 400, { ok: false, error: 'no_image' });
+      try {
+        const out = await watch({ image: { data: String(img.data).replace(/^data:[^;]+;base64,/, ''), mime: img.mime || 'image/jpeg' }, state: body.state, history: body.history });
         json(res, 200, out);
       } catch (e) {
         json(res, 502, { ok: false, error: String(e && e.message || e) });
