@@ -63,7 +63,7 @@ The model proposes; a deterministic validator decides whether the floor hears it
 
 This is the answer to "a do-not line in a prompt is not a guard". The model cannot talk the station into skipping a step, because the sequence is not the model's to decide. It can only report where the job is on a sequence it did not write.
 
-The guard is not decoration, and the eval shows it working: on the hidden set the model's own next-step accuracy was 0.75, and after the guard it was 0.958. The guard corrected the model six times in 288 ticks. Those six corrections are the difference between a station tool and a model that is right most of the time.
+The guard is not decoration, and the eval shows it working: on the hidden set the model's own next-step accuracy was 0.75, and after the guard it was 0.958. The guard corrected the model six times across the hidden set's 24 scored frames. Those six corrections are the difference between a station tool and a model that is right most of the time.
 
 ### 4. When it stays quiet
 

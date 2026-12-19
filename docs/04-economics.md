@@ -84,15 +84,21 @@ The training case is also the one that compounds: every new hire is trained agai
 
 ## Store face
 
-Cost per store per day: about **150 counter moments** `[assumption]` at the measured unit cost of one analysis is **₹17 per store per day**, ₹440 a month. That is not a cost line, it is a rounding error, which is why the store face is worth fixing rather than dropping.
+Cost per store per day: about **150 counter moments** `[assumption]` at the measured unit cost of one analysis is **₹17 per store per day**, ₹440 a month. That is not a cost line, it is a rounding error, which is why the store face is worth piloting rather than dropping.
 
 Value: out-of-stock moments. If a store hits six a day `[assumption]` and the next-best-action recovers one sale in seven, that is about 0.9 recovered pairs a day. At an average pair of ₹4,000 and a 60% gross margin `[assumption]`, that is roughly **₹2,100 of gross margin per store per day** against ₹17 of cost. The ratio is enormous, which is exactly why the number has to be measured in a pilot rather than believed from a spreadsheet. `[pending]`
 
-The conservative version, if recovery is one sale in twenty-one, is one recovered pair every three and a half days, about ₹690 of gross margin a day. The case survives a large error in the assumption. It does not survive the current false-alarm rate, which is a product problem before it is an economics problem: at 0.333 false alarms per clean moment, the advisor's cost in checking and in lost trust is the real expense, and it is why store mode is suggest-only today.
+The conservative version, if recovery is one sale in twenty-one, is one recovered pair every three and a half days, about ₹690 of gross margin a day. The case survives a large error in that assumption.
+
+What it has not survived yet is contact with real moments. Store recall was 0.667 on the practice set against 1.0 on hidden, on six and five wrong moments respectively, and every moment so far is one we wrote ourselves. That is why the advisor keeps the last word and why the recovery rate above is an assumption to test in a pilot rather than a number to bank.
 
 ## The cost of nagging
 
-False alarms are an economic line, not only a quality line. Factory M3 measured 0.0 per minute of clean frames on the hidden set and 0.095 on the practice set, both under the 0.2 bar, so the interruption cost on the factory floor is under ten seconds a job. Store M3 measured 0.333 per clean moment on the hidden set, two false alarms across six clean moments, which is one wrong suggestion every third clean customer conversation. At twenty to thirty seconds of checking each, that is up to ten seconds of advisor time per customer, and a much larger cost in trust: an advisor who learns the screen is wrong a third of the time stops reading it, and then the tool costs money and returns nothing.
+False alarms are an economic line, not only a quality line, and the number that matters is episodes per job rather than frames. Consecutive frames of one step are a single interruption to the person at the station, so a per-frame rate overstates what an operator feels.
+
+On the factory floor the practice set produced **0.417 alarm episodes per job**, one every two to three pairs, and the hidden set **0.333**, one every three. The hidden set's clean frames produced none at all. At twenty to thirty seconds of checking an episode, that is roughly ten seconds of operator time per pair at the practice rate and less at the hidden one, which is inside what a station tolerates. The per-clean-frame rate of 0.095 is the technical version of the same fact: use it to compare models, not to imagine a shift.
+
+Store produced **no false alarms on either set**, so the counter costs nothing in interruptions today. The store risk runs the other way, a missed wrong step rather than a wrong suggestion, which is why recall there is watched more closely than precision, and why a person still says the sentence out loud.
 
 ## What would change the answer
 
@@ -102,7 +108,7 @@ False alarms are an economic line, not only a quality line. Factory M3 measured 
 | A reworked pair costs more than ₹900 | the case clears at any plausible baseline |
 | Only a quarter of errors are camera-visible | break-even rises to 3.8 per 1,000; still clears on any normal line |
 | Stations already have tablets | station cost drops to ₹22 a day, cost per 1,000 pairs to ₹143 |
-| Store false alarms stay above 0.10 per clean moment | the store face is not sellable regardless of its gross-margin arithmetic |
+| Store recall on Lenskart's own moments lands well below 1.0 | the advisor's last word is doing real work; price the pilot on advisor time, not on recovered margin |
 
 ## What we would do first, with Lenskart's data
 

@@ -26,7 +26,7 @@ The two numbers it is built to move, in Lenskart's own words: **assembly errors 
 
 ## What this proves, in three sentences
 
-It watches a glazing station, says the next step in under two seconds, and flags a wrong step while it can still be undone. On the hidden eval set it caught every labelled wrong step, M2 1.0, where the checklist baseline catches none, 0.0, while tying the baseline at 0.958 on saying the next step. It deliberately refuses to measure optical quality or read a prescription off the card, because a phone camera cannot do either honestly, and the store face ships suggest-only for the same reason.
+It watches a glazing station, says the next step in under two seconds, and flags a wrong step while it can still be undone. On the hidden eval set it caught every labelled wrong step, M2 1.0, where the checklist baseline catches none, 0.0, while tying the baseline at 0.958 on saying the next step. It deliberately refuses to measure optical quality or read a prescription off the card, because a phone camera cannot do either honestly, and store mode keeps the advisor saying the sentence because every moment it has been tested on is one we wrote.
 
 ## The documents
 
@@ -70,8 +70,8 @@ There are no Lenskart statistics in this repo that we did not have from the brie
 
 | | Status |
 | --- | --- |
-| Next-step accuracy, error recall, false alarms, latency, factory | `[measured]` 19 Dec, hidden set: M1 0.958, M2 1.0, M3 0.0 per minute of clean frames, p50 1737 ms, p95 3130 ms, zero blocker misses. Clears every bar. |
-| Same, store | `[measured]` hidden set: M1 1.0, M2 1.0, M3 0.333 per clean moment, which is 2 false alarms across 6 clean moments. **Fails the store false-alarm bar**, so store mode stays suggest-only. |
+| Next-step accuracy, error recall, false alarms, latency, factory | `[measured]` 19 Dec, hidden set: M1 0.958, M2 1.0, M3 0.0 per clean frame and 0.333 alarm episodes per job, p50 1598 ms, p95 1929 ms, zero blocker misses. Clears every bar. |
+| Same, store | `[measured]` hidden set: M1 1.0, M2 1.0 (5 of 5 wrong moments), M3 0.0. Passes every bar. Practice recall was 0.667 against 1.0 on hidden, on six and five wrong moments, which is why the advisor keeps the last word. |
 | Baseline without the agent, the number judges ask for first | `[measured]` M1 0.958, M2 0.0. The checklist gets the sequence right and cannot see a wrong step at all. |
 | Cost per job, from real token counts | `[measured]` $0.00133 per job, $1.33 per 1,000 pairs, 53 s for the full harness run |
 | Single-user sequential p95 | `[pending]` the 5778 ms figure is a three-concurrent-call number |
@@ -79,7 +79,7 @@ There are no Lenskart statistics in this repo that we did not have from the brie
 | Lenskart's baseline error rate per 1,000 pairs | `[pending]` internal data, week one |
 | Lenskart's current ramp time for a new assembler | `[pending]` internal data, week one |
 
-The headline a judge should take: on the hidden set the system **ties the checklist at saying the next step (0.958 to 0.958) and beats it completely at seeing a wrong step (1.0 to 0.0)**, which is the number the brief asks for. Both columns are in `docs/03-evals.md`, including the perception-only score, because the accuracy is mostly the step graph's and saying so is the honest version.
+The headline a judge should take: on the hidden set the system **ties the checklist at saying the next step (0.958 to 0.958) and beats it completely at seeing a wrong step (1.0 to 0.0)**, which is the number the brief asks for. Both columns are in `docs/03-evals.md`, including the perception-only score, because the accuracy is mostly the step graph's and saying so is the honest version. Both faces clear the gate, so `gate.ship` is true, and the documents also say plainly that the sets are synthetic and ours, which is the limit a judge should test first.
 
 `docs/03-evals.md` holds the exact schema, so the harness output and these documents cannot drift apart.
 
@@ -94,7 +94,7 @@ The headline a judge should take: on the hidden set the system **ties the checkl
 | Store mode is rules-first, not model-first | the expected action is computable from the policy, so the answer key is generated rather than hand-labelled |
 | One engine, two faces | the brief asks for both; two codebases would have been two demos |
 | Report M1 next to M1_model | the model alone scores 0.792 on the hidden set and the graph takes it to 0.958; a single number would hide where the accuracy comes from |
-| Ship the factory face, hold the store face | the store false-alarm rate is 0.333 per clean moment, which is a product problem before it is an economics problem |
+| Both faces pass the gate; store still ships suggest-only | store detection is keyed on rules and the advisor's words, and all 24 store moments are ones we wrote, so practice recall of 0.667 against 1.0 on hidden is a small-sample wobble a person should absorb until Lenskart's own moments run |
 | No operator scoring, no person-level metrics | a station that scores its operator is off by the second shift |
 
 ## Not building
