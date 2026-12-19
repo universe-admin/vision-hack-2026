@@ -185,6 +185,8 @@ The manifest lists clips and store moments with their key paths. The harness rep
 | Kappa on the annotation | `[pending]` |
 | Lenskart's own footage | first run done: 6 clips, M1 0.083 single frame. A bench-mounted camera and a 20 to 30 clip run are the next step. |
 
+**The prescription scan sits outside the scored eval.** The eval runs text cases through the rules engine, which is the decision layer, and the scan is upstream of it, so no measured figure in this document moves because of the scan. It has four manual cases instead: a clean synthetic slip reads all six fields at 0.99 in 2.1 seconds for $0.0008; a slip with two cells painted over returns exactly those two fields empty and named while the other four read correctly; a heavily blurred slip returns readable false and all six unreadable; a real bench frame from Lenskart's ceiling camera returns readable false and all six unreadable. In every failure case it refuses rather than fills, and the operator's confirmation gate is what turns a scan into an input.
+
 ## After launch
 
 1. **Every tick is logged** with frame hash, state, proposal, guard decision and latency. No video of people is kept beyond seven days; the trace keeps the decision.

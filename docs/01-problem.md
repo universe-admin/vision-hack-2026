@@ -28,7 +28,11 @@ NextStep takes on three parts of the job:
 2. **Next step.** One instruction, under two seconds, in the order the job card defines.
 3. **Deviation.** A wrong object, a wrong orientation, or a skipped step, flagged while the step can still be undone.
 
-It refuses four things: reading prescription values off the card, judging optical quality, writing to the job record, and anything about the person's performance. The last one is a design choice, not a limitation. A station that scores its operator stops being used by the second shift.
+It refuses three things: judging optical quality, writing to the job record, and anything about the person's performance. The last one is a design choice, not a limitation. A station that scores its operator stops being used by the second shift.
+
+It does read a prescription slip on the store face, because a slip is printed text rather than an assembly state, and those are different problems with different failure modes. What it will not do is turn a scan into a decision. Every field comes back with its own confidence, anything under 0.6 or not visible comes back empty and named, and no scanned value reaches the rules engine until the operator confirms it.
+
+The measured refusals, on the deployed app: on a slip with two cells painted over, exactly those two fields came back empty and named while the other four read correctly; on a heavily blurred slip, readable came back false and all six fields unreadable with nothing filled; on a real bench frame from Lenskart's ceiling camera, readable came back false and all six unreadable. A clean slip reads all six fields at 0.99 in 2.1 seconds for $0.0008, and a mildly blurred one also claimed 0.99 and was right, so the confidence is not a blur meter. What it reliably does is refuse when the digits are not there, and the operator's confirmation is the safeguard that catches the rest.
 
 ## Evidence
 

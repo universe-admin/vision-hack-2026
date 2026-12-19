@@ -18,7 +18,8 @@ One tick is one analysis of the current frame plus the last three seconds of con
 
 ### 1. What the model sees
 
-- **The job record.** Structured, not an image: job ID, right and left prescription, lens type, index, coating, frame model and size, and the step graph for that combination. The model reads the job record as text. It never reads the prescription off the printed card, because a misread number would be a silent, expensive error.
+- **The job record.** Structured, not an image: job ID, right and left prescription, lens type, index, coating, frame model and size, and the step graph for that combination. The model reads the job record as text. At the station it never reads the prescription off the printed card, because a misread number would be a silent, expensive error.
+- **On the store face, a typed prescription or a scanned slip.** A photo of a slip returns strict JSON, sph, cyl and axis per eye, each field with its own confidence. The scan is a proposal, not an input: anything under 0.6 confidence or not visible comes back empty and named, nothing is guessed, and no scanned value reaches the rules engine until the operator confirms it.
 - **The current frame**, downscaled to a working resolution, plus the previous frame when motion is detected. Two frames are enough to tell "reaching for the tray" from "holding the lens".
 - **A camera at bench distance, looking down at the work.** This is a design input, not an implementation detail: on Lenskart's own ceiling CCTV clips the same engine scored M1 0.083, because the hands are a few dozen pixels wide and the step boundary is not in the image (`03-evals.md`). A ceiling overview is not the input this spec assumes.
 - **Bench context.** Which tray is where for this job, captured once when the job card is scanned. This is the map that lets the model say "that is the left lens, not the right".

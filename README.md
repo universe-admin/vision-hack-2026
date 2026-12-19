@@ -10,7 +10,7 @@ Track 07, Staff Assistance (Factory + Store) · Vision Hack, 19 December 2026 ·
 
 | | |
 | --- | --- |
-| Live build | https://52.206.87.147.sslip.io · running in a Lenskart AWS account, us-east-1, behind a real certificate, on a box that comes back by itself after a reboot; this line is the only place the URL lives |
+| Live build | https://giants-volunteers-benjamin-cams.trycloudflare.com · demo link on a temporary tunnel while the durable host is provisioned; this line is the only place the URL lives, so it swaps in one edit |
 | GitLab repo | `[BUILD: repo URL]` |
 | Loom walkthrough | `[BUILD: Loom URL]` |
 
@@ -26,7 +26,7 @@ The two numbers it is built to move, in Lenskart's own words: **assembly errors 
 
 ## What this proves, in three sentences
 
-It watches a glazing station, says the next step in under two seconds, and flags a wrong step while it can still be undone. On our own synthetic sets it caught every labelled wrong step, M2 1.0, where the checklist baseline catches none, 0.0, while tying the baseline at 0.958 on saying the next step; on six of Lenskart's real ceiling CCTV clips the same engine scores 0.083, because a camera two metres up sees a technician's hands a few dozen pixels wide and the step boundary is not in the image. It deliberately refuses to measure optical quality or read a prescription off the card, because a phone camera cannot do either honestly, and store mode keeps the advisor saying the sentence because every moment it has been tested on is one we wrote.
+It watches a glazing station, says the next step in under two seconds, and flags a wrong step while it can still be undone. On our own synthetic sets it caught every labelled wrong step, M2 1.0, where the checklist baseline catches none, 0.0, while tying the baseline at 0.958 on saying the next step; on six of Lenskart's real ceiling CCTV clips the same engine scores 0.083, because a camera two metres up sees a technician's hands a few dozen pixels wide and the step boundary is not in the image. It deliberately refuses to measure optical quality, and a scanned prescription cannot reach the rules engine until the operator confirms it, because a wrong value is a silent and expensive error; store mode also keeps the advisor saying the sentence because every moment it has been tested on is one we wrote.
 
 ## The documents
 
@@ -88,7 +88,7 @@ The headline a judge should take: on the hidden set the system **ties the checkl
 
 | Decision | Why |
 | --- | --- |
-| No optical measurement, no prescription reading from the card | a phone camera cannot read axis to a tenth of a degree, and a misread prescription is a silent, expensive error |
+| Read the slip, but never let a scan decide | a prescription slip is printed text, not an assembly state, so it is readable; but no scanned value reaches the rules engine until the operator confirms it, fields under 0.6 confidence or not visible come back empty and named, and an unreadable slip is asked for rather than filled |
 | The guard is a deterministic step graph, not a prompt | a do-not line in a prompt is not a guard; the sequence must not be the model's to decide |
 | Silence is the default | the brief scores false alarms, and an operator mutes a nagging tool within one shift |
 | Autonomy stops at L2 in the prototype | L3 changes who is accountable for a pair leaving the line, which is Lenskart's call, not ours |
