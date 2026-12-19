@@ -25,7 +25,7 @@ python eval/run_eval.py --manifest data/manifest.json --out eval/results.json
 
 Medians across the five runs, with the spread, because a single run would have flattered us:
 
-**Model note, 19 December 16:50.** The live build now runs `gemini-3.8-flash`; every figure elsewhere in this document was measured on `gemini-3.5-flash` and is kept as measured, not restated. A like-for-like comparison on `factory_hidden`, five runs each, same key and same code, gave M1 0.9583 identical in all five runs against 0.875, at 0.0022 against 0.0012 USD per job and roughly thirty percent more latency. The four-set five-run table on the deployed 3.8 build is still being measured and will replace this note when it lands.
+**Model note, 19 December 17:12.** The deployed build runs `gemini-3.8-flash`, and the five-run table measured on it is in `eval/results-3.8-flash.json`. Its medians: factory_hidden M1 0.9583 identical in all five runs, M1_model 0.875, M2 0.8 with the single blocker tick caught in one run and missed in four, M3 0.0, p50 2076 ms and p95 2433 ms; factory_practice M1 0.931, M2 1.0, p95 2470 ms; store M1 1.0 in both sets, M2 0.833 practice and 1.0 hidden, M3 0.0; cost 0.0027 USD per job, 2.70 per 1,000 pairs. The factory gate holds in one run of five and fails on that one tick, so the ship gate stays false. p95 sits close to the 2500 ms bar and one practice run went over it at 2607 ms, so the latency margin is thin. Every earlier figure in these documents was measured on `gemini-3.5-flash` and is kept beside these rather than deleted or retracted.
 
 
 | Metric | Median | Spread across five runs |

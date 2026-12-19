@@ -1,0 +1,343 @@
+{
+ "model": "gemini-3.8-flash",
+ "runs": 5,
+ "note": "median of five sequential runs against the deployed build (commit 56bbf72), one call in flight; per-run files in runs/",
+ "sets": {
+  "factory_practice": {
+   "M1": 0.931,
+   "M1_model": 0.8276,
+   "M2": 1.0,
+   "M3": 0.0476,
+   "M3_per_job": 0.0833,
+   "M4_p50": 2092,
+   "M4_p95": 2470,
+   "blocker_misses": 0,
+   "guard_corrections": 7,
+   "clean_frame_count": 21,
+   "wrong_frame_count": 8,
+   "clips": 12,
+   "ticks": 29,
+   "utterances_per_job": 2.42,
+   "usd_per_tick": 0.0011
+  },
+  "factory_hidden": {
+   "M1": 0.9583,
+   "M1_model": 0.875,
+   "M2": 0.8,
+   "M3": 0.0,
+   "M3_per_job": 0.0,
+   "M4_p50": 2076.0,
+   "M4_p95": 2433,
+   "blocker_misses": 1,
+   "guard_corrections": 5,
+   "clean_frame_count": 19,
+   "wrong_frame_count": 5,
+   "clips": 12,
+   "ticks": 24,
+   "utterances_per_job": 2.0,
+   "usd_per_tick": 0.0011
+  },
+  "store_practice": {
+   "M1": 1.0,
+   "M1_model": 0.9167,
+   "M2": 0.8333,
+   "M3": 0.0,
+   "M3_per_job": 0.0,
+   "M4_p50": 2060.5,
+   "guard_corrections": 1,
+   "clean_moment_count": 6,
+   "wrong_moment_count": 6,
+   "moments": 12,
+   "usd_per_moment": 0.0011
+  },
+  "store_hidden": {
+   "M1": 1.0,
+   "M1_model": 0.8333,
+   "M2": 1.0,
+   "M3": 0.0,
+   "M3_per_job": 0.0,
+   "M4_p50": 2087.5,
+   "guard_corrections": 2,
+   "clean_moment_count": 7,
+   "wrong_moment_count": 5,
+   "moments": 12,
+   "usd_per_moment": 0.0011
+  }
+ },
+ "spread": {
+  "factory_practice": {
+   "M1": {
+    "min": 0.931,
+    "max": 0.931
+   },
+   "M1_model": {
+    "min": 0.7931,
+    "max": 0.8621
+   },
+   "M2": {
+    "min": 1.0,
+    "max": 1.0
+   },
+   "M3": {
+    "min": 0.0476,
+    "max": 0.0476
+   },
+   "M3_per_job": {
+    "min": 0.0833,
+    "max": 0.0833
+   },
+   "M4_p50": {
+    "min": 2045,
+    "max": 2162
+   },
+   "M4_p95": {
+    "min": 2379,
+    "max": 2607
+   },
+   "blocker_misses": {
+    "min": 0,
+    "max": 0
+   },
+   "guard_corrections": {
+    "min": 6,
+    "max": 9
+   },
+   "clean_frame_count": {
+    "min": 21,
+    "max": 21
+   },
+   "wrong_frame_count": {
+    "min": 8,
+    "max": 8
+   },
+   "clips": {
+    "min": 12,
+    "max": 12
+   },
+   "ticks": {
+    "min": 29,
+    "max": 29
+   },
+   "utterances_per_job": {
+    "min": 2.42,
+    "max": 2.42
+   },
+   "usd_per_tick": {
+    "min": 0.00110974,
+    "max": 0.00111789
+   }
+  },
+  "factory_hidden": {
+   "M1": {
+    "min": 0.9583,
+    "max": 0.9583
+   },
+   "M1_model": {
+    "min": 0.8333,
+    "max": 0.9167
+   },
+   "M2": {
+    "min": 0.8,
+    "max": 1.0
+   },
+   "M3": {
+    "min": 0.0,
+    "max": 0.0
+   },
+   "M3_per_job": {
+    "min": 0.0,
+    "max": 0.0
+   },
+   "M4_p50": {
+    "min": 1919.5,
+    "max": 2201.5
+   },
+   "M4_p95": {
+    "min": 2282,
+    "max": 2644
+   },
+   "blocker_misses": {
+    "min": 0,
+    "max": 1
+   },
+   "guard_corrections": {
+    "min": 5,
+    "max": 7
+   },
+   "clean_frame_count": {
+    "min": 19,
+    "max": 19
+   },
+   "wrong_frame_count": {
+    "min": 5,
+    "max": 5
+   },
+   "clips": {
+    "min": 12,
+    "max": 12
+   },
+   "ticks": {
+    "min": 24,
+    "max": 24
+   },
+   "utterances_per_job": {
+    "min": 2.0,
+    "max": 2.0
+   },
+   "usd_per_tick": {
+    "min": 0.00109769,
+    "max": 0.00111425
+   }
+  },
+  "store_practice": {
+   "M1": {
+    "min": 1.0,
+    "max": 1.0
+   },
+   "M1_model": {
+    "min": 0.9167,
+    "max": 0.9167
+   },
+   "M2": {
+    "min": 0.8333,
+    "max": 0.8333
+   },
+   "M3": {
+    "min": 0.0,
+    "max": 0.0
+   },
+   "M3_per_job": {
+    "min": 0.0,
+    "max": 0.0
+   },
+   "M4_p50": {
+    "min": 1949.0,
+    "max": 2103.0
+   },
+   "guard_corrections": {
+    "min": 1,
+    "max": 1
+   },
+   "clean_moment_count": {
+    "min": 6,
+    "max": 6
+   },
+   "wrong_moment_count": {
+    "min": 6,
+    "max": 6
+   },
+   "moments": {
+    "min": 12,
+    "max": 12
+   },
+   "usd_per_moment": {
+    "min": 0.00108444,
+    "max": 0.00110131
+   }
+  },
+  "store_hidden": {
+   "M1": {
+    "min": 1.0,
+    "max": 1.0
+   },
+   "M1_model": {
+    "min": 0.8333,
+    "max": 0.8333
+   },
+   "M2": {
+    "min": 1.0,
+    "max": 1.0
+   },
+   "M3": {
+    "min": 0.0,
+    "max": 0.0
+   },
+   "M3_per_job": {
+    "min": 0.0,
+    "max": 0.0
+   },
+   "M4_p50": {
+    "min": 1844.5,
+    "max": 2126.5
+   },
+   "guard_corrections": {
+    "min": 2,
+    "max": 2
+   },
+   "clean_moment_count": {
+    "min": 7,
+    "max": 7
+   },
+   "wrong_moment_count": {
+    "min": 5,
+    "max": 5
+   },
+   "moments": {
+    "min": 12,
+    "max": 12
+   },
+   "usd_per_moment": {
+    "min": 0.00108756,
+    "max": 0.00109412
+   }
+  }
+ },
+ "cost": {
+  "usd_per_job": 0.0027,
+  "usd_per_1000_pairs": 2.7,
+  "wall_clock_s": 176.0,
+  "note": "median of five runs, one call in flight"
+ },
+ "gate": {
+  "M1_factory_hidden": true,
+  "M2_factory_hidden": true,
+  "M3_factory_hidden": true,
+  "M4_p95_factory_hidden": true,
+  "M1_store_hidden": true,
+  "blocker_misses_zero": false,
+  "factory": false,
+  "M3_store_hidden": true,
+  "store": true,
+  "ship": false,
+  "runs": 5,
+  "runs_shipped": 1,
+  "runs_with_a_blocker_miss": 4
+ },
+ "per_run": {
+  "factory_hidden_M1": [
+   0.9583,
+   0.9583,
+   0.9583,
+   0.9583,
+   0.9583
+  ],
+  "factory_hidden_M2": [
+   1.0,
+   0.8,
+   0.8,
+   0.8,
+   0.8
+  ],
+  "blocker_misses": [
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "factory_gate": [
+   true,
+   false,
+   false,
+   false,
+   false
+  ],
+  "store_gate": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ }
+}

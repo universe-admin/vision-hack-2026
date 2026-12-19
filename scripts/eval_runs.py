@@ -63,9 +63,20 @@ def main():
     started = time.time()
     runs = []
     tmpdir = tempfile.mkdtemp(prefix="nextstep-eval-")
+    # keep every finished run on disk beside the output, so a sandbox restart or a crash
+    # can never take a completed measurement with it
+    keep = os.path.join(os.path.dirname(os.path.abspath(args.out)), "runs")
+    os.makedirs(keep, exist_ok=True)
     for i in range(args.runs):
         path = os.path.join(tmpdir, "run-%d.json" % (i + 1))
         runs.append(one_run(args.manifest, path))
+        try:
+            with open(path) as f:
+                data = f.read()
+            with open(os.path.join(keep, os.path.basename(args.out).replace(".json", "") + "-run-%d.json" % (i + 1)), "w") as f:
+                f.write(data)
+        except Exception as e:
+            print("could not persist run %d: %s" % (i + 1, e), flush=True)
         print("run %d/%d done" % (i + 1, args.runs), flush=True)
     wall = round(time.time() - started, 1)
 
