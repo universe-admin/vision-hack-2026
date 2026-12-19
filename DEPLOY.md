@@ -6,6 +6,7 @@
 - `netlify/functions/step.js` + `netlify.toml` — Netlify handler (same engine).
 - `lib/engine.js` — Gemini call, prompts, guard. Model: gemini-3.5-flash (gemini-2.5-flash is retired for this key).
 - `lib/taxonomy.js` — factory step graph, store steps, store rules.
+- `lib/scan.js` + POST `/api/scan-rx` — reads a prescription slip from a photo into per-field values with a confidence each; a field under 0.6 confidence or not visible comes back empty and named, never guessed. The store form marks scanned values and will not call the engine until the operator taps Confirm prescription.
 - `eval/run_eval.py` — `python eval/run_eval.py --manifest data/manifest.json --out eval/results.json`.
 - `eval/gen_data.py` — regenerates the scenario sets.
 

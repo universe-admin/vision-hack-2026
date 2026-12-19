@@ -166,7 +166,9 @@ STORE_MOMENTS.forEach((m, i) => { const o = document.createElement('option'); o.
 momentSel.onchange = () => {
   const m = STORE_MOMENTS[Number(momentSel.value)]; if (!m) return;
   $('sph').value = m.sph; $('cyl').value = m.cyl; $('axis').value = m.axis;
+  $('sphL').value = m.sph; $('cylL').value = m.cyl; $('axisL').value = m.axis;
   $('frame').value = m.frame; $('stock').value = m.stock; $('price').value = m.price; $('notes').value = m.notes;
+  clearScan(true);
 };
 
 function buildCase() {
@@ -181,8 +183,10 @@ function buildCase() {
   const c = {
     rx: {
       sph_right: sph, cyl_right: cyl, axis_right: parseFloat($('axis').value || '0'),
+      sph_left: parseFloat($('sphL').value || '0'), cyl_left: parseFloat($('cylL').value || '0'), axis_left: parseFloat($('axisL').value || '0'),
       valid: !/expired|no doctor|not signed|unsigned|2023|2022|2021/.test(notes),
-      requires_lab: sph <= -8 || cyl <= -2.5 || sph >= 6,
+      requires_lab: [sph, cyl, parseFloat($('sphL').value || '0'), parseFloat($('cylL').value || '0')]
+        .some((v, i) => (i % 2 === 0 ? (v <= -8 || v >= 6) : v <= -2.5)),
     },
     frame: { name: $('frame').value || 'unspecified frame', stock, price },
     customer: { budget_max: budget, age: ageMatch ? parseInt(ageMatch[1], 10) : null, minor: ageMatch ? parseInt(ageMatch[1], 10) < 18 : /minor|child|kid/.test(notes) },
@@ -200,7 +204,102 @@ function buildCase() {
   return c;
 }
 
+// ---------- prescription scan ----------
+// Photo in, values out, every value checked by the operator before the rules engine may use it.
+const RX_FIELDS = [
+  { key: 'sph_od', id: 'sph', label: 'SPH right (OD)' }, { key: 'cyl_od', id: 'cyl', label: 'CYL right (OD)' },
+  { key: 'axis_od', id: 'axis', label: 'AXIS right (OD)' }, { key: 'sph_os', id: 'sphL', label: 'SPH left (OS)' },
+  { key: 'cyl_os', id: 'cylL', label: 'CYL left (OS)' }, { key: 'axis_os', id: 'axisL', label: 'AXIS left (OS)' },
+];
+const rx = { scanned: false, confirmed: false };
+
+function scanMsg(html) {
+  const el = $('scanMsg');
+  if (!html) { el.classList.remove('on'); el.innerHTML = ''; return; }
+  el.classList.add('on'); el.innerHTML = html;
+}
+function paint(el, cls) { el.classList.remove('scanned', 'missing', 'confirmed'); if (cls) el.classList.add(cls); }
+function rxGate() {
+  const open = rx.scanned && !rx.confirmed;
+  $('btnStore').disabled = open;
+  $('confirmRow').style.display = open ? 'flex' : 'none';
+}
+function clearScan(quiet) {
+  rx.scanned = false; rx.confirmed = false;
+  RX_FIELDS.forEach((f) => paint($(f.id), null));
+  $('scanThumb').hidden = true; $('scanThumb').removeAttribute('src');
+  $('confirmRow').style.display = 'none';
+  $('btnStore').disabled = false;
+  if (quiet) scanMsg('');
+}
+
+async function shrink(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
+    const max = 1400;
+    const scale = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.85);
+  } finally { URL.revokeObjectURL(url); }
+}
+
+function applyScan(out) {
+  const missing = [];
+  RX_FIELDS.forEach((f) => {
+    const el = $(f.id);
+    const v = out.fields && out.fields[f.key];
+    if (v && v.status === 'read') { el.value = String(v.value); paint(el, 'scanned'); }
+    else { el.value = ''; paint(el, 'missing'); missing.push(f.label); }
+  });
+  rx.scanned = true; rx.confirmed = false; rxGate();
+  const bits = [];
+  if (!out.readable) bits.push('<b>This does not look like a prescription slip.</b> Type the values in.');
+  bits.push('Read from the photo, <b>not confirmed</b>. Check every number against the slip, then tap Confirm prescription.');
+  if (missing.length) bits.push('<b>Could not read: ' + missing.join(', ') + '.</b> Type ' + (missing.length > 1 ? 'those fields' : 'that field') + ' in. Nothing was guessed.');
+  scanMsg(bits.join(' '));
+}
+
+$('btnScan').onclick = () => $('scanFile').click();
+$('scanFile').onchange = async () => {
+  const file = $('scanFile').files && $('scanFile').files[0];
+  if (!file) return;
+  scanMsg('Reading the slip…');
+  $('btnScan').disabled = true;
+  try {
+    const dataUrl = await shrink(file);
+    $('scanThumb').src = dataUrl; $('scanThumb').hidden = false;
+    const res = await fetch('/api/scan-rx', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ image: { data: dataUrl.split(',')[1], mime: 'image/jpeg' } }) });
+    const out = await res.json().catch(() => null);
+    if (!res.ok || !out || !out.ok) throw new Error((out && out.error) || 'scan_failed');
+    applyScan(out);
+  } catch (e) {
+    clearScan(false);
+    scanMsg('<b>The scan did not go through.</b> Type the values in the form instead. Nothing was filled.');
+    console.warn('nextstep scan', e && e.message);
+  } finally { $('btnScan').disabled = false; $('scanFile').value = ''; }
+};
+
+$('btnConfirmRx').onclick = () => {
+  const empty = RX_FIELDS.filter((f) => !String($(f.id).value).trim());
+  if (empty.length) { scanMsg('<b>Still empty: ' + empty.map((f) => f.label).join(', ') + '.</b> Type ' + (empty.length > 1 ? 'them' : 'it') + ' before confirming.'); return; }
+  rx.confirmed = true;
+  RX_FIELDS.forEach((f) => { const el = $(f.id); if (el.classList.contains('scanned') || el.classList.contains('missing')) paint(el, 'confirmed'); });
+  rxGate();
+  scanMsg('Prescription <b>confirmed</b> by the operator. The rules engine can use these values now.');
+};
+
+RX_FIELDS.forEach((f) => {
+  $(f.id).addEventListener('input', () => {
+    if (!rx.scanned || rx.confirmed) { if (rx.scanned) { rx.confirmed = false; paint($(f.id), 'scanned'); rxGate(); scanMsg('Values changed — <b>confirm the prescription again</b> before asking for a step.'); } }
+  });
+});
+
 async function runStore() {
+  if (rx.scanned && !rx.confirmed) { scanMsg('<b>Confirm the prescription first.</b> The scanned values are not confirmed yet.'); return; }
   const t0 = performance.now();
   $('sLabel').textContent = 'Reading the case';
   try {
@@ -233,4 +332,4 @@ $('btnStoreDone').onclick = () => {
     state.store.lastNext = null; $('btnStoreDone').disabled = true;
   }
 };
-$('btnStoreReset').onclick = () => { state.store.history = []; chips($('sHist'), []); $('btnStoreDone').disabled = true; };
+$('btnStoreReset').onclick = () => { state.store.history = []; chips($('sHist'), []); $('btnStoreDone').disabled = true; clearScan(true); };

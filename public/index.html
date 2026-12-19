@@ -58,6 +58,16 @@ textarea{min-height:56px;resize:vertical}
 .hist span{font-size:11px;background:#0e1420;border:1px solid var(--line);padding:4px 8px;border-radius:20px;color:var(--dim)}
 footer{color:var(--dim);font-size:11px;text-align:center;padding:18px}
 .err{color:#ffb8c0;font-size:12px;margin-top:8px}
+.eyerow{display:grid;grid-template-columns:26px 1fr 1fr 1fr;gap:6px;align-items:center;margin-top:6px}
+.eyetag{font-size:11px;color:var(--dim);letter-spacing:.5px}
+.scanrow{align-items:center;margin-top:8px}
+.thumb{width:40px;height:40px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.scanmsg{font-size:12px;color:var(--dim);margin-top:8px;line-height:1.4;display:none}
+.scanmsg.on{display:block}
+.scanmsg b{color:#ffd9a8}
+input.scanned{border-color:#c98a2a;background:#241a0d}
+input.missing{border-color:var(--bad);background:#2a1216}
+input.confirmed{border-color:var(--ok);background:#0f2018}
 </style>
 </head>
 <body>
@@ -124,11 +134,19 @@ footer{color:var(--dim);font-size:11px;text-align:center;padding:18px}
         <label>Load a sample moment</label>
         <select id="moment"><option value="">— pick a case —</option></select>
         <label>Prescription</label>
-        <div class="three">
-          <input id="sph" placeholder="SPH e.g. -3.25">
-          <input id="cyl" placeholder="CYL e.g. -0.75">
-          <input id="axis" placeholder="AXIS e.g. 90">
+        <div class="eyerow"><span class="eyetag">OD</span>
+          <input id="sph" placeholder="SPH -3.25"><input id="cyl" placeholder="CYL -0.75"><input id="axis" placeholder="AXIS 90">
         </div>
+        <div class="eyerow"><span class="eyetag">OS</span>
+          <input id="sphL" placeholder="SPH -3.25"><input id="cylL" placeholder="CYL -0.75"><input id="axisL" placeholder="AXIS 90">
+        </div>
+        <div class="row scanrow">
+          <button class="act ghost" id="btnScan">Scan prescription</button>
+          <img id="scanThumb" class="thumb" alt="scanned prescription slip" hidden>
+          <input type="file" id="scanFile" accept="image/*" capture="environment" hidden>
+        </div>
+        <div class="scanmsg" id="scanMsg"></div>
+        <div class="row" id="confirmRow" style="display:none"><button class="act warn" id="btnConfirmRx">Confirm prescription</button></div>
         <label>Frame chosen by the shopper</label>
         <div class="three">
           <input id="frame" placeholder="Frame name">
