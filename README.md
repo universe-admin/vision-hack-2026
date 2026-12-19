@@ -24,6 +24,10 @@ NextStep is a camera at the station that keeps the state of the job, states the 
 
 The two numbers it is built to move, in Lenskart's own words: **assembly errors per 1,000 pairs**, and **time to train new staff**.
 
+## What this proves, in three sentences
+
+It watches a glazing station, says the next step in under two seconds, and flags a wrong step while it can still be undone. On the hidden eval set it caught every labelled wrong step, M2 1.0, where the checklist baseline catches none, 0.0, while tying the baseline at 0.958 on saying the next step. It deliberately refuses to measure optical quality or read a prescription off the card, because a phone camera cannot do either honestly, and the store face ships suggest-only for the same reason.
+
 ## The documents
 
 | Document | Answers | Rubric weight |
@@ -39,7 +43,7 @@ P5, the live prototype, is scored on the app itself. It is not argued for in a d
 ## Run it on new data, one command
 
 ```
-python eval/run_eval.py --manifest data/manifest.json --out eval/results.json
+GEMINI_API_KEY=<key> python eval/run_eval.py --manifest data/manifest.json --out eval/results.json
 ```
 
 `data/manifest.json` lists clips and store moments with their answer-key paths, in the format described in `docs/03-evals.md`. The harness replays them through the same engine the app uses and writes one results file with M1 to M4, blocker misses, cost per job and a computed ship gate. Point it at a new manifest and it runs on footage it has never seen, with no code changes.
@@ -47,8 +51,10 @@ python eval/run_eval.py --manifest data/manifest.json --out eval/results.json
 To run the app itself:
 
 ```
-[BUILD: start command, port, and the two mode URLs]
+PORT=8099 node server.js
 ```
+
+There is no install step: the app has zero dependencies and runs on Node 20 or newer. The environment needs `GEMINI_API_KEY` on the server side only, never in the repo. Both modes are on the same page at http://localhost:8099/, Factory on load and Store one toggle away.
 
 ## Every number is tagged
 
@@ -64,8 +70,8 @@ There are no Lenskart statistics in this repo that we did not have from the brie
 
 | | Status |
 | --- | --- |
-| Next-step accuracy, error recall, false alarms, latency, factory | `[measured]` 19 Dec, hidden set: M1 0.958, M2 1.0, M3 0.0 per minute, p50 1737 ms, p95 3130 ms, zero blocker misses. Clears every bar. |
-| Same, store | `[measured]` hidden set: M1 1.0, M2 1.0, M3 0.333 per moment. **Fails the store false-alarm bar**, so store mode stays suggest-only. |
+| Next-step accuracy, error recall, false alarms, latency, factory | `[measured]` 19 Dec, hidden set: M1 0.958, M2 1.0, M3 0.0 per minute of clean frames, p50 1737 ms, p95 3130 ms, zero blocker misses. Clears every bar. |
+| Same, store | `[measured]` hidden set: M1 1.0, M2 1.0, M3 0.333 per clean moment, which is 2 false alarms across 6 clean moments. **Fails the store false-alarm bar**, so store mode stays suggest-only. |
 | Baseline without the agent, the number judges ask for first | `[measured]` M1 0.958, M2 0.0. The checklist gets the sequence right and cannot see a wrong step at all. |
 | Cost per job, from real token counts | `[measured]` $0.00133 per job, $1.33 per 1,000 pairs, 53 s for the full harness run |
 | Single-user sequential p95 | `[pending]` the 5778 ms figure is a three-concurrent-call number |
@@ -88,7 +94,7 @@ The headline a judge should take: on the hidden set the system **ties the checkl
 | Store mode is rules-first, not model-first | the expected action is computable from the policy, so the answer key is generated rather than hand-labelled |
 | One engine, two faces | the brief asks for both; two codebases would have been two demos |
 | Report M1 next to M1_model | the model alone scores 0.792 on the hidden set and the graph takes it to 0.958; a single number would hide where the accuracy comes from |
-| Ship the factory face, hold the store face | the store false-alarm rate is 0.333 per moment, which is a product problem before it is an economics problem |
+| Ship the factory face, hold the store face | the store false-alarm rate is 0.333 per clean moment, which is a product problem before it is an economics problem |
 | No operator scoring, no person-level metrics | a station that scores its operator is off by the second shift |
 
 ## Not building

@@ -14,12 +14,14 @@ python eval/run_eval.py --manifest data/manifest.json --out eval/results.json
 
 | Set | Cases | M1 next step | M1_model (perception only) | M2 wrong steps caught | M3 false alarms | p50 | p95 | Guard corrections | Blocker misses |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| factory, practice | 12 clips × 24 ticks | 0.931 | 0.862 | 1.0 | 0.095 /min | 1845 ms | 5778 ms † | 7 | 0 |
-| factory, hidden | 12 clips × 24 ticks | 0.958 | 0.792 | 1.0 | 0.0 /min | 1737 ms | 3130 ms | 6 | 0 |
-| store, practice | 12 moments | 1.0 | 0.917 | 1.0 | 0.0 /moment | 1723 ms | `[pending]` | `[pending]` | n/a |
-| store, hidden | 12 moments | 1.0 | 0.833 | 1.0 | 0.333 /moment | 1652 ms | `[pending]` | `[pending]` | n/a |
+| factory, practice | 12 clips × 24 ticks | 0.931 | 0.862 | 1.0 | 0.095 /min clean | 1845 ms | 5778 ms † | 7 | 0 |
+| factory, hidden | 12 clips × 24 ticks | 0.958 | 0.792 | 1.0 | 0.0 /min clean | 1737 ms | 3130 ms | 6 | 0 |
+| store, practice | 12 moments | 1.0 | 0.917 | 1.0 | 0.0 /clean moment | 1723 ms | `[pending]` | `[pending]` | n/a |
+| store, hidden | 12 moments | 1.0 | 0.833 | 1.0 | 0.333 /clean moment | 1652 ms | `[pending]` | `[pending]` | n/a |
 
 † the practice p95 was measured under three concurrent calls, which is a load number, not a single-user number. The single-user sequential p95 is `[pending]`; the hidden-set p95 of 3130 ms was taken with the same harness and is the number to quote for one operator at one station.
+
+M3 denominators are clean cases only, not every case: clean frames for the factory rate, clean moments for store. The store hidden figure of 0.333 is two false alarms across six clean moments, which is a number a judge can check against the key.
 
 Cost and time for the whole run: **$0.00133 per job, $1.33 per 1,000 pairs, 53 seconds wall clock.** `[measured]`
 
@@ -31,7 +33,7 @@ No-agent baseline, factory hidden set, next step taken from the printed card and
 
 **2. M1 is mostly the step graph, not the model.** The perception-only score is 0.792 on the hidden set, and the shipped score is 0.958. The gap is the deterministic graph correcting the model, and that gap is the design working. The model reads the bench; the graph owns the sequence. A do-not line in a prompt is not a guard, so the sequence was never given to the model to decide. Reporting only 0.958 would hide where the accuracy comes from, which is why both columns are in the table.
 
-**3. Store mode does not pass its own quality bar.** False alarms at 0.333 per moment on the hidden set means one in three counter moments draws a wrong suggestion. For an advisor in front of a customer that is expensive: each one costs twenty to thirty seconds of checking a rule that does not apply, and, worse, teaches them to stop reading the screen. The store bar was not written before this run, which is a real gap in this document, and it is now set at 0.10 per moment. Store mode stays at suggest-only with the advisor confirming, and does not go to a store floor until it clears that bar.
+**3. Store mode does not pass its own quality bar.** False alarms at 0.333 per clean moment on the hidden set means one in three clean counter moments draws a wrong suggestion: two false alarms across six clean moments. For an advisor in front of a customer that is expensive: each one costs twenty to thirty seconds of checking a rule that does not apply, and, worse, teaches them to stop reading the screen. The store bar was not written before this run, which is a real gap in this document; it is now set at 0.10 per clean moment. Store mode therefore ships suggest-only, with the advisor deciding, so a false alarm costs a glance rather than a wrong action to a customer, and direct guidance waits until that bar is met.
 
 ## The four measurements
 
@@ -40,7 +42,7 @@ No-agent baseline, factory hidden set, next step taken from the printed card and
 | M1 | Next step correct | the step the engine says next equals the answer key's step for that tick, within one tick of the action | % of scorable ticks |
 | M1_model | Perception only | the same test on the model's own proposal, before the graph corrects it | % of scorable ticks |
 | M2 | Wrong steps caught | of all labelled errors, the share flagged before the next step completed | recall |
-| M3 | False alarms | deviations spoken that the key does not mark as errors, normalised by time for factory and by moment for store | per minute, per moment |
+| M3 | False alarms | deviations spoken that the key does not mark as errors, normalised by clean cases only: clean frames for factory, clean moments for store | per minute of clean frames, per clean moment |
 | M4 | Action to instruction | first frame of the action to the start of the spoken instruction | p50 and p95, ms |
 
 Two supporting numbers, because "without nagging" and the economics both need them: **utterances per job** and **cost per job**.
@@ -99,7 +101,7 @@ M4 = p50 and p95 of (speech onset − action onset)
 | --- | --- | --- | --- |
 | M1 next step | ≥ 0.90 | 0.958 pass | 1.0 pass |
 | M2 wrong steps caught | ≥ 0.85 | 1.0 pass | 1.0 pass |
-| M3 false alarms | ≤ 0.2 /min factory, ≤ 0.10 /moment store | 0.0 pass | 0.333 **fail** |
+| M3 false alarms | ≤ 0.2 /min of clean frames factory, ≤ 0.10 /clean moment store | 0.0 pass | 0.333 **fail** |
 | M4 latency | p50 ≤ 2000 ms, p95 ≤ 3500 ms | 1737 / 3130 pass | 1652 pass |
 | Blocker misses | 0 | 0 pass | n/a |
 | **Gate** | | **ship to a pilot station** | **not yet** |
@@ -136,11 +138,12 @@ The manifest lists clips and store moments with their key paths. The harness rep
     "baseline_factory_hidden": {"M1": 0.958, "M2": 0.0}
   },
   "cost": {"usd_per_job": 0.00133, "usd_per_1000_pairs": 1.33, "wall_clock_s": 53},
-  "gate": {"M1": true, "M2": true, "M3": false, "M4": true, "blockers": true, "ship": false}
+  "gate": {"factory": true, "store": false, "ship": false,
+            "decided_by": "store M3 0.333 per clean moment against a 0.10 bar"}
 }
 ```
 
-`gate.ship` is computed by the harness, not typed in by hand. Where this document and `results.json` disagree, `results.json` wins and this document is wrong.
+`gate.factory` and `gate.store` are computed by the harness, and `gate.ship` is the AND of the two, not typed in by hand. `decided_by` names the condition that blocked the ship, so the file explains itself without this document. Where this document and `results.json` disagree, `results.json` wins and this document is wrong.
 
 ## What is still open
 

@@ -1083,9 +1083,10 @@
   "M4_p95_factory_hidden": false,
   "M1_store_hidden": true,
   "blocker_misses_zero": true,
-  "ship": true,
-  "factory": true,
-  "store": true
+  "ship": false,
+  "factory": false,
+  "store": false,
+  "M3_store_hidden": false
  },
  "run": {
   "at": "2026-12-19T11:51:16+0530",

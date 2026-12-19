@@ -88,11 +88,11 @@ Cost per store per day: about **150 counter moments** `[assumption]` at the meas
 
 Value: out-of-stock moments. If a store hits six a day `[assumption]` and the next-best-action recovers one sale in seven, that is about 0.9 recovered pairs a day. At an average pair of ₹4,000 and a 60% gross margin `[assumption]`, that is roughly **₹2,100 of gross margin per store per day** against ₹17 of cost. The ratio is enormous, which is exactly why the number has to be measured in a pilot rather than believed from a spreadsheet. `[pending]`
 
-The conservative version, if recovery is one sale in twenty-one, is one recovered pair every three and a half days, about ₹690 of gross margin a day. The case survives a large error in the assumption. It does not survive the current false-alarm rate, which is a product problem before it is an economics problem: at 0.333 false alarms per moment, the advisor's cost in checking and in lost trust is the real expense, and it is why store mode is suggest-only today.
+The conservative version, if recovery is one sale in twenty-one, is one recovered pair every three and a half days, about ₹690 of gross margin a day. The case survives a large error in the assumption. It does not survive the current false-alarm rate, which is a product problem before it is an economics problem: at 0.333 false alarms per clean moment, the advisor's cost in checking and in lost trust is the real expense, and it is why store mode is suggest-only today.
 
 ## The cost of nagging
 
-False alarms are an economic line, not only a quality line. Factory M3 measured 0.0 per minute on the hidden set and 0.095 on the practice set, both under the 0.2 bar, so the interruption cost on the factory floor is under ten seconds a job. Store M3 measured 0.333 per moment on the hidden set, which is one wrong suggestion every third customer conversation. At twenty to thirty seconds of checking each, that is up to ten seconds of advisor time per customer, and a much larger cost in trust: an advisor who learns the screen is wrong a third of the time stops reading it, and then the tool costs money and returns nothing.
+False alarms are an economic line, not only a quality line. Factory M3 measured 0.0 per minute of clean frames on the hidden set and 0.095 on the practice set, both under the 0.2 bar, so the interruption cost on the factory floor is under ten seconds a job. Store M3 measured 0.333 per clean moment on the hidden set, two false alarms across six clean moments, which is one wrong suggestion every third clean customer conversation. At twenty to thirty seconds of checking each, that is up to ten seconds of advisor time per customer, and a much larger cost in trust: an advisor who learns the screen is wrong a third of the time stops reading it, and then the tool costs money and returns nothing.
 
 ## What would change the answer
 
@@ -102,7 +102,7 @@ False alarms are an economic line, not only a quality line. Factory M3 measured 
 | A reworked pair costs more than ₹900 | the case clears at any plausible baseline |
 | Only a quarter of errors are camera-visible | break-even rises to 3.8 per 1,000; still clears on any normal line |
 | Stations already have tablets | station cost drops to ₹22 a day, cost per 1,000 pairs to ₹143 |
-| Store false alarms stay above 0.10 per moment | the store face is not sellable regardless of its gross-margin arithmetic |
+| Store false alarms stay above 0.10 per clean moment | the store face is not sellable regardless of its gross-margin arithmetic |
 
 ## What we would do first, with Lenskart's data
 

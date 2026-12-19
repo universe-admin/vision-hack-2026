@@ -215,7 +215,8 @@ def main():
         "blocker_misses_zero": (fh.get("blocker_misses") or 0) == 0,
     }
     gate["factory"] = all(gate[k] for k in ("M1_factory_hidden", "M2_factory_hidden", "M3_factory_hidden", "M4_p95_factory_hidden", "blocker_misses_zero"))
-    gate["store"] = gate["M1_store_hidden"]
+    gate["M3_store_hidden"] = (sh.get("M3") if sh.get("M3") is not None else 1) <= 0.10
+    gate["store"] = bool(gate["M1_store_hidden"] and gate["M3_store_hidden"])
     gate["ship"] = gate["factory"] and gate["store"]
     res["gate"] = gate
     res["run"] = {"at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "endpoint": endpoint,
