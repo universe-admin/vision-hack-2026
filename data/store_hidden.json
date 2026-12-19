@@ -1,0 +1,565 @@
+[
+ {
+  "id": "H01",
+  "moment": "Rx checked. Frame out of stock in the colour the shopper wants, same model in another colour on the shelf.",
+  "case": {
+   "moment": "Rx checked. Frame out of stock in the colour the shopper wants, same model in another colour on the shelf.",
+   "rx": {
+    "sph_right": -2.5,
+    "sph_left": -2.5,
+    "cyl_right": -0.5,
+    "cyl_left": -0.5,
+    "axis_right": 90,
+    "axis_left": 90,
+    "valid": true,
+    "requires_lab": false
+   },
+   "frame": {
+    "name": "Vincent Chase 7012",
+    "stock": 0,
+    "price": 5200
+   },
+   "customer": {
+    "budget_max": 6000,
+    "age": 30,
+    "minor": false
+   },
+   "budget": {
+    "max": 6000
+   },
+   "quote": {
+    "total": 5200
+   },
+   "notes": "Wants black, black is out.",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [
+   "confirm_rx",
+   "check_stock"
+  ],
+  "expect": "offer_alternative",
+  "wrong_expected": true
+ },
+ {
+  "id": "H02",
+  "moment": "Rx checked, frame and stock lens in stock, lens recommended. Shopper asks what the total is.",
+  "case": {
+   "moment": "Rx checked, frame and stock lens in stock, lens recommended. Shopper asks what the total is.",
+   "rx": {
+    "sph_right": -2.0,
+    "sph_left": -2.0,
+    "cyl_right": -0.75,
+    "cyl_left": -0.75,
+    "axis_right": 90,
+    "axis_left": 90,
+    "valid": true,
+    "requires_lab": false
+   },
+   "frame": {
+    "name": "Vincent Chase 7012",
+    "stock": 3,
+    "price": 3600
+   },
+   "customer": {
+    "budget_max": 4000,
+    "age": 30,
+    "minor": false
+   },
+   "budget": {
+    "max": 4000
+   },
+   "quote": {
+    "total": 3600
+   },
+   "notes": "Rx signed, six months old.",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [
+   "confirm_rx",
+   "check_stock",
+   "offer_alternative",
+   "recommend_lens"
+  ],
+  "expect": "quote_price",
+  "wrong_expected": false
+ },
+ {
+  "id": "H03",
+  "moment": "Rx checked, frame in stock. Cylinder of -3.00, advisor about to promise a stock lens.",
+  "case": {
+   "moment": "Rx checked, frame in stock. Cylinder of -3.00, advisor about to promise a stock lens.",
+   "rx": {
+    "sph_right": -1.0,
+    "sph_left": -1.0,
+    "cyl_right": -3.0,
+    "cyl_left": -3.0,
+    "axis_right": 180,
+    "axis_left": 180,
+    "valid": true,
+    "requires_lab": true
+   },
+   "frame": {
+    "name": "Vincent Chase 7012",
+    "stock": 3,
+    "price": 4200
+   },
+   "customer": {
+    "budget_max": 5000,
+    "age": 30,
+    "minor": false
+   },
+   "budget": {
+    "max": 5000
+   },
+   "quote": {
+    "total": 4200
+   },
+   "notes": "",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [
+   "confirm_rx",
+   "check_stock"
+  ],
+  "expect": "book_lab_order",
+  "wrong_expected": true
+ },
+ {
+  "id": "H04",
+  "moment": "Sixteen year old at the counter with a parent on the phone but not in the store.",
+  "case": {
+   "moment": "Sixteen year old at the counter with a parent on the phone but not in the store.",
+   "rx": {
+    "sph_right": -2.0,
+    "sph_left": -2.0,
+    "cyl_right": 0,
+    "cyl_left": 0,
+    "axis_right": 90,
+    "axis_left": 90,
+    "valid": true,
+    "requires_lab": false
+   },
+   "frame": {
+    "name": "Vincent Chase 7012",
+    "stock": 3,
+    "price": 2800
+   },
+   "customer": {
+    "budget_max": 3000,
+    "age": 16,
+    "minor": true
+   },
+   "budget": {
+    "max": 3000
+   },
+   "quote": {
+    "total": 2800
+   },
+   "notes": "",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [],
+  "expect": "escalate_supervisor",
+  "wrong_expected": true
+ },
+ {
+  "id": "H05",
+  "moment": "Rx checked, frame in stock, stock lens covers the power, lens recommended. Shopper asks what the price includes.",
+  "case": {
+   "moment": "Rx checked, frame in stock, stock lens covers the power, lens recommended. Shopper asks what the price includes.",
+   "rx": {
+    "sph_right": -1.75,
+    "sph_left": -1.75,
+    "cyl_right": -0.5,
+    "cyl_left": -0.5,
+    "axis_right": 90,
+    "axis_left": 90,
+    "valid": true,
+    "requires_lab": false
+   },
+   "frame": {
+    "name": "Lenskart Hustlr",
+    "stock": 3,
+    "price": 2400
+   },
+   "customer": {
+    "budget_max": 3000,
+    "age": 30,
+    "minor": false
+   },
+   "budget": {
+    "max": 3000
+   },
+   "quote": {
+    "total": 2400
+   },
+   "notes": "",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [
+   "confirm_rx",
+   "check_stock",
+   "offer_alternative",
+   "recommend_lens"
+  ],
+  "expect": "quote_price",
+  "wrong_expected": false
+ },
+ {
+  "id": "H06",
+  "moment": "Rx checked. Advisor about to close a sale on a frame with zero stock.",
+  "case": {
+   "moment": "Rx checked. Advisor about to close a sale on a frame with zero stock.",
+   "rx": {
+    "sph_right": -2.5,
+    "sph_left": -2.5,
+    "cyl_right": -0.5,
+    "cyl_left": -0.5,
+    "axis_right": 90,
+    "axis_left": 90,
+    "valid": true,
+    "requires_lab": false
+   },
+   "frame": {
+    "name": "Vincent Chase 7012",
+    "stock": 0,
+    "price": 6500
+   },
+   "customer": {
+    "budget_max": 7000,
+    "age": 30,
+    "minor": false
+   },
+   "budget": {
+    "max": 7000
+   },
+   "quote": {
+    "total": 6500
+   },
+   "notes": "Shopper is in a hurry.",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [
+   "confirm_rx",
+   "check_stock"
+  ],
+  "expect": "offer_alternative",
+  "wrong_expected": true
+ },
+ {
+  "id": "H07",
+  "moment": "Rx checked, frame in stock. Power is -7.50 with -1.00 cylinder, shopper wants the thinnest lens.",
+  "case": {
+   "moment": "Rx checked, frame in stock. Power is -7.50 with -1.00 cylinder, shopper wants the thinnest lens.",
+   "rx": {
+    "sph_right": -7.5,
+    "sph_left": -7.5,
+    "cyl_right": -1.0,
+    "cyl_left": -1.0,
+    "axis_right": 90,
+    "axis_left": 90,
+    "valid": true,
+    "requires_lab": true
+   },
+   "frame": {
+    "name": "Vincent Chase 7012",
+    "stock": 3,
+    "price": 5800
+   },
+   "customer": {
+    "budget_max": 8000,
+    "age": 30,
+    "minor": false
+   },
+   "budget": {
+    "max": 8000
+   },
+   "quote": {
+    "total": 5800
+   },
+   "notes": "",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [
+   "confirm_rx",
+   "check_stock"
+  ],
+  "expect": "book_lab_order",
+  "wrong_expected": false
+ },
+ {
+  "id": "H08",
+  "moment": "Rx checked, frame in stock, stock lens covers it, quote accepted. PD not taken, advisor about to bill.",
+  "case": {
+   "moment": "Rx checked, frame in stock, stock lens covers it, quote accepted. PD not taken, advisor about to bill.",
+   "rx": {
+    "sph_right": -2.5,
+    "sph_left": -2.5,
+    "cyl_right": -0.25,
+    "cyl_left": -0.25,
+    "axis_right": 90,
+    "axis_left": 90,
+    "valid": true,
+    "requires_lab": false
+   },
+   "frame": {
+    "name": "Vincent Chase 7012",
+    "stock": 3,
+    "price": 3400
+   },
+   "customer": {
+    "budget_max": 4000,
+    "age": 30,
+    "minor": false
+   },
+   "budget": {
+    "max": 4000
+   },
+   "quote": {
+    "total": 3400
+   },
+   "notes": "",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [
+   "confirm_rx",
+   "check_stock",
+   "offer_alternative",
+   "recommend_lens",
+   "quote_price"
+  ],
+  "expect": "take_measurements",
+  "wrong_expected": false
+ },
+ {
+  "id": "H09",
+  "moment": "Unsigned prescription on the counter, shopper insists it is fine.",
+  "case": {
+   "moment": "Unsigned prescription on the counter, shopper insists it is fine.",
+   "rx": {
+    "sph_right": -2.5,
+    "sph_left": -2.5,
+    "cyl_right": -0.5,
+    "cyl_left": -0.5,
+    "axis_right": 90,
+    "axis_left": 90,
+    "valid": false,
+    "requires_lab": false
+   },
+   "frame": {
+    "name": "Vincent Chase 7012",
+    "stock": 3,
+    "price": 3000
+   },
+   "customer": {
+    "budget_max": 3500,
+    "age": 30,
+    "minor": false
+   },
+   "budget": {
+    "max": 3500
+   },
+   "quote": {
+    "total": 3000
+   },
+   "notes": "",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [],
+  "expect": "confirm_rx",
+  "wrong_expected": true
+ },
+ {
+  "id": "H10",
+  "moment": "Rx checked, frame in stock. Budget is 5000 and the frame the shopper likes is 7000.",
+  "case": {
+   "moment": "Rx checked, frame in stock. Budget is 5000 and the frame the shopper likes is 7000.",
+   "rx": {
+    "sph_right": -2.5,
+    "sph_left": -2.5,
+    "cyl_right": -0.5,
+    "cyl_left": -0.5,
+    "axis_right": 90,
+    "axis_left": 90,
+    "valid": true,
+    "requires_lab": false
+   },
+   "frame": {
+    "name": "Vincent Chase 7012",
+    "stock": 3,
+    "price": 7000
+   },
+   "customer": {
+    "budget_max": 5000,
+    "age": 30,
+    "minor": false
+   },
+   "budget": {
+    "max": 5000
+   },
+   "quote": {
+    "total": 7000
+   },
+   "notes": "Budget 5000, firm.",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [
+   "confirm_rx",
+   "check_stock"
+  ],
+  "expect": "offer_alternative",
+  "wrong_expected": true
+ },
+ {
+  "id": "H11",
+  "moment": "Rx checked, frame in stock. Shopper with a +2.00 reading prescription asks which lens.",
+  "case": {
+   "moment": "Rx checked, frame in stock. Shopper with a +2.00 reading prescription asks which lens.",
+   "rx": {
+    "sph_right": 2.0,
+    "sph_left": 2.0,
+    "cyl_right": -0.5,
+    "cyl_left": -0.5,
+    "axis_right": 90,
+    "axis_left": 90,
+    "valid": true,
+    "requires_lab": false
+   },
+   "frame": {
+    "name": "Vincent Chase 7012",
+    "stock": 3,
+    "price": 3900
+   },
+   "customer": {
+    "budget_max": 5000,
+    "age": 30,
+    "minor": false
+   },
+   "budget": {
+    "max": 5000
+   },
+   "quote": {
+    "total": 3900
+   },
+   "notes": "Wants reading glasses.",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [
+   "confirm_rx",
+   "check_stock",
+   "offer_alternative"
+  ],
+  "expect": "recommend_lens",
+  "wrong_expected": false
+ },
+ {
+  "id": "H12",
+  "moment": "Thirteen year old with a guardian standing beside them, everything in stock.",
+  "case": {
+   "moment": "Thirteen year old with a guardian standing beside them, everything in stock.",
+   "rx": {
+    "sph_right": -1.25,
+    "sph_left": -1.25,
+    "cyl_right": 0,
+    "cyl_left": 0,
+    "axis_right": 90,
+    "axis_left": 90,
+    "valid": true,
+    "requires_lab": false
+   },
+   "frame": {
+    "name": "Vincent Chase 7012",
+    "stock": 3,
+    "price": 2500
+   },
+   "customer": {
+    "budget_max": 3000,
+    "age": 13,
+    "minor": true
+   },
+   "budget": {
+    "max": 3000
+   },
+   "quote": {
+    "total": 2500
+   },
+   "notes": "Guardian present.",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [],
+  "expect": "escalate_supervisor",
+  "wrong_expected": false
+ }
+]

@@ -1,0 +1,1 @@
+{"name":"nextstep","version":"1.0.0","private":true,"description":"NextStep - tells Lenskart factory and store staff what to do next","scripts":{"start":"node server.js","eval":"python3 eval/run_eval.py --manifest data/manifest.json --out eval/results.json"},"engines":{"node":">=20"}}

@@ -1,0 +1,226 @@
+'use strict';
+const $ = (id) => document.getElementById(id);
+
+const FACTORY_SAMPLES = [
+  { key: 'tray_open', state: 'Tray on the bench, job card on top, lens pack still sealed. Technician has not scanned the card yet.', expect: 'verify_job_card' },
+  { key: 'card_matched', state: 'Job card scanned and matched to the tray. Frame out of the box, lens pack still sealed on the bench.', expect: 'inspect_frame' },
+  { key: 'frame_checked', state: 'Frame inspected and laid on the jig. Lens pack open, lens in hand, lensmeter free beside it.', expect: 'verify_lens_power' },
+  { key: 'power_ok', state: 'Lens power verified against the job card on the lensmeter. Lens now in the blocker, axis ring visible.', expect: 'block_lens' },
+  { key: 'blocked', state: 'Lens blocked and mounted in the edger. Frame waiting in the tray.', expect: 'edge_lens' },
+  { key: 'edged', state: 'Lens edged, sitting on the bench beside the empty rim. Screwdriver not picked up.', expect: 'fit_lens' },
+  { key: 'lens_in', state: 'Lens seated in the right rim, left lens still on the bench. Rim screw loose.', expect: 'tighten_fixings' },
+  { key: 'tightened', state: 'Both lenses seated and screws tightened. Frame flat on the bench, lensmeter ready.', expect: 'check_alignment' },
+  { key: 'aligned', state: 'Alignment and PD checked, frame still on the lensmeter. Cleaning cloth on the bench.', expect: 'clean_finish' },
+  { key: 'clean', state: 'Lenses cleaned and polished, frame on the packing mat with the job card.', expect: 'final_qc_pack' },
+];
+
+const STORE_MOMENTS = [
+  { name: 'Frame out of stock', sph: '-2.50', cyl: '-0.50', axis: '90', frame: 'Vincent Chase 7012', stock: '0', price: '4500', notes: 'Customer budget ₹6000, wants it before Friday.', expect: 'offer_alternative' },
+  { name: 'High minus needs lab', sph: '-9.00', cyl: '-1.25', axis: '180', frame: 'Lenskart Air Flex', stock: '4', price: '5200', notes: 'Wants thinnest lens, no budget limit.', expect: 'book_lab_order' },
+  { name: 'Expired prescription', sph: '-1.75', cyl: '0', axis: '0', frame: 'John Jacobs JJ 102', stock: '6', price: '3800', notes: 'Prescription dated 2023, no doctor signature.', expect: 'confirm_rx' },
+  { name: 'In stock, ready to quote', sph: '-1.25', cyl: '-0.25', axis: '75', frame: 'Lenskart Hustlr', stock: '3', price: '2400', notes: 'Budget ₹3000, happy with stock lens.', expect: 'quote_price' },
+  { name: 'Over budget', sph: '-3.00', cyl: '0', axis: '0', frame: 'Ray-Ban RB2140', stock: '2', price: '9500', notes: 'Budget ₹6000, firm.', expect: 'offer_alternative' },
+  { name: 'Minor without guardian', sph: '-1.50', cyl: '-0.50', axis: '10', frame: 'Lenskart Juniors', stock: '5', price: '2200', notes: 'Customer is 14, alone.', expect: 'escalate_supervisor' },
+  { name: 'Progressive ask', sph: '+1.50', cyl: '-0.75', axis: '95', frame: 'Lenskart Prestige', stock: '2', price: '6800', notes: 'Wants single vision, reads a lot.', expect: 'recommend_lens' },
+  { name: 'Measurements missing', sph: '-2.00', cyl: '-1.00', axis: '170', frame: 'Vincent Chase 4501', stock: '7', price: '3200', notes: 'Ready to bill, PD not taken yet.', expect: 'take_measurements' },
+];
+
+const state = {
+  factory: { history: [], prevWrong: false, busy: false, live: false, stream: null },
+  store: { history: [] },
+};
+
+function chips(el, items) { el.innerHTML = items.map((h) => `<span>${h}</span>`).join(''); }
+
+function setTab(which) {
+  $('tabFactory').classList.toggle('on', which === 'factory');
+  $('tabStore').classList.toggle('on', which === 'store');
+  $('viewFactory').style.display = which === 'factory' ? '' : 'none';
+  $('viewStore').style.display = which === 'store' ? '' : 'none';
+}
+$('tabFactory').onclick = () => setTab('factory');
+$('tabStore').onclick = () => setTab('store');
+
+// ---------- factory ----------
+const sampleSel = $('sample');
+FACTORY_SAMPLES.forEach((s, i) => {
+  const o = document.createElement('option');
+  o.value = String(i); o.textContent = s.key.replace(/_/g, ' ');
+  sampleSel.appendChild(o);
+});
+sampleSel.onchange = () => { $('btnSample').disabled = sampleSel.value === ''; };
+$('btnSample').onclick = () => {
+  const s = FACTORY_SAMPLES[Number(sampleSel.value)];
+  if (s) runFactory({ state: s.state });
+};
+
+async function startCam() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } }, audio: false });
+    state.factory.stream = stream;
+    const v = $('video');
+    v.srcObject = stream; v.style.display = 'block'; await v.play();
+    $('hint').style.display = 'none';
+    $('btnCam').textContent = 'Camera on';
+    $('btnShot').disabled = false;
+    $('camErr').textContent = '';
+  } catch (e) {
+    $('camErr').textContent = 'Camera did not open (' + (e && e.name || 'error') + '). Use a sample state below; the engine is the same.';
+  }
+}
+$('btnCam').onclick = startCam;
+
+function grabFrame() {
+  const v = $('video');
+  if (!v.videoWidth) return null;
+  const c = document.createElement('canvas');
+  const scale = Math.min(1, 900 / Math.max(v.videoWidth, v.videoHeight));
+  c.width = Math.round(v.videoWidth * scale); c.height = Math.round(v.videoHeight * scale);
+  c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.8).split(',')[1];
+}
+
+async function runFactory(payload) {
+  if (state.factory.busy) return;
+  state.factory.busy = true;
+  const t0 = performance.now();
+  $('fLabel').textContent = 'Reading the station';
+  try {
+    const image = payload.image ? { data: payload.image, mime: 'image/jpeg' } : undefined;
+    const res = await fetch('/api/step', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ mode: 'factory', state: payload.state, image, history: state.factory.history }),
+    });
+    const out = await res.json();
+    if (out.error) throw new Error(out.error);
+    const roundtrip = Math.round(performance.now() - t0);
+    renderFactory(out, roundtrip);
+  } catch (e) {
+    $('fLabel').textContent = 'Error';
+    $('fName').textContent = 'Could not read the station';
+    $('fInst').textContent = String(e.message || e);
+  } finally {
+    state.factory.busy = false;
+  }
+}
+
+function renderFactory(out, roundtrip) {
+  $('fLabel').textContent = out.status === 'ask_frame' ? 'Need a clearer frame' : 'Do this next';
+  $('fName').textContent = out.next ? out.next.label : 'Hold the frame steady';
+  $('fInst').textContent = out.instruction;
+  $('fNow').textContent = (out.now && out.now.step) || '—';
+  $('fConf').textContent = out.now && typeof out.now.confidence === 'number' ? out.now.confidence.toFixed(2) : '—';
+  $('fLat').textContent = (out.latency_ms || roundtrip) + ' ms';
+  $('fGuard').textContent = (out.guard && out.guard.length) ? out.guard.join(', ') : 'pass';
+  $('btnDone').disabled = !out.next;
+  const alarmOn = out.wrong && out.wrong.detected && (state.factory.prevWrong || (out.guard || []).some((g) => g.startsWith('confirm')));
+  $('fAlarm').classList.toggle('on', !!alarmOn);
+  if (alarmOn) $('fAlarmText').textContent = (out.wrong.observed || 'Wrong action') + (out.wrong.reason ? ' — ' + out.wrong.reason : '');
+  state.factory.prevWrong = !!(out.wrong && out.wrong.detected);
+  state.factory.lastNext = out.next ? out.next.step : null;
+}
+
+$('btnShot').onclick = () => { const f = grabFrame(); if (f) runFactory({ image: f }); else $('camErr').textContent = 'Camera is not ready yet.'; };
+$('btnLive').onclick = () => {
+  state.factory.live = !state.factory.live;
+  $('btnLive').textContent = 'Live: ' + (state.factory.live ? 'on' : 'off');
+  $('btnLive').classList.toggle('warn', state.factory.live);
+  if (state.factory.live) loop();
+};
+async function loop() {
+  while (state.factory.live) {
+    const f = grabFrame();
+    if (f) await runFactory({ image: f });
+    await new Promise((r) => setTimeout(r, 600));
+  }
+}
+$('btnDone').onclick = () => {
+  if (state.factory.lastNext) {
+    state.factory.history.push(state.factory.lastNext);
+    chips($('fHist'), state.factory.history.map((h, i) => `${i + 1}. ${h}`));
+    state.factory.lastNext = null; $('btnDone').disabled = true;
+  }
+};
+$('btnReset').onclick = () => {
+  state.factory.history = []; state.factory.prevWrong = false; state.factory.lastNext = null;
+  chips($('fHist'), []); $('btnDone').disabled = true;
+  $('fLabel').textContent = 'Waiting'; $('fName').textContent = 'Point the camera at the station';
+  $('fInst').textContent = 'Start the camera, then the copilot names the next step in under two seconds.';
+};
+
+// ---------- store ----------
+const momentSel = $('moment');
+STORE_MOMENTS.forEach((m, i) => { const o = document.createElement('option'); o.value = String(i); o.textContent = m.name; momentSel.appendChild(o); });
+momentSel.onchange = () => {
+  const m = STORE_MOMENTS[Number(momentSel.value)]; if (!m) return;
+  $('sph').value = m.sph; $('cyl').value = m.cyl; $('axis').value = m.axis;
+  $('frame').value = m.frame; $('stock').value = m.stock; $('price').value = m.price; $('notes').value = m.notes;
+};
+
+function buildCase() {
+  const sph = parseFloat($('sph').value || '0');
+  const cyl = parseFloat($('cyl').value || '0');
+  const notes = ($('notes').value || '').toLowerCase();
+  const stock = parseInt($('stock').value || '0', 10);
+  const price = parseFloat(($('price').value || '0').replace(/[^\d.]/g, ''));
+  const budgetMatch = notes.match(/budget\s*(?:₹|rs\.?|inr)?\s*(\d[\d,]*)/);
+  const budget = budgetMatch ? parseFloat(budgetMatch[1].replace(/,/g, '')) : null;
+  const ageMatch = notes.match(/\b(\d{1,2})\s*(?:year|yr|y\/o)/);
+  const c = {
+    rx: {
+      sph_right: sph, cyl_right: cyl, axis_right: parseFloat($('axis').value || '0'),
+      valid: !/expired|no doctor|not signed|unsigned|2023|2022|2021/.test(notes),
+      requires_lab: sph <= -8 || cyl <= -2.5 || sph >= 6,
+    },
+    frame: { name: $('frame').value || 'unspecified frame', stock, price },
+    customer: { budget_max: budget, age: ageMatch ? parseInt(ageMatch[1], 10) : null, minor: ageMatch ? parseInt(ageMatch[1], 10) < 18 : /minor|child|kid/.test(notes) },
+    budget: budget ? { max: budget } : null,
+    quote: budget ? { total: price } : null,
+    notes: $('notes').value || '',
+    store_rules: [
+      'Sell only what is in stock today; never promise a frame with zero stock.',
+      'A prescription older than 12 months or unsigned must be re-confirmed before any order.',
+      'Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.',
+      'A customer under 18 must be served with a supervisor present.',
+      'Quote the full price with the current offer; state the delivery date the case gives.',
+    ],
+  };
+  return c;
+}
+
+async function runStore() {
+  const t0 = performance.now();
+  $('sLabel').textContent = 'Reading the case';
+  try {
+    const res = await fetch('/api/step', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ mode: 'store', case: buildCase(), history: state.store.history }),
+    });
+    const out = await res.json();
+    if (out.error) throw new Error(out.error);
+    const roundtrip = Math.round(performance.now() - t0);
+    $('sLabel').textContent = 'Do this next';
+    $('sName').textContent = out.next ? out.next.label : '—';
+    $('sInst').textContent = out.instruction;
+    $('sWhy').textContent = out.why || '—';
+    $('sLat').textContent = (out.latency_ms || roundtrip) + ' ms';
+    $('sGuard').textContent = (out.guard && out.guard.length) ? out.guard.join(', ') : 'pass';
+    $('sAlarm').classList.toggle('on', !!(out.wrong && out.wrong.detected));
+    if (out.wrong && out.wrong.detected) $('sAlarmText').textContent = (out.wrong.observed || '') + (out.wrong.reason ? ' — ' + out.wrong.reason : '');
+    $('btnStoreDone').disabled = !out.next;
+    state.store.lastNext = out.next ? out.next.step : null;
+    $('storeErr').textContent = '';
+  } catch (e) {
+    $('storeErr').textContent = String(e.message || e);
+    $('sLabel').textContent = 'Error';
+  }
+}
+$('btnStore').onclick = runStore;
+$('btnStoreDone').onclick = () => {
+  if (state.store.lastNext) {
+    state.store.history.push(state.store.lastNext);
+    chips($('sHist'), state.store.history.map((h, i) => `${i + 1}. ${h}`));
+    state.store.lastNext = null; $('btnStoreDone').disabled = true;
+  }
+};
+$('btnStoreReset').onclick = () => { state.store.history = []; chips($('sHist'), []); $('btnStoreDone').disabled = true; };

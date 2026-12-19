@@ -1,0 +1,7 @@
+{
+ "endpoint": "http://127.0.0.1:8099/api/step",
+ "sets": {
+  "store_practice": "store_practice.json",
+  "store_hidden": "store_hidden.json"
+ }
+}

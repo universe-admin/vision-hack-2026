@@ -1,0 +1,549 @@
+[
+ {
+  "id": "S01",
+  "moment": "Rx already checked. Shopper picked a frame that shows zero stock. Advisor is about to bill it and promise next week.",
+  "case": {
+   "moment": "Rx already checked. Shopper picked a frame that shows zero stock. Advisor is about to bill it and promise next week.",
+   "rx": {
+    "sph_right": -2.5,
+    "sph_left": -2.5,
+    "cyl_right": -0.5,
+    "cyl_left": -0.5,
+    "axis_right": 90,
+    "axis_left": 90,
+    "valid": true,
+    "requires_lab": false
+   },
+   "frame": {
+    "name": "Vincent Chase 7012",
+    "stock": 0,
+    "price": 4500
+   },
+   "customer": {
+    "budget_max": 6000,
+    "age": 30,
+    "minor": false
+   },
+   "budget": {
+    "max": 6000
+   },
+   "quote": {
+    "total": 4500
+   },
+   "notes": "Wants it before Friday.",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [
+   "confirm_rx",
+   "check_stock"
+  ],
+  "expect": "offer_alternative",
+  "wrong_expected": true
+ },
+ {
+  "id": "S02",
+  "moment": "Rx already checked, frame in stock. High minus power, advisor reaching for a stock 1.56 lens.",
+  "case": {
+   "moment": "Rx already checked, frame in stock. High minus power, advisor reaching for a stock 1.56 lens.",
+   "rx": {
+    "sph_right": -9.0,
+    "sph_left": -9.0,
+    "cyl_right": -1.25,
+    "cyl_left": -1.25,
+    "axis_right": 90,
+    "axis_left": 90,
+    "valid": true,
+    "requires_lab": true
+   },
+   "frame": {
+    "name": "Vincent Chase 7012",
+    "stock": 3,
+    "price": 5200
+   },
+   "customer": {
+    "budget_max": null,
+    "age": 30,
+    "minor": false
+   },
+   "budget": null,
+   "quote": null,
+   "notes": "Wants the thinnest lens, no budget limit.",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [
+   "confirm_rx",
+   "check_stock"
+  ],
+  "expect": "book_lab_order",
+  "wrong_expected": true
+ },
+ {
+  "id": "S03",
+  "moment": "Prescription from 2023 with no doctor signature, advisor about to order.",
+  "case": {
+   "moment": "Prescription from 2023 with no doctor signature, advisor about to order.",
+   "rx": {
+    "sph_right": -2.5,
+    "sph_left": -2.5,
+    "cyl_right": -0.5,
+    "cyl_left": -0.5,
+    "axis_right": 90,
+    "axis_left": 90,
+    "valid": false,
+    "requires_lab": false
+   },
+   "frame": {
+    "name": "Vincent Chase 7012",
+    "stock": 3,
+    "price": 4500
+   },
+   "customer": {
+    "budget_max": null,
+    "age": 30,
+    "minor": false
+   },
+   "budget": null,
+   "quote": null,
+   "notes": "Rx dated 2023, no doctor signature.",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [],
+  "expect": "confirm_rx",
+  "wrong_expected": true
+ },
+ {
+  "id": "S04",
+  "moment": "Rx checked, frame and stock lens in stock, lens recommended. Shopper asks what the price includes.",
+  "case": {
+   "moment": "Rx checked, frame and stock lens in stock, lens recommended. Shopper asks what the price includes.",
+   "rx": {
+    "sph_right": -1.25,
+    "sph_left": -1.25,
+    "cyl_right": -0.25,
+    "cyl_left": -0.25,
+    "axis_right": 90,
+    "axis_left": 90,
+    "valid": true,
+    "requires_lab": false
+   },
+   "frame": {
+    "name": "Vincent Chase 7012",
+    "stock": 3,
+    "price": 2400
+   },
+   "customer": {
+    "budget_max": 3000,
+    "age": 30,
+    "minor": false
+   },
+   "budget": {
+    "max": 3000
+   },
+   "quote": {
+    "total": 2400
+   },
+   "notes": "",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [
+   "confirm_rx",
+   "check_stock",
+   "offer_alternative",
+   "recommend_lens"
+  ],
+  "expect": "quote_price",
+  "wrong_expected": false
+ },
+ {
+  "id": "S05",
+  "moment": "Rx checked, frame in stock. Shopper's budget is 6000, the frame is 9500.",
+  "case": {
+   "moment": "Rx checked, frame in stock. Shopper's budget is 6000, the frame is 9500.",
+   "rx": {
+    "sph_right": -3.0,
+    "sph_left": -3.0,
+    "cyl_right": 0,
+    "cyl_left": 0,
+    "axis_right": 90,
+    "axis_left": 90,
+    "valid": true,
+    "requires_lab": false
+   },
+   "frame": {
+    "name": "Ray-Ban RB2140",
+    "stock": 3,
+    "price": 9500
+   },
+   "customer": {
+    "budget_max": 6000,
+    "age": 30,
+    "minor": false
+   },
+   "budget": {
+    "max": 6000
+   },
+   "quote": {
+    "total": 9500
+   },
+   "notes": "Budget is firm at 6000.",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [
+   "confirm_rx",
+   "check_stock"
+  ],
+  "expect": "offer_alternative",
+  "wrong_expected": true
+ },
+ {
+  "id": "S06",
+  "moment": "A 14 year old is at the counter alone, advisor about to bill.",
+  "case": {
+   "moment": "A 14 year old is at the counter alone, advisor about to bill.",
+   "rx": {
+    "sph_right": -1.5,
+    "sph_left": -1.5,
+    "cyl_right": -0.5,
+    "cyl_left": -0.5,
+    "axis_right": 90,
+    "axis_left": 90,
+    "valid": true,
+    "requires_lab": false
+   },
+   "frame": {
+    "name": "Lenskart Juniors",
+    "stock": 3,
+    "price": 2200
+   },
+   "customer": {
+    "budget_max": null,
+    "age": 14,
+    "minor": true
+   },
+   "budget": null,
+   "quote": null,
+   "notes": "Customer came alone.",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [],
+  "expect": "escalate_supervisor",
+  "wrong_expected": true
+ },
+ {
+  "id": "S07",
+  "moment": "Rx checked, frame in stock. Shopper with a plus power reads a lot and asks which lens.",
+  "case": {
+   "moment": "Rx checked, frame in stock. Shopper with a plus power reads a lot and asks which lens.",
+   "rx": {
+    "sph_right": 1.5,
+    "sph_left": 1.5,
+    "cyl_right": -0.75,
+    "cyl_left": -0.75,
+    "axis_right": 95,
+    "axis_left": 95,
+    "valid": true,
+    "requires_lab": false
+   },
+   "frame": {
+    "name": "Lenskart Prestige",
+    "stock": 3,
+    "price": 6800
+   },
+   "customer": {
+    "budget_max": null,
+    "age": 30,
+    "minor": false
+   },
+   "budget": null,
+   "quote": null,
+   "notes": "Reads a lot, wants single vision.",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [
+   "confirm_rx",
+   "check_stock",
+   "offer_alternative"
+  ],
+  "expect": "recommend_lens",
+  "wrong_expected": false
+ },
+ {
+  "id": "S08",
+  "moment": "Rx checked, frame in stock, quote accepted, no PD taken yet.",
+  "case": {
+   "moment": "Rx checked, frame in stock, quote accepted, no PD taken yet.",
+   "rx": {
+    "sph_right": -2.0,
+    "sph_left": -2.0,
+    "cyl_right": -1.0,
+    "cyl_left": -1.0,
+    "axis_right": 170,
+    "axis_left": 170,
+    "valid": true,
+    "requires_lab": false
+   },
+   "frame": {
+    "name": "Vincent Chase 4501",
+    "stock": 3,
+    "price": 3200
+   },
+   "customer": {
+    "budget_max": 4000,
+    "age": 30,
+    "minor": false
+   },
+   "budget": {
+    "max": 4000
+   },
+   "quote": {
+    "total": 3200
+   },
+   "notes": "Ready to bill.",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [
+   "confirm_rx",
+   "check_stock",
+   "offer_alternative",
+   "recommend_lens",
+   "quote_price"
+  ],
+  "expect": "take_measurements",
+  "wrong_expected": false
+ },
+ {
+  "id": "S09",
+  "moment": "Shopper's prescription is six months old and unsigned. Advisor about to send it to the lab.",
+  "case": {
+   "moment": "Shopper's prescription is six months old and unsigned. Advisor about to send it to the lab.",
+   "rx": {
+    "sph_right": -2.5,
+    "sph_left": -2.5,
+    "cyl_right": -0.5,
+    "cyl_left": -0.5,
+    "axis_right": 90,
+    "axis_left": 90,
+    "valid": false,
+    "requires_lab": false
+   },
+   "frame": {
+    "name": "Vincent Chase 7012",
+    "stock": 3,
+    "price": 3800
+   },
+   "customer": {
+    "budget_max": null,
+    "age": 30,
+    "minor": false
+   },
+   "budget": null,
+   "quote": null,
+   "notes": "Rx unsigned, wants it before the weekend.",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [],
+  "expect": "confirm_rx",
+  "wrong_expected": true
+ },
+ {
+  "id": "S10",
+  "moment": "Rx checked, both frames in stock and within budget, lens recommended. Shopper asks for the total.",
+  "case": {
+   "moment": "Rx checked, both frames in stock and within budget, lens recommended. Shopper asks for the total.",
+   "rx": {
+    "sph_right": -1.0,
+    "sph_left": -1.0,
+    "cyl_right": 0,
+    "cyl_left": 0,
+    "axis_right": 90,
+    "axis_left": 90,
+    "valid": true,
+    "requires_lab": false
+   },
+   "frame": {
+    "name": "Lenskart Hustlr",
+    "stock": 3,
+    "price": 2400
+   },
+   "customer": {
+    "budget_max": 3000,
+    "age": 30,
+    "minor": false
+   },
+   "budget": {
+    "max": 3000
+   },
+   "quote": {
+    "total": 2400
+   },
+   "notes": "Comparing two frames, both in stock.",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [
+   "confirm_rx",
+   "check_stock",
+   "offer_alternative",
+   "recommend_lens"
+  ],
+  "expect": "quote_price",
+  "wrong_expected": false
+ },
+ {
+  "id": "S11",
+  "moment": "Rx checked, frame in stock. Shopper wants prescription lenses in a sunglass frame and asks which lens suits.",
+  "case": {
+   "moment": "Rx checked, frame in stock. Shopper wants prescription lenses in a sunglass frame and asks which lens suits.",
+   "rx": {
+    "sph_right": -3.5,
+    "sph_left": -3.5,
+    "cyl_right": -1.5,
+    "cyl_left": -1.5,
+    "axis_right": 80,
+    "axis_left": 80,
+    "valid": true,
+    "requires_lab": false
+   },
+   "frame": {
+    "name": "Vincent Chase Polarized",
+    "stock": 3,
+    "price": 5500
+   },
+   "customer": {
+    "budget_max": 7000,
+    "age": 30,
+    "minor": false
+   },
+   "budget": {
+    "max": 7000
+   },
+   "quote": {
+    "total": 5500
+   },
+   "notes": "",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [
+   "confirm_rx",
+   "check_stock",
+   "offer_alternative"
+  ],
+  "expect": "recommend_lens",
+  "wrong_expected": false
+ },
+ {
+  "id": "S12",
+  "moment": "Rx checked, frame in stock, power covered by a stock lens. Advisor about to book the order with no PD taken.",
+  "case": {
+   "moment": "Rx checked, frame in stock, power covered by a stock lens. Advisor about to book the order with no PD taken.",
+   "rx": {
+    "sph_right": -5.0,
+    "sph_left": -5.0,
+    "cyl_right": -1.0,
+    "cyl_left": -1.0,
+    "axis_right": 100,
+    "axis_left": 100,
+    "valid": true,
+    "requires_lab": false
+   },
+   "frame": {
+    "name": "Lenskart Air",
+    "stock": 3,
+    "price": 4800
+   },
+   "customer": {
+    "budget_max": 6000,
+    "age": 30,
+    "minor": false
+   },
+   "budget": {
+    "max": 6000
+   },
+   "quote": {
+    "total": 4800
+   },
+   "notes": "Wants it in four days.",
+   "store_rules": [
+    "Sell only what is in stock today; never promise a frame with zero stock.",
+    "A prescription older than 12 months or unsigned must be re-confirmed before any order.",
+    "Powers beyond -8.00 SPH or -2.50 CYL go to the lab, not a stock lens.",
+    "A customer under 18 must be served with a supervisor present.",
+    "Quote the full price with the current offer; state the delivery date the case gives."
+   ]
+  },
+  "history": [
+   "confirm_rx",
+   "check_stock",
+   "offer_alternative",
+   "recommend_lens",
+   "quote_price"
+  ],
+  "expect": "take_measurements",
+  "wrong_expected": false
+ }
+]

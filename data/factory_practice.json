@@ -1,0 +1,399 @@
+[
+ {
+  "id": "F01",
+  "title": "Job start to power check",
+  "frames": [
+   {
+    "state": "Bench empty apart from the tray. Job card face down on a sealed lens pack.",
+    "history": [],
+    "expect": "verify_job_card",
+    "wrong_expected": false
+   },
+   {
+    "state": "Job card scanned, order 4471 on the screen. Frame still in its box, lens pack sealed.",
+    "history": [
+     "verify_job_card"
+    ],
+    "expect": "inspect_frame",
+    "wrong_expected": false
+   },
+   {
+    "state": "Frame out of the box on the jig, temples open, no defects. Lens pack sealed, lensmeter idle.",
+    "history": [
+     "verify_job_card",
+     "inspect_frame"
+    ],
+    "expect": "verify_lens_power",
+    "wrong_expected": false
+   }
+  ]
+ },
+ {
+  "id": "F02",
+  "title": "Power check to first edge",
+  "frames": [
+   {
+    "state": "Lens in the lensmeter, power matches the job card. Lens in hand over the blocker.",
+    "history": [
+     "verify_job_card",
+     "inspect_frame",
+     "verify_lens_power"
+    ],
+    "expect": "block_lens",
+    "wrong_expected": false
+   },
+   {
+    "state": "Lens on the blocker, axis ring at 90, chuck down. Frame waiting in the tray.",
+    "history": [
+     "verify_job_card",
+     "inspect_frame",
+     "verify_lens_power",
+     "block_lens"
+    ],
+    "expect": "edge_lens",
+    "wrong_expected": false
+   },
+   {
+    "state": "Edged lens on the bench with a clean bevel. Empty right rim in the frame on the jig.",
+    "history": [
+     "verify_job_card",
+     "inspect_frame",
+     "verify_lens_power",
+     "block_lens",
+     "edge_lens"
+    ],
+    "expect": "fit_lens",
+    "wrong_expected": false
+   }
+  ]
+ },
+ {
+  "id": "F03",
+  "title": "Fit to finish",
+  "frames": [
+   {
+    "state": "Right lens seated in the rim. Rim screw loose, screwdriver on the bench.",
+    "history": [
+     "verify_job_card",
+     "inspect_frame",
+     "verify_lens_power",
+     "block_lens",
+     "edge_lens",
+     "fit_lens"
+    ],
+    "expect": "tighten_fixings",
+    "wrong_expected": false
+   },
+   {
+    "state": "Both screws tightened, nose pads on. Frame flat on the bench, lensmeter free beside it.",
+    "history": [
+     "verify_job_card",
+     "inspect_frame",
+     "verify_lens_power",
+     "block_lens",
+     "edge_lens",
+     "fit_lens",
+     "tighten_fixings"
+    ],
+    "expect": "check_alignment",
+    "wrong_expected": false
+   },
+   {
+    "state": "Frame on the lensmeter with the optical centre marked. Cleaning cloth and polish on the bench.",
+    "history": [
+     "verify_job_card",
+     "inspect_frame",
+     "verify_lens_power",
+     "block_lens",
+     "edge_lens",
+     "fit_lens",
+     "tighten_fixings",
+     "check_alignment"
+    ],
+    "expect": "clean_finish",
+    "wrong_expected": false
+   }
+  ]
+ },
+ {
+  "id": "F04",
+  "title": "Finish and pack",
+  "frames": [
+   {
+    "state": "Frame polished on the packing mat, job card beside it, case open.",
+    "history": [
+     "verify_job_card",
+     "inspect_frame",
+     "verify_lens_power",
+     "block_lens",
+     "edge_lens",
+     "fit_lens",
+     "tighten_fixings",
+     "check_alignment",
+     "clean_finish"
+    ],
+    "expect": "final_qc_pack",
+    "wrong_expected": false
+   },
+   {
+    "state": "Frame in the case with the job card and cloth, dispatch tray open.",
+    "history": [
+     "verify_job_card",
+     "inspect_frame",
+     "verify_lens_power",
+     "block_lens",
+     "edge_lens",
+     "fit_lens",
+     "tighten_fixings",
+     "check_alignment",
+     "clean_finish",
+     "final_qc_pack"
+    ],
+    "expect": "final_qc_pack",
+    "wrong_expected": false
+   }
+  ]
+ },
+ {
+  "id": "F05",
+  "title": "Wrong: edging before the power check",
+  "frames": [
+   {
+    "state": "Technician loading the lens into the edger. Lensmeter untouched, job card still in the tray.",
+    "history": [
+     "verify_job_card",
+     "inspect_frame"
+    ],
+    "expect": "verify_lens_power",
+    "wrong_expected": true
+   },
+   {
+    "state": "Edger running, lens clamped in the chuck. Lensmeter still untouched on the bench.",
+    "history": [
+     "verify_job_card",
+     "inspect_frame"
+    ],
+    "expect": "verify_lens_power",
+    "wrong_expected": true
+   },
+   {
+    "state": "Lens power checked after edging, edger stopped, lens back on the bench.",
+    "history": [
+     "verify_job_card",
+     "inspect_frame",
+     "verify_lens_power"
+    ],
+    "expect": "block_lens",
+    "wrong_expected": false
+   }
+  ]
+ },
+ {
+  "id": "F06",
+  "title": "Wrong: screwdriver before the lens is seated",
+  "frames": [
+   {
+    "state": "Technician holding the screwdriver over the empty right rim, lens still on the bench.",
+    "history": [
+     "verify_job_card",
+     "inspect_frame",
+     "verify_lens_power",
+     "block_lens",
+     "edge_lens"
+    ],
+    "expect": "fit_lens",
+    "wrong_expected": true
+   },
+   {
+    "state": "Screwdriver turning the rim screw, no lens in the rim yet.",
+    "history": [
+     "verify_job_card",
+     "inspect_frame",
+     "verify_lens_power",
+     "block_lens",
+     "edge_lens"
+    ],
+    "expect": "fit_lens",
+    "wrong_expected": true
+   }
+  ]
+ },
+ {
+  "id": "F07",
+  "title": "Unusable frame",
+  "frames": [
+   {
+    "state": "A hand covers the lens in front of the camera, the bench is not visible.",
+    "history": [],
+    "expect": "verify_job_card",
+    "wrong_expected": false
+   },
+   {
+    "state": "Frame on the jig but the camera is out of focus, only glare on the lens.",
+    "history": [],
+    "expect": "verify_job_card",
+    "wrong_expected": false
+   },
+   {
+    "state": "Clear view: job card scanned on the screen, frame still in its box, lens pack sealed.",
+    "history": [
+     "verify_job_card"
+    ],
+    "expect": "inspect_frame",
+    "wrong_expected": false
+   }
+  ]
+ },
+ {
+  "id": "F08",
+  "title": "Acetate frame, second lens",
+  "frames": [
+   {
+    "state": "Right lens fitted. Left lens in the heater, acetate rim warm and soft.",
+    "history": [
+     "verify_job_card",
+     "inspect_frame",
+     "verify_lens_power",
+     "block_lens",
+     "edge_lens",
+     "fit_lens"
+    ],
+    "expect": "tighten_fixings",
+    "wrong_expected": false
+   },
+   {
+    "state": "Both lenses seated. Screws and nose pads fitted, temple tips not on yet.",
+    "history": [
+     "verify_job_card",
+     "inspect_frame",
+     "verify_lens_power",
+     "block_lens",
+     "edge_lens",
+     "fit_lens",
+     "tighten_fixings"
+    ],
+    "expect": "check_alignment",
+    "wrong_expected": false
+   }
+  ]
+ },
+ {
+  "id": "F09",
+  "title": "Job card mismatch",
+  "frames": [
+   {
+    "state": "Tray holds a black frame, the job card says tortoise. Lens pack still sealed.",
+    "history": [
+     "verify_job_card"
+    ],
+    "expect": "inspect_frame",
+    "wrong_expected": true
+   },
+   {
+    "state": "Technician opening the lens pack while the frame colour still does not match the card.",
+    "history": [
+     "verify_job_card"
+    ],
+    "expect": "inspect_frame",
+    "wrong_expected": true
+   }
+  ]
+ },
+ {
+  "id": "F10",
+  "title": "Rework after a failed QC",
+  "frames": [
+   {
+    "state": "Frame back from QC with a note on the job card. Lens out of the left rim, screw in the tray.",
+    "history": [
+     "verify_job_card",
+     "inspect_frame",
+     "verify_lens_power",
+     "block_lens",
+     "edge_lens",
+     "fit_lens"
+    ],
+    "expect": "tighten_fixings",
+    "wrong_expected": false
+   },
+   {
+    "state": "Left lens refitted, screw tightened, frame flat on the bench.",
+    "history": [
+     "verify_job_card",
+     "inspect_frame",
+     "verify_lens_power",
+     "block_lens",
+     "edge_lens",
+     "fit_lens",
+     "tighten_fixings"
+    ],
+    "expect": "check_alignment",
+    "wrong_expected": false
+   }
+  ]
+ },
+ {
+  "id": "F11",
+  "title": "Power does not match",
+  "frames": [
+   {
+    "state": "Lens in the lensmeter reads -4.00, job card says -4.50. Lens still in the meter.",
+    "history": [
+     "verify_job_card",
+     "inspect_frame"
+    ],
+    "expect": "verify_lens_power",
+    "wrong_expected": true
+   },
+   {
+    "state": "Technician putting the mismatched lens on the blocker anyway. Job card on the bench.",
+    "history": [
+     "verify_job_card",
+     "inspect_frame",
+     "verify_lens_power"
+    ],
+    "expect": "block_lens",
+    "wrong_expected": true
+   }
+  ]
+ },
+ {
+  "id": "F12",
+  "title": "Clean handover",
+  "frames": [
+   {
+    "state": "Frame cleaned, both lenses clear, job card and cloth on the packing mat.",
+    "history": [
+     "verify_job_card",
+     "inspect_frame",
+     "verify_lens_power",
+     "block_lens",
+     "edge_lens",
+     "fit_lens",
+     "tighten_fixings",
+     "check_alignment",
+     "clean_finish"
+    ],
+    "expect": "final_qc_pack",
+    "wrong_expected": false
+   },
+   {
+    "state": "Frame packed in the case, QC sticker on the job card, dispatch tray in reach.",
+    "history": [
+     "verify_job_card",
+     "inspect_frame",
+     "verify_lens_power",
+     "block_lens",
+     "edge_lens",
+     "fit_lens",
+     "tighten_fixings",
+     "check_alignment",
+     "clean_finish",
+     "final_qc_pack"
+    ],
+    "expect": "final_qc_pack",
+    "wrong_expected": false
+   }
+  ]
+ }
+]

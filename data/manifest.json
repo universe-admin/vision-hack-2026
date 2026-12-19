@@ -1,0 +1,9 @@
+{
+ "endpoint": "http://127.0.0.1:8099/api/step",
+ "sets": {
+  "factory_practice": "factory_practice.json",
+  "factory_hidden": "factory_hidden.json",
+  "store_practice": "store_practice.json",
+  "store_hidden": "store_hidden.json"
+ }
+}
