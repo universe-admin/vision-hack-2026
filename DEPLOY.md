@@ -22,15 +22,14 @@ GEMINI_API_KEY (server side). Never commit it. Local dev: /tmp/gemini.key or GEM
     npx -y vercel@latest env add GEMINI_API_KEY production --token=$VERCEL_TOKEN   # paste key on stdin
     npx -y vercel@latest deploy --prod --yes --token=$VERCEL_TOKEN
 
-## AWS deploy key: hand back to Lenskart
+## AWS deploy, as it was done at the hackathon
 
-The live build runs in Lenskart's AWS account **519725946807** (us-east-1, instance `i-0b2b20dc0c0168113`, Elastic IP `52.206.87.147`).
+The build that was live at submission ran on one EC2 instance in the hackathon's AWS account (us-east-1), behind an Elastic IP, with Caddy serving HTTPS for a sslip.io hostname. Account ids, instance ids, IP addresses and IAM identifiers are deliberately left out of this repository.
 
-To deploy, an IAM access key was created on 19 Dec 2026 in that account:
+To deploy, a dedicated IAM access key was created for that one deploy and used with a short-lived MFA session token:
 
-- Access key ID: `AKIA…(redacted)` (IAM user `lenskart-hackathon`, MFA device `arn:aws:iam::519725946807:mfa/lenskart-hackathon`)
-- Created only for this deploy, and used with a short-lived MFA session token.
-- The account's `WorkshopForceMFA` policy denies every service call unless the session is MFA-backed, so this key is **inert on its own**: it cannot read, change or delete anything in the account without a fresh authenticator code.
+- The account's `WorkshopForceMFA` policy denies every service call unless the session is MFA-backed, so that key is **inert on its own**: it cannot read, change or delete anything in the account without a fresh authenticator code.
 - The secret was never written to this repo, to any doc, or to any chat. It existed only in a temporary file on the deploy machine, which is gone.
+- The key id is not recorded here either.
 
-**Action for Lenskart when they take the account back:** deactivate and then delete the access key created on 19 Dec 2026 for IAM user `lenskart-hackathon`; it is the only key on that user, so find it under IAM, user, Security credentials, sorted by creation date. Nothing in the deployed app depends on it. The instance, the Caddy certificate and both systemd units run without any AWS credential on the box; the app's only secret is `GEMINI_API_KEY` in `/etc/systemd/system/nextstep.service`.
+**For the account owner:** deactivate and then delete the IAM access key created on 19 Dec 2026 for the deploy user, then terminate the instance and release the Elastic IP. Nothing in the app depends on any AWS credential: the instance, the Caddy certificate and both systemd units run without one, and the app's only secret is `GEMINI_API_KEY` in `/etc/systemd/system/nextstep.service`.
