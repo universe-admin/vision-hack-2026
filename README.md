@@ -6,7 +6,7 @@ Track 07, Staff Assistance (Factory + Store) · Vision Hack, 19 December 2026 ·
 
 **At a glance:** factory gate **false**, M1 87.5% against a 90% bar, wrong-step recall 80%, the single blocker tick undecided at this key, detected in some runs and missed in others, cost $0.0014 per job. Store gate true. On Lenskart's own ceiling clips, M1 0.083.
 
-**Live:** https://52.206.87.147.sslip.io · **Repo:** https://gitlab-visionhack.lenskart.com/shivashish/lenskart-vision-hack_2 · **Loom:** https://www.loom.com/share/6d20a34c670547eaa74b3310647b6e8e
+**Live:** https://nextstep-vision-hack.vision-hack-4072.chatgpt.site · **Repo:** https://github.com/universe-admin/vision-hack-2026 · **Loom:** https://www.loom.com/share/6d20a34c670547eaa74b3310647b6e8e
 
 ---
 
@@ -14,8 +14,8 @@ Track 07, Staff Assistance (Factory + Store) · Vision Hack, 19 December 2026 ·
 
 | | |
 | --- | --- |
-| Live build | https://52.206.87.147.sslip.io · durable host, health check at /api/health returns ok; this line is the only place the URL lives, so it swaps in one edit |
-| GitLab repo | https://gitlab-visionhack.lenskart.com/shivashish/lenskart-vision-hack_2 |
+| Live build | https://nextstep-vision-hack.vision-hack-4072.chatgpt.site · the hackathon host (52.206.87.147.sslip.io) was shut down with the event infrastructure on 21 December 2026 and its address reassigned, so this is the current build; this line is the only place the URL lives |
+| Code | https://github.com/universe-admin/vision-hack-2026 |
 | Loom walkthrough | https://www.loom.com/share/6d20a34c670547eaa74b3310647b6e8e |
 
 Keys, tokens and any Lenskart data are out of this repo. `.env.example` lists what the app needs.
